@@ -172,16 +172,12 @@ const isStaticExpression = (sourceCode: SourceCode, node: ESTree.Node | null): b
 export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   return {
     ObjectExpression(node: ESTree.ObjectExpression): void {
-      if (!isVirtualDomElement(node)) {
-        return
-      }
-      if (!context.sourceCode.getAncestors(node).some(isFunctionNode)) {
-        return
-      }
-      if (!isStaticExpression(context.sourceCode, node)) {
-        return
-      }
-      if (isMutatedObject(context.sourceCode, node)) {
+      if (
+        !isVirtualDomElement(node) ||
+        !context.sourceCode.getAncestors(node).some(isFunctionNode) ||
+        !isStaticExpression(context.sourceCode, node) ||
+        isMutatedObject(context.sourceCode, node)
+      ) {
         return
       }
       context.report({

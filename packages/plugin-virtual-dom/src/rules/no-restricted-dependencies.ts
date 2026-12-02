@@ -50,19 +50,20 @@ export const create = (context: Rule.RuleContext): { readonly Document: (node: a
         }
         for (const dependency of section.value.members) {
           const name = dependency.name.value
-          if (Object.hasOwn(restrictions, name)) {
-            const allowed = restrictions[name]
-            if (allowed === false) {
-              context.report({ data: { name }, loc: dependency.name.loc, messageId: 'forbidden' })
-            } else {
-              const version = dependency.value.value
-              if (typeof version !== 'string' || !validRange(version) || !subset(version, allowed, { includePrerelease: true })) {
-                context.report({
-                  data: { allowed, name, version: String(version) },
-                  loc: dependency.value.loc,
-                  messageId: 'unsupported',
-                })
-              }
+          if (!Object.hasOwn(restrictions, name)) {
+            continue
+          }
+          const allowed = restrictions[name]
+          if (allowed === false) {
+            context.report({ data: { name }, loc: dependency.name.loc, messageId: 'forbidden' })
+          } else {
+            const version = dependency.value.value
+            if (typeof version !== 'string' || !validRange(version) || !subset(version, allowed, { includePrerelease: true })) {
+              context.report({
+                data: { allowed, name, version: String(version) },
+                loc: dependency.value.loc,
+                messageId: 'unsupported',
+              })
             }
           }
         }

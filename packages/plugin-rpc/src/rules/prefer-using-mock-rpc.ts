@@ -30,10 +30,7 @@ export const meta: Rule.RuleMetaData = {
 export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   return {
     VariableDeclaration(node: any): void {
-      if (!shouldUseUsing(node)) {
-        return
-      }
-      if (node.kind === 'using') {
+      if (!shouldUseUsing(node) || node.kind === 'using') {
         return
       }
       context.report({

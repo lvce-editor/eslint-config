@@ -21,7 +21,7 @@ const getRepositoryRoot = (filename: string): string => dirname(dirname(filename
 const readNvmrcMajor = (filename: string): string | undefined => {
   try {
     const nvmrc = readFileSync(join(getRepositoryRoot(filename), '.nvmrc'), 'utf8').trim()
-    return nvmrc.match(nvmrcPattern)?.[1]
+    return nvmrcPattern.exec(nvmrc)?.[1]
   } catch {
     return undefined
   }

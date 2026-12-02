@@ -130,13 +130,7 @@ const hasLazyNthVariableName = (node: unknown): node is IdentifierNode => {
 export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   return {
     VariableDeclarator(node: ESTree.Node): void {
-      if (!isVariableDeclaratorNode(node)) {
-        return
-      }
-      if (!hasLazyNthVariableName(node.id)) {
-        return
-      }
-      if (!containsNthCall(node.init)) {
+      if (!isVariableDeclaratorNode(node) || !hasLazyNthVariableName(node.id) || !containsNthCall(node.init)) {
         return
       }
       context.report({
