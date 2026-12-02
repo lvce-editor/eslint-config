@@ -13,13 +13,13 @@
   "license": "MIT",
   "description": "ESLint rules for @lvce-editor/virtual-dom usage.",
   "devDependencies": {
-    "@types/estree": "^1.0.9",
+    "@types/estree": "^1.0.11",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.10.6",
-    "eslint": "10.9.1",
-    "jest": "^30.4.2",
-    "ts-jest": "^29.4.11",
-    "@types/semver": "^7.7.0"
+    "eslint": "10.16.0",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "@types/semver": "^7.8.0"
   },
   "jest": {
     "injectGlobals": false,
@@ -46,6 +46,6 @@
     ]
   },
   "dependencies": {
-    "semver": "^7.7.2"
+    "semver": "^7.8.6"
   }
 }
