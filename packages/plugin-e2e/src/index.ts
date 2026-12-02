@@ -21,6 +21,7 @@ import * as preferFileSystemSetFiles from './rules/prefer-filesystem-set-files.t
 import * as preferImportMetaResolve from './rules/prefer-import-meta-resolve.ts'
 import * as preferSettingsUpdate from './rules/prefer-settings-update.ts'
 import * as preferToBeHidden from './rules/prefer-to-be-hidden.ts'
+import * as preferWorkspaceSetUri from './rules/prefer-workspace-set-uri.ts'
 import * as requireAssertion from './rules/require-assertion.ts'
 import * as requireAwaitedOpfsCleanup from './rules/require-awaited-opfs-cleanup.ts'
 import * as requireNameMatchesFilename from './rules/require-name-matches-filename.ts'
@@ -55,6 +56,7 @@ const plugin = {
     'prefer-import-meta-resolve': preferImportMetaResolve,
     'prefer-settings-update': preferSettingsUpdate,
     'prefer-to-be-hidden': preferToBeHidden,
+    'prefer-workspace-set-uri': preferWorkspaceSetUri,
     'require-assertion': requireAssertion,
     'require-awaited-opfs-cleanup': requireAwaitedOpfsCleanup,
     'require-name-matches-filename': requireNameMatchesFilename,
@@ -91,6 +93,7 @@ const recommended: Linter.Config[] = [
       'e2e/prefer-import-meta-resolve': 'error',
       'e2e/prefer-settings-update': 'error',
       'e2e/prefer-to-be-hidden': 'error',
+      'e2e/prefer-workspace-set-uri': 'error',
       'e2e/require-assertion': 'error',
       'e2e/require-awaited-opfs-cleanup': 'error',
       'e2e/require-name-matches-filename': 'error',
