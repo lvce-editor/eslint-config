@@ -103,10 +103,7 @@ const mayCreateEntry = (options: ESTree.Node | undefined): boolean => {
     return true
   }
   return options.properties.some((property) => {
-    if (property.type === 'SpreadElement') {
-      return true
-    }
-    if (property.computed) {
+    if (property.type === 'SpreadElement' || property.computed) {
       return true
     }
     const isCreate =

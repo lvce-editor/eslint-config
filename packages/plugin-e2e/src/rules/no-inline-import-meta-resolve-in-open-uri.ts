@@ -42,7 +42,7 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   return {
     CallExpression(node: ESTree.SimpleCallExpression): void {
       const [uri] = node.arguments
-      if (!isMainOpenUriCall(node) || !uri || !isImportMetaResolveCall(uri)) {
+      if (!uri || !isMainOpenUriCall(node) || !isImportMetaResolveCall(uri)) {
         return
       }
       context.report({

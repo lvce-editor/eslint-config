@@ -16,10 +16,7 @@ const isInsideFunction = (node: any): boolean => {
 }
 
 const isStaticRegexArgument = (node: any): boolean => {
-  if (!node) {
-    return true
-  }
-  if (node.type === 'Literal') {
+  if (!node || node.type === 'Literal') {
     return true
   }
   if (node.type === 'TemplateLiteral') {
