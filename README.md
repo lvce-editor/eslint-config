@@ -69,6 +69,44 @@ try {
 }
 ```
 
+## E2E test best practices
+
+The recommended e2e configuration also enables these rules for files under `e2e/`:
+
+| Rule                                | Enforces                                                                                                                                                                                                                                             |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `e2e/require-name-matches-filename` | `export const name` equals the file name without its extension, so failures point at the right file and names stay unique. Auto-fixable.                                                                                                             |
+| `e2e/no-manual-retry`               | No polling loops (loops that `await` and then `break`, or loop until `Date.now()` reaches a deadline) and no `expect(...)` inside a `try`/`catch` whose `catch` does not rethrow. `expect(...)` already retries on its own.                          |
+| `e2e/no-sleep-command`              | No `Command.execute('Timeout.sleep', ...)`. Like `e2e/no-timeouts`, wait for an observable condition instead.                                                                                                                                        |
+| `e2e/require-assertion`             | Each exported `test` function calls `expect(...)`, a `should*` API such as `ClipBoard.shouldHaveText(...)`, an `assert*`/`verify*`/`waitFor*` helper, a helper that receives `expect`, or `throw`s on failure. Empty placeholder tests are reported. |
+| `e2e/require-skip-reason`           | An enabled `export const skip` has a comment directly above it or at the end of its line saying why.                                                                                                                                                 |
+| `e2e/prefer-settings-update`        | `Settings.update(settings)` instead of `Command.execute('Preferences.update', settings)`. Auto-fixable when `Settings` is in scope.                                                                                                                  |
+| `e2e/no-text-selector`              | No `text=` selectors, which match any element on the page. Scope the locator by class or attribute, or pass `{ hasText }`.                                                                                                                           |
+| `e2e/no-nth-css-pseudo`             | No `:nth-child(...)` or `:nth-of-type(...)` in locator selectors. Use `.nth(index)` assigned to a descriptive variable.                                                                                                                              |
+| `e2e/no-first-last`                 | No `.first()` or `.last()` on locators, which hide duplicated elements. Make the selector unique instead.                                                                                                                                            |
+| `e2e/no-hardcoded-workspace-uri`    | Files that call `FileSystem.getTmpDir()` build URIs from its result instead of hardcoding `memfs://` URIs.                                                                                                                                           |
+
+Assertions made through a helper with a different name can be allowed explicitly:
+
+```js
+rules: {
+  'e2e/require-assertion': ['error', { assertionFunctions: ['checkEditorContent'] }],
+}
+```
+
+```ts
+// webkit does not grant clipboard permissions in CI
+export const skip = ['webkit']
+
+export const test: Test = async ({ expect, FileSystem, Locator, Workspace }) => {
+  const tmpDir = await FileSystem.getTmpDir()
+  await FileSystem.setFiles([{ content: '', uri: `${tmpDir}/file1.txt` }])
+  await Workspace.setUri(tmpDir)
+  const file1 = Locator('.TreeItem[aria-label="file1.txt"]')
+  await expect(file1).toBeVisible()
+}
+```
+
 The default configuration includes type-aware extension provider checks. The
 `recommendedExtension` export also provides these checks as a standalone preset:
 

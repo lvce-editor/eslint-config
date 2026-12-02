@@ -1,0 +1,10 @@
+[
+  {
+    "filePath": "e2e/main.ts:3",
+    "message": "Do not poll in a loop. Assert the observable condition with expect(...), which retries automatically."
+  },
+  {
+    "filePath": "e2e/main.ts:9",
+    "message": "Do not catch expect(...) failures to retry them. expect(...) already waits until the condition is met."
+  }
+]

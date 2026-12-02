@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "e2e/main.ts:2",
+    "message": "Use Settings.update(...) instead of Command.execute('Preferences.update', ...)."
+  }
+]

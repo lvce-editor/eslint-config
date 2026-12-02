@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "e2e/main.ts:2",
+    "message": "Do not use text= selectors; they match any element on the page. Scope the locator with a class or attribute selector, or use { hasText }."
+  }
+]

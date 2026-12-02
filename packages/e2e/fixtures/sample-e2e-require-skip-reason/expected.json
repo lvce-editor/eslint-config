@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "e2e/main.ts:1",
+    "message": "Explain why the test is skipped in a comment directly above the skip export or at the end of its line."
+  }
+]

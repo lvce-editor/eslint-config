@@ -4,4 +4,5 @@ const Main = {
 
 export const test = async (): Promise<void> => {
   await Main.openUri(import.meta.resolve('../sample-files/file.txt'))
+  await assertEditorOpened()
 }

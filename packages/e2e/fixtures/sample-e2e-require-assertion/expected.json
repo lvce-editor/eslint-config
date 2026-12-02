@@ -1,0 +1,10 @@
+[
+  {
+    "filePath": "e2e/empty.ts:4",
+    "message": "Remove empty placeholder tests. Track deferred work in an issue instead."
+  },
+  {
+    "filePath": "e2e/main.ts:1",
+    "message": "E2E tests must contain an assertion, such as expect(...), a should* API call, or an assert*/waitFor* helper."
+  }
+]

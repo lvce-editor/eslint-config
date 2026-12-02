@@ -1,0 +1,10 @@
+[
+  {
+    "filePath": "e2e/main.ts:2",
+    "message": "Do not use .first(); it hides duplicate elements. Make the selector unique, or use .nth(index) assigned to a descriptive variable."
+  },
+  {
+    "filePath": "e2e/main.ts:4",
+    "message": "Do not use .last(); it hides duplicate elements. Make the selector unique, or use .nth(index) assigned to a descriptive variable."
+  }
+]

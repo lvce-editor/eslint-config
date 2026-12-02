@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "e2e/about.open.ts:1",
+    "message": "Test name 'about.close' must match the file name 'about.open'."
+  }
+]

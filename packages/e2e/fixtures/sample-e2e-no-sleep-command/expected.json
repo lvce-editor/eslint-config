@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "e2e/main.ts:3",
+    "message": "Do not sleep with Command.execute('Timeout.sleep', ...). Wait for an observable condition instead."
+  }
+]
