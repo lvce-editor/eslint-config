@@ -7,5 +7,9 @@
   "scripts": {
     "lint": "eslint .",
     "lint:ci": "eslint . --format json --output-file result.json"
+  },
+  "devDependencies": {
+    "@lvce-editor/rpc-registry": "^9.67.1",
+    "eslint": "10.16.0"
   }
 }
