@@ -26,3 +26,18 @@ test('shared config accepts supported package versions', async () => {
     ),
   ).toEqual([])
 })
+
+test('shared config rejects low-level and outdated LVCE packages', async () => {
+  const [result] = await eslint.lintText(
+    '{"dependencies":{"@lvce-editor/ipc":"^16.0.0","@lvce-editor/rpc":"^4.19.0","@lvce-editor/rpc-registry":"^9.67.1"}}',
+    { filePath: 'packages/worker/package.json' },
+  )
+  expect(
+    result.messages
+      .filter((message: { readonly ruleId: string | null; readonly message: string }) => message.ruleId === 'virtual-dom/no-restricted-dependencies')
+      .map((message: { readonly ruleId: string | null; readonly message: string }) => message.message),
+  ).toEqual([
+    'Dependency "@lvce-editor/ipc" is not allowed. Use @lvce-editor/rpc instead.',
+    'Dependency "@lvce-editor/rpc" must use a version range within ">=6.0.0"; received "^4.19.0".',
+  ])
+})

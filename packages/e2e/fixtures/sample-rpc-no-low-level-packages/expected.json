@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "src/parts/CreateWorker/CreateWorker.ts:1",
+    "message": "Do not import IpcParentWithNodeWorker from @lvce-editor/ipc. Use NodeWorkerRpcParent from @lvce-editor/rpc instead."
+  }
+]

@@ -69,6 +69,22 @@ try {
 }
 ```
 
+## RPC packages
+
+`rpc/no-low-level-rpc-packages` (default config) reports imports of `@lvce-editor/ipc` and `@lvce-editor/json-rpc`.
+Use `@lvce-editor/rpc`, which wraps both. For known classes the message names the replacement, for example
+`IpcParentWithNodeWorker` → `NodeWorkerRpcParent`. The `rpc` package itself can allow them:
+
+```js
+rules: {
+  'rpc/no-low-level-rpc-packages': ['error', { allow: ['@lvce-editor/ipc', '@lvce-editor/json-rpc'] }],
+  'virtual-dom/no-restricted-dependencies': ['error', { restrictions: { '@lvce-editor/ipc': '*', '@lvce-editor/json-rpc': '*' } }],
+}
+```
+
+`virtual-dom/no-restricted-dependencies` also forbids these two packages in `package.json`, and requires
+`@lvce-editor/rpc` `>=6.0.0`, `@lvce-editor/rpc-registry` `>=9.0.0` and `@lvce-editor/virtual-dom-worker` `>=11.0.0`.
+
 ## E2E test best practices
 
 The recommended e2e configuration also enables these rules for files under `e2e/`:

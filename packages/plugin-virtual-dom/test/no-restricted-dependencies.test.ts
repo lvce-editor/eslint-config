@@ -37,6 +37,25 @@ ruleTester.run('no-restricted-dependencies', rule, {
       code: '{"devDependencies":{"typescript":6}}',
       errors: [{ messageId: 'unsupported' }],
     },
+    {
+      code: '{"dependencies":{"@lvce-editor/ipc":"^16.0.0","@lvce-editor/json-rpc":"^8.0.0"}}',
+      errors: [
+        { data: { hint: ' Use @lvce-editor/rpc instead.', name: '@lvce-editor/ipc' }, messageId: 'forbidden' },
+        { data: { hint: ' Use @lvce-editor/rpc instead.', name: '@lvce-editor/json-rpc' }, messageId: 'forbidden' },
+      ],
+    },
+    ...(
+      [
+        ['@lvce-editor/rpc', '^4.19.0', '>=6.0.0'],
+        ['@lvce-editor/rpc', '^5.5.0', '>=6.0.0'],
+        ['@lvce-editor/rpc', '>=5', '>=6.0.0'],
+        ['@lvce-editor/rpc-registry', '^8.6.0', '>=9.0.0'],
+        ['@lvce-editor/virtual-dom-worker', '^10.2.0', '>=11.0.0'],
+      ] as const
+    ).map(([name, version, allowed]) => ({
+      code: JSON.stringify({ dependencies: { [name]: version } }),
+      errors: [{ data: { allowed, name, version }, messageId: 'unsupported' }],
+    })),
   ],
   valid: [
     '{}',
@@ -54,6 +73,12 @@ ruleTester.run('no-restricted-dependencies', rule, {
     {
       code: '{"dependencies":{"typescript":"7.0.2"}}',
       options: [{ restrictions: { typescript: '^7.0.0' } }],
+    },
+    '{"dependencies":{"@lvce-editor/rpc":"^6.24.0","@lvce-editor/rpc-registry":"^9.67.1","@lvce-editor/virtual-dom-worker":"^11.25.3"}}',
+    '{"dependencies":{"@lvce-editor/rpc":"^7.0.0"}}',
+    {
+      code: '{"dependencies":{"@lvce-editor/ipc":"^16.0.0","@lvce-editor/json-rpc":"^8.0.0"}}',
+      options: [{ restrictions: { '@lvce-editor/ipc': '*', '@lvce-editor/json-rpc': '*' } }],
     },
   ],
 })
