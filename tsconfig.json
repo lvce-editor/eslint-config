@@ -39,7 +39,7 @@
       "path": "./packages/plugin-rpc"
     },
     {
-      "path": "./packages/plugin-extension"
+      "path": "./packages/plugin-extension-json"
     }
   ]
 }

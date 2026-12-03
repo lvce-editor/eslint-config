@@ -48,7 +48,7 @@ const rpcUri = '../plugin-rpc/src/index.ts'
 const rpcPlugin = await import(rpcUri)
 
 // @ts-ignore
-const extensionUri = '../plugin-extension/src/index.ts'
+const extensionUri = '../plugin-extension-json/src/index.ts'
 const extensionPlugin = await import(extensionUri)
 
 const root = process.cwd()

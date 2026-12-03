@@ -1,5 +1,5 @@
 {
-  "name": "@lvce-editor/eslint-plugin-extension",
+  "name": "@lvce-editor/eslint-plugin-extension-json",
   "version": "0.0.0-dev",
   "main": "dist/index.js",
   "repository": {

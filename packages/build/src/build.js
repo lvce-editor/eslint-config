@@ -9,8 +9,8 @@ const dist = join(root, '.tmp', 'dist')
 
 const bundledPlugins = [
   {
-    dependency: '@lvce-editor/eslint-plugin-extension',
-    packageName: 'plugin-extension',
+    dependency: '@lvce-editor/eslint-plugin-extension-json',
+    packageName: 'plugin-extension-json',
     uri: 'extensionUri',
     variable: 'extensionPlugin',
   },
