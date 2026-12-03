@@ -9,6 +9,7 @@ declare const recommendedRegex: readonly Linter.Config[]
 declare const recommendedVirtualDom: readonly Linter.Config[]
 declare const recommendedVirtualDomStrict: readonly Linter.Config[]
 declare const recommendedE2e: readonly Linter.Config[]
+declare const recommendedUnitTest: readonly Linter.Config[]
 declare const recommendedDevcontainer: readonly Linter.Config[]
 declare const recommendedExtension: readonly Linter.Config[]
 declare const recommendedExtensionJson: readonly Linter.Config[]
@@ -23,6 +24,7 @@ export { recommendedRegex }
 export { recommendedVirtualDom }
 export { recommendedVirtualDomStrict }
 export { recommendedE2e }
+export { recommendedUnitTest }
 export { recommendedDevcontainer }
 export { recommendedExtension }
 export { recommendedExtensionJson }

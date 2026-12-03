@@ -1,7 +1,7 @@
 import { RuleTester } from 'eslint'
 import * as parser from '../src/parser.ts'
 import * as rule from '../src/rules/valid-version.ts'
-import { insecureVersionRule } from '../src/rules/valid-version.ts'
+import { defaultMaximumVersion, insecureVersionRule } from '../src/rules/valid-version.ts'
 
 const ruleTester = new RuleTester({
   languageOptions: {
@@ -72,7 +72,7 @@ ruleTester.run('valid-version', rule, {
       ],
     },
     {
-      code: '24.16.1',
+      code: '26.14.1',
       errors: [
         {
           column: 1,
@@ -110,6 +110,9 @@ ruleTester.run('valid-version', rule, {
   valid: [
     {
       code: '20.0.0',
+    },
+    {
+      code: '26.14.0',
     },
     {
       code: 'v24.15.0',
@@ -151,4 +154,15 @@ ruleTester.run('insecure-version', insecureVersionRule, {
     { code: ' 26.12.0 ', errors: [{ messageId: 'insecureVersion' }] },
   ],
   valid: ['22.23.4', '24.22.1', '26.12.1', '26.13.0'].map((code) => ({ code })),
+})
+
+// The defaults of both rules must agree: the default maximum has to be a version that insecure-version accepts.
+ruleTester.run('default maximum version passes valid-version', rule, {
+  invalid: [],
+  valid: [{ code: defaultMaximumVersion }],
+})
+
+ruleTester.run('default maximum version passes insecure-version', insecureVersionRule, {
+  invalid: [],
+  valid: [{ code: defaultMaximumVersion }],
 })

@@ -139,6 +139,19 @@ The default configuration enables:
   `@ts-nocheck`. Unlike `@ts-ignore`, TypeScript reports an `@ts-expect-error` that is no longer needed.
 - `@typescript-eslint/no-explicit-any`: use a precise type, a generic, or `unknown` instead of `any`.
 
+## Unit tests
+
+The default configuration enables `unit-test/no-real-timers` for `**/*.test.ts` (also available on its own as
+`recommendedUnitTest`). It reports `setTimeout` and `setInterval` calls, including `globalThis.setTimeout` and
+`await setTimeout(ms)` from `node:timers/promises`, because waiting for real time makes tests slow and flaky. Await the
+promise or event under test instead. Files that call `jest.useFakeTimers()` are not checked, since their timers don't
+wait for real time.
+
+## .nvmrc version defaults
+
+`nvmrc/valid-version` accepts `20.0.0` up to `26.14.0` by default, and `nvmrc/insecure-version` rejects releases affected by
+CVE-2026-111497. The default maximum is a release that both rules accept, so `recommendedNvmrc` works without options.
+
 ## GitHub Actions, tsconfig, .nvmrc and virtual-dom rules
 
 | Rule                                               | Preset                  | Enforces                                                                                                                                                     |
@@ -152,6 +165,7 @@ The default configuration enables:
 | `tsconfig/no-unchecked-indexed-access`             | off, opt in             | `noUncheckedIndexedAccess: true`. Off by default because adopting it usually needs many code changes.                                                        |
 | `nvmrc/format`                                     | `recommendedNvmrc`      | `.nvmrc` contains only the version, such as `26.12.1`, without a `v` prefix. Auto-fix.                                                                       |
 | `nvmrc/engines-match-nvmrc`                        | `recommendedNvmrc`      | The nearest `.nvmrc` version satisfies `package.json` `engines.node`, and the range doesn't allow Node.js older than `minimumVersion` (default `20.0.0`).    |
+| `virtual-dom/no-element-helper` (extended)         | `recommendedVirtualDom` | No tree helpers that take a `VirtualDomElements.*` type: `element(...)`, and local `node(...)` / `Dom.node(...)` helpers. Build flat node arrays instead.    |
 | `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom` | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files. |
 | `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom` | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.   |
 

@@ -11,6 +11,7 @@ import * as noLazyNthVariableName from './rules/no-lazy-nth-variable-name.ts'
 import * as noManualRetry from './rules/no-manual-retry.ts'
 import * as noMenuItemClick from './rules/no-menu-item-click.ts'
 import * as noNthCssPseudo from './rules/no-nth-css-pseudo.ts'
+import * as noRealTimers from './rules/no-real-timers.ts'
 import * as noSkipZero from './rules/no-skip-zero.ts'
 import * as noSleepCommand from './rules/no-sleep-command.ts'
 import * as noTextSelector from './rules/no-text-selector.ts'
@@ -103,3 +104,26 @@ const recommended: Linter.Config[] = [
 ]
 
 export default recommended
+
+const unitTestPlugin = {
+  configs: {},
+  meta: {
+    name: 'unit-test',
+    version: '0.0.1',
+  },
+  rules: {
+    'no-real-timers': noRealTimers,
+  },
+}
+
+export const recommendedUnitTest: Linter.Config[] = [
+  {
+    files: ['**/*.test.ts'],
+    plugins: {
+      'unit-test': unitTestPlugin,
+    },
+    rules: {
+      'unit-test/no-real-timers': 'error',
+    },
+  },
+]
