@@ -5,7 +5,6 @@ import * as rule from '../src/rules/require-desktop-lite-feature.ts'
 const ruleTester = new RuleTester({
   language: 'json/json',
   plugins: {
-    // @ts-ignore
     json,
   },
 })

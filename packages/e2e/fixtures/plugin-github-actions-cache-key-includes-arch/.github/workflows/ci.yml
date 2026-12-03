@@ -1,0 +1,12 @@
+jobs:
+  pr:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/cache@v6
+        with:
+          path: '**/node_modules'
+          key: ${{ runner.os }}-cacheNodeModules-${{ hashFiles('package-lock.json') }}
+      - uses: actions/cache@v6
+        with:
+          path: '**/node_modules'
+          key: ${{ runner.os }}-${{ runner.arch }}-cacheNodeModules-${{ hashFiles('package-lock.json') }}

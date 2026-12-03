@@ -49,7 +49,6 @@ export const recommendedExtensionJson: Linter.Config[] = [
     language: 'json/json',
     plugins: {
       'extension-json': manifestPlugin,
-      // @ts-ignore
       json,
     },
     rules: {

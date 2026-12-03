@@ -40,7 +40,6 @@ const createRuleTester = (cwd: string): RuleTester => {
   return new RuleTester({
     language: 'json/json',
     plugins: {
-      // @ts-ignore
       json,
     },
   })

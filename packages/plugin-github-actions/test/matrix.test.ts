@@ -20,6 +20,7 @@ jobs:
       errors: [
         {
           column: 5,
+          data: { value: 'abc' },
           endColumn: 16,
           endLine: 4,
           line: 4,

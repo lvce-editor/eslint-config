@@ -30,7 +30,6 @@ const recommended: Linter.Config[] = [
     },
     plugins: {
       devcontainer: plugin,
-      // @ts-ignore
       json,
     },
     rules: {

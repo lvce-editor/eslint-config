@@ -9,7 +9,6 @@ import * as rule from '../src/tsconfig-force-consistent-casing-in-file-names.ts'
 const ruleTester = new RuleTester({
   language: 'json/json',
   plugins: {
-    // @ts-ignore
     json,
   },
 })
@@ -44,7 +43,6 @@ ruleTester.run('force-consistent-casing-in-file-names', rule, {
   valid: [
     {
       code: '{"compilerOptions": { "forceConsistentCasingInFileNames": true }}',
-      // @ts-ignore
       language: 'json/json5',
     },
   ],

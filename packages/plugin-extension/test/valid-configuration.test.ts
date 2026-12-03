@@ -5,7 +5,6 @@ import * as rule from '../src/rules/valid-configuration.ts'
 const ruleTester = new RuleTester({
   language: 'json/json',
   plugins: {
-    // @ts-ignore
     json,
   },
 })

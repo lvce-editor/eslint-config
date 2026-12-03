@@ -3,6 +3,7 @@ import { defineConfig } from 'eslint/config'
 import e2eConfig from '../../plugin-e2e/src/index.ts'
 import { recommendedExtensionJson } from '../../plugin-extension/src/index.ts'
 import githubActionsConfig from '../../plugin-github-actions/src/index.ts'
+import nvmrcConfig from '../../plugin-nvmrc/src/index.ts'
 import tsconfigConfig from '../../plugin-tsconfig/src/index.ts'
 import { strict as virtualDomStrictConfig } from '../../plugin-virtual-dom/src/index.ts'
 
@@ -11,6 +12,7 @@ export default defineConfig([
   ...e2eConfig,
   ...recommendedExtensionJson,
   ...githubActionsConfig,
+  ...nvmrcConfig,
   ...tsconfigConfig,
   ...virtualDomStrictConfig,
 ])

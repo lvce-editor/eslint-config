@@ -198,6 +198,103 @@ const cases = [
     ],
     name: 'plugin-virtual-dom-clickable-div-role',
   },
+  {
+    expected: [
+      {
+        filePath: '.github/workflows/ci.yml:8',
+        message:
+          'Include ${{ runner.arch }} in the node_modules cache key. runner.os is the same on x64 and arm runners, so native modules would be restored on the wrong architecture.',
+      },
+    ],
+    name: 'plugin-github-actions-cache-key-includes-arch',
+  },
+  {
+    expected: [
+      {
+        filePath: '.github/workflows/ci.yml:5',
+        message: 'Set if-no-files-found: error on actions/upload-artifact. The default only warns, so a wrong path silently uploads nothing.',
+      },
+    ],
+    name: 'plugin-github-actions-upload-artifact-if-no-files-found',
+  },
+  {
+    expected: [
+      {
+        filePath: '.github/workflows/release.yml:5',
+        message:
+          'actions/upload-release-asset is archived and no longer maintained. Use softprops/action-gh-release with files, or gh release upload instead.',
+      },
+    ],
+    name: 'plugin-github-actions-no-deprecated-actions',
+  },
+  {
+    expected: [
+      {
+        filePath: 'tsconfig.json:9',
+        message: 'noFallthroughCasesInSwitch should be enabled',
+      },
+    ],
+    name: 'plugin-tsconfig-no-fallthrough-cases-in-switch',
+  },
+  {
+    expected: [
+      {
+        filePath: 'tsconfig.json:7',
+        message: 'libReplacement should be set to false, so TypeScript does not look up @typescript/lib-* packages',
+      },
+    ],
+    name: 'plugin-tsconfig-lib-replacement',
+  },
+  {
+    expected: [
+      {
+        filePath: 'tsconfig.json:7',
+        message: 'Use lowercase "webworker" instead of "WebWorker" for lib',
+      },
+      {
+        filePath: 'tsconfig.json:9',
+        message: 'Use lowercase "nodenext" instead of "NodeNext" for module',
+      },
+    ],
+    name: 'plugin-tsconfig-consistent-option-casing',
+  },
+  {
+    expected: [
+      {
+        filePath: '.nvmrc:1',
+        message: '.nvmrc should contain only "26.12.1", without a v prefix or extra whitespace',
+      },
+    ],
+    name: 'plugin-nvmrc-format',
+  },
+  {
+    expected: [
+      {
+        filePath: 'package.json:6',
+        message: '.nvmrc version 26.12.1 does not satisfy engines.node "^24.0.0"',
+      },
+    ],
+    name: 'plugin-nvmrc-engines-match-nvmrc',
+  },
+  {
+    expected: [
+      {
+        filePath: 'src/main.ts:2',
+        message: 'Move the user-facing text "Close Settings" into a strings module (for example UiStrings) so it can be translated.',
+      },
+    ],
+    name: 'plugin-virtual-dom-no-hardcoded-ui-strings',
+  },
+  {
+    expected: [
+      {
+        filePath: 'src/main.ts:2',
+        message:
+          'Do not call Date.now() while rendering. Read the value in a state update and render from state, so the same state always produces the same nodes.',
+      },
+    ],
+    name: 'plugin-virtual-dom-no-nondeterministic-render',
+  },
 ] as const
 
 test.each(cases)('$name', async ({ expected, name }) => {

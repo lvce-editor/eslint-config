@@ -9,7 +9,6 @@ import * as rule from '../src/tsconfig-exact-optional-property-types.ts'
 const ruleTester = new RuleTester({
   language: 'json/json',
   plugins: {
-    // @ts-ignore
     json,
   },
 })
@@ -44,7 +43,6 @@ ruleTester.run('exact-optional-property-types', rule, {
   valid: [
     {
       code: '{"compilerOptions": { "exactOptionalPropertyTypes": true }}',
-      // @ts-ignore
       language: 'json/json5',
     },
   ],

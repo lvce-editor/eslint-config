@@ -1,4 +1,4 @@
-export const add = (items: readonly any[]): number => {
+export const add = (items: readonly unknown[]): number => {
   let total = 0
   items.forEach((item) => {
     total += 1

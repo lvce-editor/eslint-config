@@ -18,4 +18,17 @@ export default defineConfig([
       'e2e/no-imports': 'off',
     },
   },
+  {
+    files: ['packages/plugin-tsconfig/src/*.ts'],
+    rules: {
+      // Like packages/*/src/rules, these rule modules receive mutable ESLint AST nodes and contexts.
+      '@typescript-eslint/prefer-readonly-parameter-types': 'off',
+    },
+  },
+  {
+    // TODO: type the ESLint AST nodes in this repository's rules, then remove this override.
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
+    },
+  },
 ])

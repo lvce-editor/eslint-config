@@ -1,6 +1,7 @@
 import type { Linter } from 'eslint'
 import * as parserYAML from 'yaml-eslint-parser'
 import * as actionVersions from './rules/action-versions.ts'
+import * as cacheKeyIncludesArch from './rules/cache-key-includes-arch.ts'
 import * as ciVersions from './rules/ci-versions.ts'
 import * as failFast from './rules/fail-fast.ts'
 import * as githubPages from './rules/github-pages.ts'
@@ -8,6 +9,7 @@ import * as githubToken from './rules/github-token.ts'
 import * as matrix from './rules/matrix.ts'
 import * as maxParallel from './rules/max-parallel.ts'
 import * as needs from './rules/needs.ts'
+import * as noDeprecatedActions from './rules/no-deprecated-actions.ts'
 import * as noE2eInRelease from './rules/no-e2e-in-release.ts'
 import * as noMeasureInRelease from './rules/no-measure-in-release.ts'
 import * as nodeVersionFile from './rules/node-version-file.ts'
@@ -20,6 +22,7 @@ import * as pythonVersion from './rules/python-version.ts'
 import * as releaseAction from './rules/release-action.ts'
 import * as shell from './rules/shell.ts'
 import * as timeoutMinutes from './rules/timeout-minutes.ts'
+import * as uploadArtifactIfNoFilesFound from './rules/upload-artifact-if-no-files-found.ts'
 import * as workingDirectory from './rules/working-directory.ts'
 
 const plugin = {
@@ -29,6 +32,7 @@ const plugin = {
   },
   rules: {
     'action-versions': actionVersions,
+    'cache-key-includes-arch': cacheKeyIncludesArch,
     'ci-versions': ciVersions,
     'fail-fast': failFast,
     'github-pages': githubPages,
@@ -36,6 +40,7 @@ const plugin = {
     matrix: matrix,
     'max-parallel': maxParallel,
     needs: needs,
+    'no-deprecated-actions': noDeprecatedActions,
     'no-e2e-in-release': noE2eInRelease,
     'no-measure-in-release': noMeasureInRelease,
     'node-version-file': nodeVersionFile,
@@ -48,6 +53,7 @@ const plugin = {
     'release-action': releaseAction,
     shell,
     'timeout-minutes': timeoutMinutes,
+    'upload-artifact-if-no-files-found': uploadArtifactIfNoFilesFound,
     'working-directory': workingDirectory,
   },
 }
@@ -63,6 +69,7 @@ const recommended: Linter.Config[] = [
     },
     rules: {
       'github-actions/action-versions': 'error',
+      'github-actions/cache-key-includes-arch': 'error',
       'github-actions/ci-versions': 'error',
       'github-actions/fail-fast': 'error',
       'github-actions/github-pages': 'error',
@@ -70,6 +77,7 @@ const recommended: Linter.Config[] = [
       'github-actions/matrix': 'off',
       'github-actions/max-parallel': 'error',
       'github-actions/needs': 'error',
+      'github-actions/no-deprecated-actions': 'error',
       'github-actions/no-e2e-in-release': 'error',
       'github-actions/no-measure-in-release': 'error',
       'github-actions/node-version-file': 'error',
@@ -82,6 +90,7 @@ const recommended: Linter.Config[] = [
       'github-actions/release-action': 'error',
       'github-actions/shell': 'error',
       'github-actions/timeout-minutes': 'error',
+      'github-actions/upload-artifact-if-no-files-found': 'error',
       'github-actions/working-directory': 'error',
     },
   },

@@ -5,7 +5,6 @@ import * as rule from '../src/rules/content-security-policy.ts'
 const ruleTester = new RuleTester({
   language: 'json/json',
   plugins: {
-    // @ts-ignore
     json,
   },
 })

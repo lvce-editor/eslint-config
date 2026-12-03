@@ -5,7 +5,6 @@ import * as rule from '../src/rules/allowed-image.ts'
 const ruleTester = new RuleTester({
   language: 'json/json',
   plugins: {
-    // @ts-ignore
     json,
   },
 })
