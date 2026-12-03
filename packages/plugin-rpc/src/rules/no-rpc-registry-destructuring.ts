@@ -1,4 +1,4 @@
-import type { Rule } from 'eslint'
+import type { Rule, Scope } from 'eslint'
 import type * as ESTree from 'estree'
 
 const rpcRegistryModule = '@lvce-editor/rpc-registry'
@@ -16,7 +16,7 @@ export const meta: Rule.RuleMetaData = {
   type: 'problem',
 }
 
-const findVariable = (scope: any, name: string): any => {
+const findVariable = (scope: Scope.Scope | null, name: string): Scope.Variable | undefined => {
   let currentScope = scope
   while (currentScope) {
     const variable = currentScope.set.get(name)
@@ -28,41 +28,55 @@ const findVariable = (scope: any, name: string): any => {
   return undefined
 }
 
-const isImportFromRpcRegistry = (definition: any): boolean => {
-  return definition.type === 'ImportBinding' && definition.parent?.source?.value === rpcRegistryModule
+const isImportFromRpcRegistry = (definition: Scope.Definition): definition is Scope.Definition & { type: 'ImportBinding' } => {
+  return definition.type === 'ImportBinding' && definition.parent.source.value === rpcRegistryModule
 }
 
-const isWorkerImport = (variable: any): boolean => {
-  return variable?.defs.some((definition: any) => {
-    if (!isImportFromRpcRegistry(definition) || definition.node?.type !== 'ImportSpecifier') {
-      return false
-    }
-    const { imported } = definition.node
-    return isWorkerName(imported?.name ?? imported?.value)
-  })
+const isWorkerImport = (variable: Scope.Variable | undefined): boolean => {
+  return (
+    variable?.defs.some((definition) => {
+      if (!isImportFromRpcRegistry(definition) || definition.node.type !== 'ImportSpecifier') {
+        return false
+      }
+      const { imported } = definition.node
+      return isWorkerName(imported.type === 'Identifier' ? imported.name : imported.value)
+    }) ?? false
+  )
 }
 
-const isRpcRegistryNamespaceImport = (variable: any): boolean => {
-  return variable?.defs.some((definition: any) => {
-    return isImportFromRpcRegistry(definition) && definition.node?.type === 'ImportNamespaceSpecifier'
-  })
+const isRpcRegistryNamespaceImport = (variable: Scope.Variable | undefined): boolean => {
+  return (
+    variable?.defs.some((definition) => {
+      return isImportFromRpcRegistry(definition) && definition.node.type === 'ImportNamespaceSpecifier'
+    }) ?? false
+  )
 }
 
-const unwrapExpression = (node: any): any => {
-  if (['ChainExpression', 'TSAsExpression', 'TSNonNullExpression', 'TSSatisfiesExpression', 'TSTypeAssertion'].includes(node?.type)) {
+// Wrappers that do not change the value: optional chaining and TypeScript assertions (not part of ESTree).
+const wrapperTypes = new Set(['ChainExpression', 'TSAsExpression', 'TSNonNullExpression', 'TSSatisfiesExpression', 'TSTypeAssertion'])
+
+const isNode = (node: unknown): node is ESTree.Node => {
+  return typeof node === 'object' && node !== null && 'type' in node && typeof node.type === 'string'
+}
+
+const unwrapExpression = (node: unknown): ESTree.Node | undefined => {
+  if (!isNode(node)) {
+    return undefined
+  }
+  if (wrapperTypes.has(node.type) && 'expression' in node) {
     return unwrapExpression(node.expression)
   }
   return node
 }
 
-const isWorkerProperty = (node: any): boolean => {
+const isWorkerProperty = (node: ESTree.MemberExpression): boolean => {
   if (node.computed) {
-    return node.property?.type === 'Literal' && isWorkerName(node.property.value)
+    return node.property.type === 'Literal' && isWorkerName(node.property.value)
   }
-  return node.property?.type === 'Identifier' && isWorkerName(node.property.name)
+  return node.property.type === 'Identifier' && isWorkerName(node.property.name)
 }
 
-const isWorkerExpression = (context: Rule.RuleContext, expression: any, node: ESTree.Node): boolean => {
+const isWorkerExpression = (context: Rule.RuleContext, expression: ESTree.Expression | null | undefined, node: ESTree.Node): boolean => {
   const unwrappedExpression = unwrapExpression(expression)
   const scope = context.sourceCode.getScope(node)
   if (unwrappedExpression?.type === 'Identifier') {
@@ -70,7 +84,7 @@ const isWorkerExpression = (context: Rule.RuleContext, expression: any, node: ES
   }
   if (
     unwrappedExpression?.type !== 'MemberExpression' ||
-    unwrappedExpression.object?.type !== 'Identifier' ||
+    unwrappedExpression.object.type !== 'Identifier' ||
     !isWorkerProperty(unwrappedExpression)
   ) {
     return false

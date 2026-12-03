@@ -1,16 +1,18 @@
-export const isArrayNode = (node: any): boolean => {
-  return node && node.type === 'Array'
+import type { AnyNode, ArrayNode, MemberNode, ObjectNode, StringNode } from '@humanwhocodes/momoa'
+
+export const isArrayNode = (node: AnyNode | null | undefined): node is ArrayNode => {
+  return node?.type === 'Array'
 }
 
-export const isObjectNode = (node: any): boolean => {
-  return node && node.type === 'Object'
+export const isObjectNode = (node: AnyNode | null | undefined): node is ObjectNode => {
+  return node?.type === 'Object'
 }
 
-export const isStringNode = (node: any): boolean => {
-  return node && node.type === 'String'
+export const isStringNode = (node: AnyNode | null | undefined): node is StringNode => {
+  return node?.type === 'String'
 }
 
-const getMemberName = (member: any): string | undefined => {
+const getMemberName = (member: MemberNode): string | undefined => {
   if (member.name.type === 'String') {
     return member.name.value
   }
@@ -20,14 +22,9 @@ const getMemberName = (member: any): string | undefined => {
   return undefined
 }
 
-export const findMember = (node: any, name: string): any => {
+export const findMember = (node: AnyNode | null | undefined, name: string): MemberNode | undefined => {
   if (!isObjectNode(node)) {
     return undefined
   }
-  for (const member of node.members) {
-    if (getMemberName(member) === name) {
-      return member
-    }
-  }
-  return undefined
+  return node.members.find((member) => getMemberName(member) === name)
 }

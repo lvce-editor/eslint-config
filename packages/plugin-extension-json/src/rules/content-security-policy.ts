@@ -1,3 +1,4 @@
+import type { AnyNode, ArrayNode, DocumentNode, ObjectNode } from '@humanwhocodes/momoa'
 import type { Rule } from 'eslint'
 import { findMember, isArrayNode, isObjectNode, isStringNode } from './ast.ts'
 
@@ -15,17 +16,17 @@ export const meta: Rule.RuleMetaData = {
   type: 'problem' as const,
 }
 
-const hasMainEntry = (manifest: any): boolean => {
+const hasMainEntry = (manifest: ObjectNode): boolean => {
   return Boolean(findMember(manifest, 'browser') || findMember(manifest, 'main'))
 }
 
-const isValidPolicyArray = (node: any): boolean => {
-  return isArrayNode(node) && node.elements.every((element: any) => isStringNode(element.value))
+const isValidPolicyArray = (node: AnyNode): node is ArrayNode => {
+  return isArrayNode(node) && node.elements.every((element) => isStringNode(element.value))
 }
 
-export const create = (context: Rule.RuleContext): { readonly Document: (node: any) => void } => {
+export const create = (context: Rule.RuleContext): { readonly Document: (node: DocumentNode) => void } => {
   return {
-    Document(node: any): void {
+    Document(node: DocumentNode): void {
       if (!isObjectNode(node.body)) {
         return
       }
@@ -47,7 +48,7 @@ export const create = (context: Rule.RuleContext): { readonly Document: (node: a
         return
       }
       const [firstDirective] = contentSecurityPolicy.value.elements
-      if (!firstDirective || firstDirective.value.value !== requiredFirstDirective) {
+      if (!firstDirective || !isStringNode(firstDirective.value) || firstDirective.value.value !== requiredFirstDirective) {
         context.report({
           loc: contentSecurityPolicy.name.loc,
           messageId: 'insecureContentSecurityPolicy',

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import * as rule from '../src/rules/post-create-command.ts'
 
-const createWorkspace = (packageJson: any): string => {
+const createWorkspace = (packageJson: object): string => {
   const workspace = mkdtempSync(join(tmpdir(), 'devcontainer-rule-'))
   mkdirSync(join(workspace, 'packages', 'e2e'), { recursive: true })
   writeFileSync(join(workspace, 'packages', 'e2e', 'package.json'), JSON.stringify(packageJson, null, 2))

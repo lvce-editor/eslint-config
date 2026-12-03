@@ -1,3 +1,4 @@
+import type { DocumentNode } from '@humanwhocodes/momoa'
 import type { Rule } from 'eslint'
 import { subset, validRange } from 'semver'
 
@@ -32,7 +33,7 @@ export const meta: Rule.RuleMetaData = {
   type: 'problem',
 }
 
-export const create = (context: Rule.RuleContext): { readonly Document: (node: any) => void } => {
+export const create = (context: Rule.RuleContext): { readonly Document: (node: DocumentNode) => void } => {
   const restrictions: Readonly<Record<string, string | false>> = { ...defaultRestrictions, ...context.options[0]?.restrictions }
   for (const [name, allowed] of Object.entries(restrictions)) {
     if (allowed !== false && !validRange(allowed)) {
@@ -40,15 +41,18 @@ export const create = (context: Rule.RuleContext): { readonly Document: (node: a
     }
   }
   return {
-    Document(node: any): void {
-      if (node.body?.type !== 'Object') {
+    Document(node: DocumentNode): void {
+      if (node.body.type !== 'Object') {
         return
       }
       for (const section of node.body.members) {
-        if (!dependencySections.has(section.name.value) || section.value.type !== 'Object') {
+        if (section.name.type !== 'String' || !dependencySections.has(section.name.value) || section.value.type !== 'Object') {
           continue
         }
         for (const dependency of section.value.members) {
+          if (dependency.name.type !== 'String') {
+            continue
+          }
           const name = dependency.name.value
           if (!Object.hasOwn(restrictions, name)) {
             continue
@@ -57,7 +61,7 @@ export const create = (context: Rule.RuleContext): { readonly Document: (node: a
           if (allowed === false) {
             context.report({ data: { name }, loc: dependency.name.loc, messageId: 'forbidden' })
           } else {
-            const version = dependency.value.value
+            const version = 'value' in dependency.value ? dependency.value.value : undefined
             if (typeof version !== 'string' || !validRange(version) || !subset(version, allowed, { includePrerelease: true })) {
               context.report({
                 data: { allowed, name, version: String(version) },
