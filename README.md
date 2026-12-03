@@ -69,6 +69,12 @@ try {
 }
 ```
 
+## Declared dependencies
+
+The default configuration enables `n/no-extraneous-import`: every imported package must be declared in a `package.json`
+of the project. In npm workspaces, the root and every workspace package count. Packages that are only installed as
+a transitive dependency, such as `@jest/globals` through `jest`, are reported.
+
 ## E2E test best practices
 
 The recommended e2e configuration also enables these rules for files under `e2e/`:

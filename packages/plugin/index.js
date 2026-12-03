@@ -552,6 +552,17 @@ const defaultConfig = tseslint.config(
       'e18e/ban-dependencies': 'off',
     },
   },
+  {
+    // Imported packages must be declared in a package.json of the project (in npm workspaces, any workspace
+    // package or the root counts), instead of only being installed as a transitive dependency.
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
+    plugins: {
+      n: nodePlugin,
+    },
+    rules: {
+      'n/no-extraneous-import': 'error',
+    },
+  },
   ...virtualDomPlugin.recommendedDependencies,
   ...e2ePlugin.default,
   ...e2ePlugin.recommendedUnitTest,
