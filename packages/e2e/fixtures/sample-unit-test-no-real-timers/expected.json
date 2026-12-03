@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "test/Add.test.ts:5",
+    "message": "Do not wait for real time with setTimeout in unit tests; it makes tests slow and flaky. Await the promise or event under test instead."
+  }
+]

@@ -3,7 +3,8 @@ import type { SemVer } from 'semver'
 import semver from 'semver'
 
 const defaultMinimumVersion = '20.0.0'
-const defaultMaximumVersion = '24.15.0'
+// Keep this at a release that nvmrc/insecure-version accepts; test/valid-version.test.ts checks both rules against it.
+export const defaultMaximumVersion = '26.14.0'
 const defaultBadVersions = ['24.16.0']
 const insecureVersionRanges = ['<22.23.4', '>=23 <24', '>=24 <24.22.1', '>=25 <26', '>=26 <26.12.1']
 const versionPattern = String.raw`^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$`
