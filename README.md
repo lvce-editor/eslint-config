@@ -69,6 +69,12 @@ try {
 }
 ```
 
+## Declared dependencies
+
+The default configuration enables `n/no-extraneous-import`: every imported package must be declared in a `package.json`
+of the project. In npm workspaces, the root and every workspace package count. Packages that are only installed as
+a transitive dependency, such as `@jest/globals` through `jest`, are reported.
+
 ## RPC packages
 
 `rpc/no-low-level-rpc-packages` (default config) reports imports of `@lvce-editor/ipc` and `@lvce-editor/json-rpc`.

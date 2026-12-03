@@ -7,5 +7,9 @@
   "scripts": {
     "lint": "eslint .",
     "lint:ci": "eslint . --format json --output-file result.json"
+  },
+  "devDependencies": {
+    "@jest/globals": "^30.5.2",
+    "eslint": "10.16.0"
   }
 }
