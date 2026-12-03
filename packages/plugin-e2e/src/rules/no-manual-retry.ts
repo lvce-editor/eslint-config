@@ -20,16 +20,14 @@ interface LoopBodyInfo {
   hasBreak: boolean
 }
 
-const isBreakableNode = (node: ESTree.Node): boolean => {
-  return (
-    node.type === 'DoWhileStatement' ||
-    node.type === 'ForInStatement' ||
-    node.type === 'ForOfStatement' ||
-    node.type === 'ForStatement' ||
-    node.type === 'SwitchStatement' ||
-    node.type === 'WhileStatement'
-  )
-}
+const breakableNodeTypes: readonly ESTree.Node['type'][] = [
+  'DoWhileStatement',
+  'ForInStatement',
+  'ForOfStatement',
+  'ForStatement',
+  'SwitchStatement',
+  'WhileStatement',
+]
 
 const scanLoopBody = (node: ESTree.Node, visitorKeys: SourceCode.VisitorKeys, breakTargetsLoop: boolean, info: LoopBodyInfo): void => {
   if (isFunctionNode(node)) {
@@ -41,7 +39,7 @@ const scanLoopBody = (node: ESTree.Node, visitorKeys: SourceCode.VisitorKeys, br
   if (breakTargetsLoop && node.type === 'BreakStatement' && !node.label) {
     info.hasBreak = true
   }
-  const childBreakTargetsLoop = breakTargetsLoop && !isBreakableNode(node)
+  const childBreakTargetsLoop = breakTargetsLoop && !breakableNodeTypes.includes(node.type)
   for (const child of getChildNodes(node, visitorKeys)) {
     scanLoopBody(child, visitorKeys, childBreakTargetsLoop, info)
   }
