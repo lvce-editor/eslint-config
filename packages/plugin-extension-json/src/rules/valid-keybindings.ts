@@ -1,3 +1,4 @@
+import type { AnyNode, DocumentNode } from '@humanwhocodes/momoa'
 import type { Rule } from 'eslint'
 import { findMember, isArrayNode, isObjectNode, isStringNode } from './ast.ts'
 
@@ -105,7 +106,7 @@ const isValidKey = (value: string): boolean => {
   return keyCount === 1
 }
 
-const reportKeybinding = (context: Rule.RuleContext, keybinding: any): void => {
+const reportKeybinding = (context: Rule.RuleContext, keybinding: AnyNode): void => {
   if (!isObjectNode(keybinding)) {
     context.report({
       loc: keybinding.loc,
@@ -143,9 +144,9 @@ const reportKeybinding = (context: Rule.RuleContext, keybinding: any): void => {
   }
 }
 
-export const create = (context: Rule.RuleContext): { readonly Document: (node: any) => void } => {
+export const create = (context: Rule.RuleContext): { readonly Document: (node: DocumentNode) => void } => {
   return {
-    Document(node: any): void {
+    Document(node: DocumentNode): void {
       if (!isObjectNode(node.body)) {
         return
       }

@@ -1,3 +1,4 @@
+import type { DocumentNode } from '@humanwhocodes/momoa'
 import type { Rule } from 'eslint'
 import { findMember, isObjectNode, isStringNode } from './ast.ts'
 
@@ -38,11 +39,11 @@ const getAllowedImages = (context: Rule.RuleContext): readonly string[] => {
   return defaultAllowedImages
 }
 
-export const create = (context: Rule.RuleContext): { readonly Document: (node: any) => void } => {
+export const create = (context: Rule.RuleContext): { readonly Document: (node: DocumentNode) => void } => {
   const allowedImages = new Set(getAllowedImages(context))
 
   return {
-    Document(node: any): void {
+    Document(node: DocumentNode): void {
       if (!isObjectNode(node.body)) {
         context.report({
           loc: node.loc,

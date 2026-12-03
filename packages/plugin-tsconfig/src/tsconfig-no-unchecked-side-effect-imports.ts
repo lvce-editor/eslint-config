@@ -11,6 +11,6 @@ export const meta: Rule.RuleMetaData = {
   type: 'problem' as const,
 }
 
-export const create = (context: any): ReturnType<typeof tsConfigCompilerOption.create> => {
+export const create = (context: Rule.RuleContext): ReturnType<typeof tsConfigCompilerOption.create> => {
   return tsConfigCompilerOption.create(context, 'noUncheckedSideEffectImports')
 }

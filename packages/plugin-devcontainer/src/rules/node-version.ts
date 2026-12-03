@@ -1,3 +1,4 @@
+import type { DocumentNode } from '@humanwhocodes/momoa'
 import type { Rule } from 'eslint'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -27,9 +28,9 @@ const readNvmrcMajor = (filename: string): string | undefined => {
   }
 }
 
-export const create = (context: Rule.RuleContext): { readonly Document: (node: any) => void } => {
+export const create = (context: Rule.RuleContext): { readonly Document: (node: DocumentNode) => void } => {
   return {
-    Document(node: any): void {
+    Document(node: DocumentNode): void {
       if (!isObjectNode(node.body)) {
         return
       }
@@ -37,7 +38,7 @@ export const create = (context: Rule.RuleContext): { readonly Document: (node: a
       if (!image || !isStringNode(image.value)) {
         return
       }
-      const imageMajor = image.value.value.match(nodeImagePattern)?.[1]
+      const imageMajor = nodeImagePattern.exec(image.value.value)?.[1]
       const nvmrcMajor = readNvmrcMajor(context.filename)
       if (imageMajor && nvmrcMajor && imageMajor !== nvmrcMajor) {
         context.report({

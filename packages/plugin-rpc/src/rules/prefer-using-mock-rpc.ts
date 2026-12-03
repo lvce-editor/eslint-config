@@ -1,20 +1,21 @@
 import type { Rule } from 'eslint'
+import type * as ESTree from 'estree'
 
-const isMockRpcVariable = (declaration: any): boolean => {
-  return declaration?.id?.type === 'Identifier' && declaration.id.name === 'mockRpc'
+const isMockRpcVariable = (declaration: ESTree.VariableDeclarator): boolean => {
+  return declaration.id.type === 'Identifier' && declaration.id.name === 'mockRpc'
 }
 
-const isRegisterMockRpcCall = (expression: any): boolean => {
+const isRegisterMockRpcCall = (expression: ESTree.Expression | null | undefined): boolean => {
   return (
     expression?.type === 'CallExpression' &&
-    expression.callee?.type === 'MemberExpression' &&
-    expression.callee.property?.type === 'Identifier' &&
+    expression.callee.type === 'MemberExpression' &&
+    expression.callee.property.type === 'Identifier' &&
     expression.callee.property.name === 'registerMockRpc'
   )
 }
 
-const shouldUseUsing = (node: any): boolean => {
-  return node.declarations.some((declaration: any) => isMockRpcVariable(declaration) && isRegisterMockRpcCall(declaration.init))
+const shouldUseUsing = (node: ESTree.VariableDeclaration): boolean => {
+  return node.declarations.some((declaration) => isMockRpcVariable(declaration) && isRegisterMockRpcCall(declaration.init))
 }
 
 export const meta: Rule.RuleMetaData = {
@@ -29,7 +30,7 @@ export const meta: Rule.RuleMetaData = {
 
 export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   return {
-    VariableDeclaration(node: any): void {
+    VariableDeclaration(node: ESTree.VariableDeclaration & Rule.NodeParentExtension): void {
       if (!shouldUseUsing(node) || node.kind === 'using') {
         return
       }

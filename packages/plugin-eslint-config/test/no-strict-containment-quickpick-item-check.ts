@@ -26,3 +26,12 @@ const allowedMessages = linter.verify(
   { filename: 'test.css' },
 )
 assert.deepEqual(allowedMessages, [])
+
+// contain: strict after another declaration is still reported, and the position points at the declaration.
+const laterDeclarationMessages = linter.verify('.QuickPickItem {\n  color: red;\n  contain: strict;\n}', recommendedQuickPickCss, {
+  filename: 'test.css',
+})
+assert.equal(laterDeclarationMessages.length, 1)
+assert.equal(laterDeclarationMessages[0]?.messageId, 'avoidStrictContainment')
+assert.equal(laterDeclarationMessages[0].line, 3)
+assert.equal(laterDeclarationMessages[0].column, 3)

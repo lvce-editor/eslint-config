@@ -1,17 +1,19 @@
-declare const config: readonly any[]
-declare const recommendedNode: readonly any[]
-declare const recommendedTsconfig: readonly any[]
-declare const recommendedActions: readonly any[]
-declare const recommendedNvmrc: readonly any[]
-declare const recommendedRegex: readonly any[]
-declare const recommendedVirtualDom: readonly any[]
-declare const recommendedVirtualDomStrict: readonly any[]
-declare const recommendedE2e: readonly any[]
-declare const recommendedDevcontainer: readonly any[]
-declare const recommendedExtension: readonly any[]
-declare const recommendedExtensionJson: readonly any[]
-declare const recommendedRpc: readonly any[]
-declare const recommendedEslintConfig: readonly any[]
+import type { Linter } from 'eslint'
+
+declare const config: readonly Linter.Config[]
+declare const recommendedNode: readonly Linter.Config[]
+declare const recommendedTsconfig: readonly Linter.Config[]
+declare const recommendedActions: readonly Linter.Config[]
+declare const recommendedNvmrc: readonly Linter.Config[]
+declare const recommendedRegex: readonly Linter.Config[]
+declare const recommendedVirtualDom: readonly Linter.Config[]
+declare const recommendedVirtualDomStrict: readonly Linter.Config[]
+declare const recommendedE2e: readonly Linter.Config[]
+declare const recommendedDevcontainer: readonly Linter.Config[]
+declare const recommendedExtension: readonly Linter.Config[]
+declare const recommendedExtensionJson: readonly Linter.Config[]
+declare const recommendedRpc: readonly Linter.Config[]
+declare const recommendedEslintConfig: readonly Linter.Config[]
 
 export { recommendedNode }
 export { recommendedTsconfig }

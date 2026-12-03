@@ -1,3 +1,4 @@
+import type { MemberNode } from '@humanwhocodes/momoa'
 import type { Rule } from 'eslint'
 
 export const meta: Rule.RuleMetaData = {
@@ -10,9 +11,9 @@ export const meta: Rule.RuleMetaData = {
   type: 'problem' as const,
 }
 
-export const create = (context: any): { readonly Member: (node: any) => void } => {
+export const create = (context: Rule.RuleContext): { readonly Member: (node: MemberNode) => void } => {
   return {
-    Member(node: any): void {
+    Member(node: MemberNode): void {
       if (node.name.type !== 'String' || node.name.value !== 'compilerOptions' || node.value.type !== 'Object') {
         return
       }
@@ -21,7 +22,7 @@ export const create = (context: any): { readonly Member: (node: any) => void } =
         if (member.name.type !== 'String' || member.name.value !== 'skipLibCheck') {
           continue
         }
-        if (member.value.value === true) {
+        if (member.value.type === 'Boolean' && member.value.value === true) {
           context.report({
             loc: member.name.loc,
             messageId: 'skipLibCheck',

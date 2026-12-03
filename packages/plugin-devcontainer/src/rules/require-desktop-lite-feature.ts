@@ -1,3 +1,4 @@
+import type { DocumentNode } from '@humanwhocodes/momoa'
 import type { Rule } from 'eslint'
 import { findMember, isObjectNode } from './ast.ts'
 
@@ -15,9 +16,9 @@ export const meta: Rule.RuleMetaData = {
   type: 'problem' as const,
 }
 
-export const create = (context: Rule.RuleContext): { readonly Document: (node: any) => void } => {
+export const create = (context: Rule.RuleContext): { readonly Document: (node: DocumentNode) => void } => {
   return {
-    Document(node: any): void {
+    Document(node: DocumentNode): void {
       if (!isObjectNode(node.body)) {
         context.report({
           loc: node.loc,

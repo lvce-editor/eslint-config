@@ -1,15 +1,15 @@
+import type { CssNode, Rule as CssRule } from '@eslint/css-tree'
 import type { Rule } from 'eslint'
 
-const containsQuickPickItem = (node: any): boolean => {
-  if (!node) {
-    return false
-  }
+const containsQuickPickItem = (node: CssNode): boolean => {
   if (node.type === 'ClassSelector' && node.name === 'QuickPickItem') {
     return true
   }
+  if (!('children' in node) || !node.children) {
+    return false
+  }
   let found = false
-  const children = node.children ?? []
-  for (const child of children) {
+  for (const child of node.children) {
     found ||= containsQuickPickItem(child)
   }
   return found
@@ -26,11 +26,11 @@ export const meta: Rule.RuleMetaData = {
   type: 'problem',
 }
 
-export const create = (context: Rule.RuleContext): Rule.RuleListener => {
-  const sourceCode = context.sourceCode as any
+export const create = (context: Rule.RuleContext): { readonly Rule: (cssRule: CssRule) => void } => {
+  const { text } = context.sourceCode
   return {
-    Rule(cssRule: any): void {
-      if (cssRule.type !== 'Rule' || !cssRule.prelude?.children || !cssRule.block?.children) {
+    Rule(cssRule: CssRule): void {
+      if (cssRule.prelude.type !== 'SelectorList') {
         return
       }
       let appliesToQuickPickItem = false
@@ -41,17 +41,17 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
         return
       }
       for (const declaration of cssRule.block.children) {
-        if (declaration.type !== 'Declaration' || declaration.property.toLowerCase() !== 'contain') {
-          return
+        if (declaration.type !== 'Declaration' || declaration.property.toLowerCase() !== 'contain' || !declaration.value.loc) {
+          continue
         }
-        const value = sourceCode
-          .getText(declaration.value)
+        const value = text
+          .slice(declaration.value.loc.start.offset, declaration.value.loc.end.offset)
           .replaceAll(/\/\*[\s\S]*?\*\//gu, '')
           .trim()
         if (/^strict$/iu.test(value)) {
           context.report({
+            loc: declaration.loc ?? cssRule.prelude.loc ?? { column: 0, line: 1 },
             messageId: 'avoidStrictContainment',
-            node: declaration,
           })
         }
       }

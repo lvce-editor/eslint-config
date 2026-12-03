@@ -37,10 +37,11 @@ void test('extension preset explains missing type information', () => {
 })
 
 void test('default configuration includes extension provider checks', () => {
-  equal(
-    defaultConfig.some((config: any) => config.rules?.['extension/no-empty-optional-provider-method'] === 'error'),
-    true,
-  )
+  let enabled = false
+  for (const config of defaultConfig) {
+    enabled ||= config.rules?.['extension/no-empty-optional-provider-method'] === 'error'
+  }
+  equal(enabled, true)
 })
 
 void test('default configuration and standalone manifest preset preserve the manifest rule IDs', () => {

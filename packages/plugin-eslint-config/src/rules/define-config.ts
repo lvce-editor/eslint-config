@@ -9,12 +9,12 @@ interface DefineConfigBindings {
   readonly namespaces: ReadonlySet<string>
 }
 
-const getImportedName = (specifier: any): string | undefined => {
+const getImportedName = (specifier: ESTree.ImportSpecifier): string | undefined => {
   const { imported } = specifier
-  if (imported?.type === 'Identifier') {
+  if (imported.type === 'Identifier') {
     return imported.name
   }
-  if (imported?.type === 'Literal' && typeof imported.value === 'string') {
+  if (imported.type === 'Literal' && typeof imported.value === 'string') {
     return imported.value
   }
   return undefined
@@ -38,14 +38,14 @@ const getDefineConfigBindings = (program: ESTree.Program): DefineConfigBindings 
   return { named, namespaces }
 }
 
-const isDefineConfigProperty = (node: any): boolean => {
+const isDefineConfigProperty = (node: ESTree.MemberExpression): boolean => {
   if (node.computed) {
-    return node.property?.type === 'Literal' && node.property.value === defineConfigName
+    return node.property.type === 'Literal' && node.property.value === defineConfigName
   }
-  return node.property?.type === 'Identifier' && node.property.name === defineConfigName
+  return node.property.type === 'Identifier' && node.property.name === defineConfigName
 }
 
-const isDefineConfigCall = (node: any, bindings: DefineConfigBindings): boolean => {
+const isDefineConfigCall = (node: ESTree.ExportDefaultDeclaration['declaration'], bindings: DefineConfigBindings): boolean => {
   if (node.type !== 'CallExpression') {
     return false
   }

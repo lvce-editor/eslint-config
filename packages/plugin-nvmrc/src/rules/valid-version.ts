@@ -1,4 +1,5 @@
 import type { Rule } from 'eslint'
+import type * as ESTree from 'estree'
 import type { SemVer } from 'semver'
 import semver from 'semver'
 
@@ -82,7 +83,7 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   }
 
   return {
-    Program(node: any): void {
+    Program(node: ESTree.Program): void {
       const value = context.sourceCode.text.trim()
       const version = parseVersion(value)
       if (!version) {
@@ -146,7 +147,7 @@ export const insecureVersionRule: Rule.RuleModule = {
     }
 
     return {
-      Program(node: any): void {
+      Program(node: ESTree.Program): void {
         const value = context.sourceCode.text.trim()
         const version = parseVersion(value)
         if (!version || insecureVersionRanges.every((range) => !semver.satisfies(version, range))) {
