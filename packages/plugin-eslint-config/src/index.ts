@@ -1,9 +1,11 @@
 import type { Linter } from 'eslint'
 import css from '@eslint/css'
+import json from '@eslint/json'
 import * as defineConfig from './rules/define-config.ts'
 import * as noStrictContainmentQuickPickItem from './rules/no-strict-containment-quickpick-item.ts'
 import * as preferRecommendedActions from './rules/prefer-recommended-actions.ts'
 import * as preferRecommendedRegex from './rules/prefer-recommended-regex.ts'
+import * as prettierConfig from './rules/prettier-config.ts'
 
 const plugin = {
   configs: {},
@@ -16,6 +18,7 @@ const plugin = {
     'no-strict-containment-quickpick-item': noStrictContainmentQuickPickItem,
     'prefer-recommended-actions': preferRecommendedActions,
     'prefer-recommended-regex': preferRecommendedRegex,
+    'prettier-config': prettierConfig,
   },
 }
 
@@ -33,7 +36,21 @@ const recommended: Linter.Config[] = [
   },
 ]
 
-export default recommended
+export const recommendedPackageJson: Linter.Config[] = [
+  {
+    files: ['**/package.json'],
+    language: 'json/json',
+    plugins: {
+      'eslint-config': plugin,
+      json,
+    },
+    rules: {
+      'eslint-config/prettier-config': 'error',
+    },
+  },
+]
+
+export default [...recommended, ...recommendedPackageJson]
 
 export const recommendedQuickPickCss: Linter.Config[] = [
   {

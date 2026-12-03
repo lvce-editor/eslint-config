@@ -69,6 +69,17 @@ try {
 }
 ```
 
+## Prettier configuration
+
+`eslint-config/prettier-config` (default config) requires the shared Prettier configuration in `package.json`:
+
+```json
+"prettier": { "printWidth": 150, "semi": false, "singleQuote": true }
+```
+
+A different `prettier` value is auto-fixed. A workspace root (a `package.json` with `workspaces`) without a `prettier`
+key or a `.prettierrc*`/`prettier.config.*` file is reported. Pass `{ config: {...} }` to require a different configuration.
+
 ## Declared dependencies
 
 The default configuration enables `n/no-extraneous-import`: every imported package must be declared in a `package.json`
