@@ -295,6 +295,15 @@ const cases = [
     ],
     name: 'plugin-virtual-dom-no-nondeterministic-render',
   },
+  {
+    expected: [
+      {
+        filePath: 'src/main.ts:1',
+        message: 'Create virtual DOM nodes directly as plain objects and arrays instead of using `node(...)` and flattening a nested tree.',
+      },
+    ],
+    name: 'plugin-virtual-dom-no-element-helper-node',
+  },
 ] as const
 
 test.each(cases)('$name', async ({ expected, name }) => {

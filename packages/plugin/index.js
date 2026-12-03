@@ -554,6 +554,7 @@ const defaultConfig = tseslint.config(
   },
   ...virtualDomPlugin.recommendedDependencies,
   ...e2ePlugin.default,
+  ...e2ePlugin.recommendedUnitTest,
   ...devcontainerPlugin.default,
   ...extensionPlugin.recommendedExtensionJson,
   ...extensionPlugin.default,
@@ -591,6 +592,8 @@ export const recommendedVirtualDom = [...virtualDomPlugin.default]
 export const recommendedVirtualDomStrict = [...virtualDomPlugin.strict]
 
 export const recommendedE2e = [...e2ePlugin.default]
+
+export const recommendedUnitTest = [...e2ePlugin.recommendedUnitTest]
 
 export const recommendedDevcontainer = [...devcontainerPlugin.default]
 

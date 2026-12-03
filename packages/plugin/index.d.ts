@@ -7,6 +7,7 @@ declare const recommendedRegex: readonly any[]
 declare const recommendedVirtualDom: readonly any[]
 declare const recommendedVirtualDomStrict: readonly any[]
 declare const recommendedE2e: readonly any[]
+declare const recommendedUnitTest: readonly any[]
 declare const recommendedDevcontainer: readonly any[]
 declare const recommendedExtension: readonly any[]
 declare const recommendedExtensionJson: readonly any[]
@@ -21,6 +22,7 @@ export { recommendedRegex }
 export { recommendedVirtualDom }
 export { recommendedVirtualDomStrict }
 export { recommendedE2e }
+export { recommendedUnitTest }
 export { recommendedDevcontainer }
 export { recommendedExtension }
 export { recommendedExtensionJson }
