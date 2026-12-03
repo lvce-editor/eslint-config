@@ -1,5 +1,7 @@
 import type { Linter } from 'eslint'
+import * as noManualJsonRpcMessages from './rules/no-manual-json-rpc-messages.ts'
 import * as noRpcRegistryDestructuring from './rules/no-rpc-registry-destructuring.ts'
+import * as preferRegistryMethod from './rules/prefer-registry-method.ts'
 import * as preferUsingMockRpc from './rules/prefer-using-mock-rpc.ts'
 
 const plugin = {
@@ -9,8 +11,10 @@ const plugin = {
     version: '0.0.1',
   },
   rules: {
+    'no-manual-json-rpc-messages': noManualJsonRpcMessages,
     'no-renderer-worker-destructuring': noRpcRegistryDestructuring,
     'no-rpc-registry-destructuring': noRpcRegistryDestructuring,
+    'prefer-registry-method': preferRegistryMethod,
     'prefer-using-mock-rpc': preferUsingMockRpc,
   },
 }
@@ -22,7 +26,9 @@ const recommended: Linter.Config[] = [
       rpc: plugin,
     },
     rules: {
+      'rpc/no-manual-json-rpc-messages': 'error',
       'rpc/no-rpc-registry-destructuring': 'error',
+      'rpc/prefer-registry-method': 'error',
       'rpc/prefer-using-mock-rpc': 'error',
     },
   },

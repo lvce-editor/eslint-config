@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "src/parts/SendData/SendData.ts:6",
+    "message": "Do not build JSON-RPC messages by hand. Use rpc.send('Viewlet.send', ...) or rpc.invoke('Viewlet.send', ...) from @lvce-editor/rpc instead."
+  }
+]
