@@ -18,7 +18,7 @@ fi
 
 function updateDependencies {
   echo "updating dependencies in $(pwd)..."
-  ncu -u -x @types/node -x @babel/preset-typescript
+  ncu -u -x @types/node -x @babel/preset-typescript -x typescript
 }
 
 updateDependencies

@@ -36,16 +36,7 @@ const isWriteExpression = (node: ESTree.MemberExpression): boolean => {
 export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   return {
     MemberExpression(node: ESTree.MemberExpression): void {
-      if (node.computed) {
-        return
-      }
-      if (!isIdentifier(node.object) || node.object.name !== 'layout') {
-        return
-      }
-      if (!isIdentifier(node.property)) {
-        return
-      }
-      if (isWriteExpression(node)) {
+      if (node.computed || !isIdentifier(node.object) || node.object.name !== 'layout' || !isIdentifier(node.property) || isWriteExpression(node)) {
         return
       }
       context.report({

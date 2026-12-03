@@ -10,12 +10,12 @@
   "license": "MIT",
   "description": "End-to-end tests for the ESLint configuration.",
   "devDependencies": {
-    "@jest/globals": "^30.4.1",
+    "@jest/globals": "^30.5.2",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.10.6",
-    "execa": "^9.6.1",
-    "jest": "^30.4.2",
-    "ts-jest": "^29.4.11"
+    "execa": "^10.2.1",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15"
   },
   "jest": {
     "injectGlobals": false,

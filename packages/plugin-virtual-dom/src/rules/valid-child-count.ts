@@ -94,7 +94,7 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
         const element = node.elements[index]
         const childCount = getStaticChildCount(element)
         const childCountNode = getChildCountNode(element)
-        if (childCount !== undefined && !isValidChildCount(childCount) && childCountNode) {
+        if (childCountNode && childCount !== undefined && !isValidChildCount(childCount)) {
           context.report({
             messageId: 'invalidChildCount',
             node: childCountNode,

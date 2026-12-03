@@ -102,17 +102,15 @@ const isStatic = (sourceCode: SourceCode, node: ESTree.Node, seen = new Set<Scop
 export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   return {
     CallExpression(node: ESTree.CallExpression): void {
-      if (node.type !== 'CallExpression' || node.optional || !isMergeClassNames(context.sourceCode, node.callee)) {
-        return
-      }
       if (
+        node.type !== 'CallExpression' ||
+        node.optional ||
+        !isMergeClassNames(context.sourceCode, node.callee) ||
         context.sourceCode.getAncestors(node).every((ancestor) => {
           return !['ArrowFunctionExpression', 'FunctionDeclaration', 'FunctionExpression'].includes(ancestor.type)
-        })
+        }) ||
+        node.arguments.some((argument) => !isStatic(context.sourceCode, argument))
       ) {
-        return
-      }
-      if (node.arguments.some((argument) => !isStatic(context.sourceCode, argument))) {
         return
       }
       context.report({ messageId: 'hoistClassNames', node })

@@ -88,10 +88,7 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
     FunctionExpression: enterFunction,
     'FunctionExpression:exit': exitFunction,
     VariableDeclarator(node: ESTree.Node): void {
-      if (!isVariableDeclaratorNode(node)) {
-        return
-      }
-      if (!isObjectPatternNode(node.id) || !isIdentifierNode(node.init)) {
+      if (!isVariableDeclaratorNode(node) || !isObjectPatternNode(node.id) || !isIdentifierNode(node.init)) {
         return
       }
       const currentFunctionParameterNames = functionParameterNames.at(-1)
