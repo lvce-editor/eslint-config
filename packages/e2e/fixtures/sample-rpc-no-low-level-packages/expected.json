@@ -1,5 +1,9 @@
 [
   {
+    "filePath": "package.json:12",
+    "message": "Dependency \"@lvce-editor/ipc\" is not allowed. Use @lvce-editor/rpc instead."
+  },
+  {
     "filePath": "src/parts/CreateWorker/CreateWorker.ts:1",
     "message": "Do not import IpcParentWithNodeWorker from @lvce-editor/ipc. Use NodeWorkerRpcParent from @lvce-editor/rpc instead."
   }
