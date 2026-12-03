@@ -14,7 +14,8 @@
     "lint": "eslint . && prettier --check . && knip --no-config-hints",
     "test": "npm test --workspaces --if-present",
     "type-check": "tsc -b",
-    "update-action-versions": "node packages/build/src/updateActionVersions.ts"
+    "update-action-versions": "node packages/build/src/updateActionVersions.ts",
+    "update-rpc-registry-methods": "node packages/build/src/updateRpcRegistryMethods.ts"
   },
   "repository": {
     "type": "git",

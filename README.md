@@ -75,6 +75,35 @@ The default configuration enables `n/no-extraneous-import`: every imported packa
 of the project. In npm workspaces, the root and every workspace package count. Packages that are only installed as
 a transitive dependency, such as `@jest/globals` through `jest`, are reported.
 
+## RPC packages
+
+`rpc/no-low-level-rpc-packages` (default config) reports imports of `@lvce-editor/ipc` and `@lvce-editor/json-rpc`.
+Use `@lvce-editor/rpc`, which wraps both. For known classes the message names the replacement, for example
+`IpcParentWithNodeWorker` → `NodeWorkerRpcParent`. The `rpc` package itself can allow them:
+
+```js
+rules: {
+  'rpc/no-low-level-rpc-packages': ['error', { allow: ['@lvce-editor/ipc', '@lvce-editor/json-rpc'] }],
+  'virtual-dom/no-restricted-dependencies': ['error', { restrictions: { '@lvce-editor/ipc': '*', '@lvce-editor/json-rpc': '*' } }],
+}
+```
+
+`virtual-dom/no-restricted-dependencies` also forbids these two packages in `package.json`, and requires
+`@lvce-editor/rpc` `>=6.0.0`, `@lvce-editor/rpc-registry` `>=9.0.0` and `@lvce-editor/virtual-dom-worker` `>=11.0.0`.
+
+## RPC calls
+
+Both rules are in the default config.
+
+- `rpc/prefer-registry-method` reports `X.invoke('Command.id', ...)` when `X` is imported from `@lvce-editor/rpc-registry`
+  and the registry has a wrapper that passes its parameters straight through, for example
+  `RendererWorker.invoke('Preferences.get', key)` → `RendererWorker.getPreference(key)`. It auto-fixes when the argument
+  count matches the wrapper. The wrapper table is generated from a published `@lvce-editor/rpc-registry` version; update it with
+  `npm run update-rpc-registry-methods [version]`.
+- `rpc/no-manual-json-rpc-messages` reports hand-built `{ jsonrpc: '2.0', method: 'Namespace.method', ... }` objects. Use
+  `rpc.send(...)` or `rpc.invoke(...)` from `@lvce-editor/rpc`. Messages for other protocols, such as Language Server Protocol
+  methods like `initialize` or `textDocument/didOpen`, are not reported.
+
 ## E2E test best practices
 
 The recommended e2e configuration also enables these rules for files under `e2e/`:
