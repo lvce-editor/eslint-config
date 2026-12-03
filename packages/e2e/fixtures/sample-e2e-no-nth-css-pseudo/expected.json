@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "e2e/main.ts:2",
+    "message": "Do not use :nth-child/:nth-of-type in selectors. Use .nth(index) assigned to a descriptive variable instead."
+  }
+]

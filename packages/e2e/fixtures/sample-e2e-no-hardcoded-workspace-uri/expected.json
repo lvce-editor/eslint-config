@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "e2e/main.ts:4",
+    "message": "Do not hardcode memfs:// URIs. Build them from the FileSystem.getTmpDir() result instead."
+  }
+]
