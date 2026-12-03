@@ -90,3 +90,46 @@ example, omit `CompletionProvider.resolveCompletionItem` when there is nothing
 to resolve. Required methods, optional `void` methods, untyped objects, and methods that return a value
 or do work are left alone. The rule deliberately provides no automatic fix:
 removing a method can affect code that inspects a provider's properties.
+
+## TypeScript strictness
+
+The default configuration enables:
+
+- `@typescript-eslint/switch-exhaustiveness-check`: a `switch` over a union must handle every member, or have a
+  `default` case. Switches over non-union values don't need a `default`.
+- `@typescript-eslint/ban-ts-comment`: use `// @ts-expect-error -- reason` instead of `@ts-ignore` or
+  `@ts-nocheck`. Unlike `@ts-ignore`, TypeScript reports an `@ts-expect-error` that is no longer needed.
+- `@typescript-eslint/no-explicit-any`: use a precise type, a generic, or `unknown` instead of `any`.
+
+## GitHub Actions, tsconfig, .nvmrc and virtual-dom rules
+
+| Rule                                               | Preset                  | Enforces                                                                                                                                                     |
+| -------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `github-actions/cache-key-includes-arch`           | `recommendedActions`    | `node_modules` cache keys include `${{ runner.arch }}`, because `runner.os` is the same on x64 and arm runners. Auto-fix.                                    |
+| `github-actions/upload-artifact-if-no-files-found` | `recommendedActions`    | `actions/upload-artifact` sets `if-no-files-found: error`, so a wrong path fails instead of warning. Auto-fix.                                               |
+| `github-actions/no-deprecated-actions`             | `recommendedActions`    | No archived actions such as `actions/upload-release-asset`. Extend the list with the `deprecated` option.                                                    |
+| `tsconfig/no-fallthrough-cases-in-switch`          | `recommendedTsconfig`   | `noFallthroughCasesInSwitch: true`.                                                                                                                          |
+| `tsconfig/lib-replacement`                         | `recommendedTsconfig`   | `libReplacement: false`, so TypeScript doesn't look up `@typescript/lib-*` packages.                                                                         |
+| `tsconfig/consistent-option-casing`                | `recommendedTsconfig`   | Lowercase values for `target`, `module`, `moduleResolution`, `lib` and similar options, as `tsc --init` writes them. Auto-fix.                               |
+| `tsconfig/no-unchecked-indexed-access`             | off, opt in             | `noUncheckedIndexedAccess: true`. Off by default because adopting it usually needs many code changes.                                                        |
+| `nvmrc/format`                                     | `recommendedNvmrc`      | `.nvmrc` contains only the version, such as `26.12.1`, without a `v` prefix. Auto-fix.                                                                       |
+| `nvmrc/engines-match-nvmrc`                        | `recommendedNvmrc`      | The nearest `.nvmrc` version satisfies `package.json` `engines.node`, and the range doesn't allow Node.js older than `minimumVersion` (default `20.0.0`).    |
+| `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom` | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files. |
+| `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom` | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.   |
+
+To opt in to `noUncheckedIndexedAccess`:
+
+```js
+import * as config from '@lvce-editor/eslint-config'
+
+export default [
+  ...config.default,
+  ...config.recommendedTsconfig,
+  {
+    files: ['**/tsconfig.json'],
+    rules: {
+      'tsconfig/no-unchecked-indexed-access': 'error',
+    },
+  },
+]
+```

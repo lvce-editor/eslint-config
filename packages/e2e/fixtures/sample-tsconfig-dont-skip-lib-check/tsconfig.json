@@ -4,8 +4,8 @@
     "checkJs": true,
     "target": "esnext",
     "types": ["node"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "skipLibCheck": true,
     "noEmit": true,
     "allowSyntheticDefaultImports": true,
@@ -21,7 +21,9 @@
     "noUnusedLocals": true,
     "noUncheckedSideEffectImports": true,
     "erasableSyntaxOnly": true,
-    "exactOptionalPropertyTypes": true
+    "exactOptionalPropertyTypes": true,
+    "libReplacement": false,
+    "noFallthroughCasesInSwitch": true
   },
   "include": ["src"]
 }

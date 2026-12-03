@@ -6,7 +6,7 @@ const invalidEvent = {
 
 const invalidTextProperty = {
   childCount: 0,
-  text: 'settings',
+  text: settingsLabel,
   type: VirtualDomElements.Span,
 }
 

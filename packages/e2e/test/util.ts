@@ -15,10 +15,8 @@ const parseFile = (file: any, fixturePath: string): readonly any[] => {
   const fixtureUri = pathToFileURL(fixturePath).toString()
   const uri = pathToFileURL(file.filePath).toString()
   const relative = uri.slice(fixtureUri.length + 1)
-  const parsed: any[] = Array.from(file.messages, (message) => ({
-    // @ts-ignore
+  const parsed: any[] = Array.from(file.messages, (message: { readonly line: number; readonly message: string }) => ({
     filePath: `${relative}:${message.line}`,
-    // @ts-ignore
     message: message.message,
   }))
   return parsed

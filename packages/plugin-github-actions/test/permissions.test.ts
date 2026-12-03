@@ -18,6 +18,7 @@ ruleTester.run('permissions', rule, {
       errors: [
         {
           column: 1,
+          data: { value: 'abc' },
           endColumn: 18,
           endLine: 3,
           line: 1,

@@ -4,10 +4,12 @@
     "allowImportingTsExtensions": true,
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": false,
-    "moduleResolution": "NodeNext",
+    "moduleResolution": "nodenext",
     "noImplicitAny": true,
     "noUncheckedSideEffectImports": true,
     "skipLibCheck": false,
-    "strict": true
+    "strict": true,
+    "libReplacement": false,
+    "noFallthroughCasesInSwitch": true
   }
 }

@@ -48,8 +48,7 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
               if (!items.includes(pair.value.value)) {
                 context.report({
                   data: {
-                    // @ts-ignore
-                    value: pair.value,
+                    value: pair.value.value,
                   },
                   messageId: 'unsupportedPermission',
                   node,
@@ -59,8 +58,7 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
           } else {
             context.report({
               data: {
-                // @ts-ignore
-                value: pair,
+                value: pair.key.value,
               },
               messageId: 'unsupportedPermission',
               node: pair.key,

@@ -8,8 +8,10 @@ import * as noConditionalSpread from './rules/no-conditional-spread.ts'
 import * as noElementHelper from './rules/no-element-helper.ts'
 import * as noEmptyAria from './rules/no-empty-aria.ts'
 import * as noEmptyClassName from './rules/no-empty-class-name.ts'
+import * as noHardcodedUiStrings from './rules/no-hardcoded-ui-strings.ts'
 import * as noInlineEventHandlers from './rules/no-inline-event-handlers.ts'
 import * as noInlineStyle from './rules/no-inline-style.ts'
+import * as noNondeterministicRender from './rules/no-nondeterministic-render.ts'
 import * as noNullishAttributeValues from './rules/no-nullish-attribute-values.ts'
 import * as noObjectAttributeValues from './rules/no-object-attribute-values.ts'
 import * as noPositiveTabIndex from './rules/no-positive-tab-index.ts'
@@ -49,8 +51,10 @@ const plugin = {
     'no-element-helper': noElementHelper,
     'no-empty-aria': noEmptyAria,
     'no-empty-class-name': noEmptyClassName,
+    'no-hardcoded-ui-strings': noHardcodedUiStrings,
     'no-inline-event-handlers': noInlineEventHandlers,
     'no-inline-style': noInlineStyle,
+    'no-nondeterministic-render': noNondeterministicRender,
     'no-nullish-attribute-values': noNullishAttributeValues,
     'no-object-attribute-values': noObjectAttributeValues,
     'no-positive-tab-index': noPositiveTabIndex,
@@ -82,7 +86,6 @@ export const recommendedDependencies: Linter.Config[] = [
     files: ['**/package.json'],
     language: 'json/json',
     plugins: {
-      // @ts-ignore
       json,
       'virtual-dom': plugin,
     },
@@ -107,8 +110,10 @@ const recommended: Linter.Config[] = [
       'virtual-dom/no-element-helper': 'error',
       'virtual-dom/no-empty-aria': 'error',
       'virtual-dom/no-empty-class-name': 'error',
+      'virtual-dom/no-hardcoded-ui-strings': 'error',
       'virtual-dom/no-inline-event-handlers': 'error',
       'virtual-dom/no-inline-style': 'error',
+      'virtual-dom/no-nondeterministic-render': 'error',
       'virtual-dom/no-object-attribute-values': 'error',
       'virtual-dom/no-raw-text-children': 'error',
       'virtual-dom/no-shared-event-listener-handlers': 'error',
@@ -130,6 +135,8 @@ const recommended: Linter.Config[] = [
     rules: {
       'virtual-dom/hoist-class-names': 'off',
       'virtual-dom/hoist-static-nodes': 'off',
+      'virtual-dom/no-hardcoded-ui-strings': 'off',
+      'virtual-dom/no-nondeterministic-render': 'off',
       'virtual-dom/prefer-merge-class-names': 'off',
     },
   },

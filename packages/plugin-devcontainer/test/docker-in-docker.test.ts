@@ -10,7 +10,6 @@ const ruleTester = new RuleTester({
     allowTrailingCommas: true,
   },
   plugins: {
-    // @ts-ignore
     json,
   },
 })

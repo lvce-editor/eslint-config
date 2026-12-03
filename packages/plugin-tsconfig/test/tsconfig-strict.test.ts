@@ -5,7 +5,6 @@ import * as rule from '../src/tsconfig-strict.ts'
 const ruleTester = new RuleTester({
   language: 'json/json',
   plugins: {
-    // @ts-ignore
     json,
   },
 })
@@ -40,7 +39,6 @@ ruleTester.run('strict', rule, {
   valid: [
     {
       code: '{"compilerOptions": { "strict": true }}',
-      // @ts-ignore
       language: 'json/json5',
     },
   ],

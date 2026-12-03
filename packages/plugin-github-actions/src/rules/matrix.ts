@@ -38,8 +38,7 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
       ) {
         context.report({
           data: {
-            // @ts-ignore
-            value: node.value,
+            value: sourceCode.getText(node.value as never),
           },
           messageId: 'unsupportedMatrix',
           node,

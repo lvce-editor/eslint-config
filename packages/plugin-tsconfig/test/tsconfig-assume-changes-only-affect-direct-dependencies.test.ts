@@ -9,7 +9,6 @@ import * as rule from '../src/tsconfig-assume-changes-only-affect-direct-depende
 const ruleTester = new RuleTester({
   language: 'json/json',
   plugins: {
-    // @ts-ignore
     json,
   },
 })
@@ -44,7 +43,6 @@ ruleTester.run('assume-changes-only-affect-direct-dependencies', rule, {
   valid: [
     {
       code: '{"compilerOptions": { "assumeChangesOnlyAffectDirectDependencies": true }}',
-      // @ts-ignore
       language: 'json/json5',
     },
   ],

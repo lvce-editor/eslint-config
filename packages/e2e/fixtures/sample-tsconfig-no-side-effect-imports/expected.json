@@ -17,6 +17,14 @@
   },
   {
     "filePath": "tsconfig.json:2",
+    "message": "libReplacement should be set to false, so TypeScript does not look up @typescript/lib-* packages"
+  },
+  {
+    "filePath": "tsconfig.json:2",
+    "message": "noFallthroughCasesInSwitch should be enabled"
+  },
+  {
+    "filePath": "tsconfig.json:2",
     "message": "noImplicitAny rule should be enabled"
   },
   {

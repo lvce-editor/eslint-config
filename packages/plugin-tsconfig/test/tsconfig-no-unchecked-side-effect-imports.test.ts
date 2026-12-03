@@ -9,7 +9,6 @@ import * as rule from '../src/tsconfig-no-unchecked-side-effect-imports.ts'
 const ruleTester = new RuleTester({
   language: 'json/json',
   plugins: {
-    // @ts-ignore
     json,
   },
 })
@@ -44,7 +43,6 @@ ruleTester.run('no-unchecked-side-effect-imports', rule, {
   valid: [
     {
       code: '{"compilerOptions": { "noUncheckedSideEffectImports": true }}',
-      // @ts-ignore
       language: 'json/json5',
     },
   ],
