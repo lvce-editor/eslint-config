@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "src/parts/GetFontSize/GetFontSize.ts:4",
+    "message": "Use RendererWorker.getPreference(...) instead of RendererWorker.invoke('Preferences.get', ...)."
+  }
+]

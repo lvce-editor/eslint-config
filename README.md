@@ -69,6 +69,19 @@ try {
 }
 ```
 
+## RPC calls
+
+Both rules are in the default config.
+
+- `rpc/prefer-registry-method` reports `X.invoke('Command.id', ...)` when `X` is imported from `@lvce-editor/rpc-registry`
+  and the registry has a wrapper that passes its parameters straight through, for example
+  `RendererWorker.invoke('Preferences.get', key)` → `RendererWorker.getPreference(key)`. It auto-fixes when the argument
+  count matches the wrapper. The wrapper table is generated from a published `@lvce-editor/rpc-registry` version; update it with
+  `npm run update-rpc-registry-methods [version]`.
+- `rpc/no-manual-json-rpc-messages` reports hand-built `{ jsonrpc: '2.0', method: 'Namespace.method', ... }` objects. Use
+  `rpc.send(...)` or `rpc.invoke(...)` from `@lvce-editor/rpc`. Messages for other protocols, such as Language Server Protocol
+  methods like `initialize` or `textDocument/didOpen`, are not reported.
+
 ## E2E test best practices
 
 The recommended e2e configuration also enables these rules for files under `e2e/`:
