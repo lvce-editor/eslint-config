@@ -1,4 +1,6 @@
-const createProgram = (): any => {
+import type { AST, Linter } from 'eslint'
+
+const createProgram = (): AST.Program => {
   return {
     body: [],
     comments: [],
@@ -19,10 +21,9 @@ const createProgram = (): any => {
   }
 }
 
-export const parseForESLint = (): any => {
+export const parseForESLint = (): Linter.ESLintParseResult => {
   return {
     ast: createProgram(),
-    scopeManager: null,
     services: {
       isNvmrc: true,
     },

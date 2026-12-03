@@ -81,7 +81,7 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
       const name = getImportedName(specifier, specifier.type === 'ImportSpecifier' ? 'imported' : 'local')
       const replacement = name === undefined ? undefined : replacements[name]
       if (!replacement) {
-        continue;
+        continue
       }
 
       reported = true

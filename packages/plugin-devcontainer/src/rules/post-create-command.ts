@@ -1,3 +1,4 @@
+import type { DocumentNode } from '@humanwhocodes/momoa'
 import type { Rule } from 'eslint'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -6,7 +7,7 @@ import { findMember, isObjectNode, isStringNode } from './ast.ts'
 const expectedPostCreateCommand = 'npm ci'
 const playwrightInstallDepsPattern = /\bnpx\s+playwright\s+install-deps(?:\s|$|&&|;)/u
 const playwrightInstallPattern = /\bnpx\s+playwright\s+install(?:\s|$|&&|;)/u
-const dependencySections = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']
+const dependencySections = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'] as const
 
 export const meta: Rule.RuleMetaData = {
   docs: {
@@ -21,7 +22,15 @@ export const meta: Rule.RuleMetaData = {
   type: 'problem' as const,
 }
 
-const readJson = (path: string): any => {
+interface PackageJson {
+  readonly dependencies?: unknown
+  readonly devDependencies?: unknown
+  readonly optionalDependencies?: unknown
+  readonly peerDependencies?: unknown
+  readonly scripts?: { readonly postinstall?: unknown }
+}
+
+const readJson = (path: string): PackageJson | undefined => {
   try {
     return JSON.parse(readFileSync(path, 'utf8'))
   } catch {
@@ -29,7 +38,7 @@ const readJson = (path: string): any => {
   }
 }
 
-const hasPlaywrightDependency = (packageJson: any): boolean => {
+const hasPlaywrightDependency = (packageJson: PackageJson): boolean => {
   for (const section of dependencySections) {
     const dependencies = packageJson[section]
     if (!dependencies || typeof dependencies !== 'object') {
@@ -42,7 +51,7 @@ const hasPlaywrightDependency = (packageJson: any): boolean => {
   return false
 }
 
-const hasRequiredPlaywrightPostinstall = (packageJson: any): boolean => {
+const hasRequiredPlaywrightPostinstall = (packageJson: PackageJson): boolean => {
   const postinstall = packageJson.scripts?.postinstall
   if (typeof postinstall !== 'string') {
     return false
@@ -62,9 +71,9 @@ const shouldReportPlaywrightPostinstall = (cwd: string): boolean => {
   return !hasRequiredPlaywrightPostinstall(packageJson)
 }
 
-export const create = (context: Rule.RuleContext): { readonly Document: (node: any) => void } => {
+export const create = (context: Rule.RuleContext): { readonly Document: (node: DocumentNode) => void } => {
   return {
-    Document(node: any): void {
+    Document(node: DocumentNode): void {
       if (!isObjectNode(node.body)) {
         context.report({
           loc: node.loc,

@@ -1,6 +1,9 @@
-export const create = (context: any, name: string, shouldBeValue = true): { readonly Member: (node: any) => void } => {
+import type { MemberNode } from '@humanwhocodes/momoa'
+import type { Rule } from 'eslint'
+
+export const create = (context: Rule.RuleContext, name: string, shouldBeValue = true): { readonly Member: (node: MemberNode) => void } => {
   return {
-    Member(node: any): void {
+    Member(node: MemberNode): void {
       if (node.name.type !== 'String' || node.name.value !== 'compilerOptions' || node.value.type !== 'Object') {
         return
       }
@@ -9,10 +12,10 @@ export const create = (context: any, name: string, shouldBeValue = true): { read
         if (member.name.type !== 'String' || member.name.value !== name) {
           continue
         }
-        if (member.value.value === shouldBeValue) {
+        if (member.value.type === 'Boolean' && member.value.value === shouldBeValue) {
           return
         }
-        if (member.value.value === !shouldBeValue) {
+        if (member.value.type === 'Boolean' && member.value.value === !shouldBeValue) {
           context.report({
             loc: member.name.loc,
             messageId: name,

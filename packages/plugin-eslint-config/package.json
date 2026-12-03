@@ -13,6 +13,7 @@
   "license": "MIT",
   "description": "ESLint rules for ESLint flat configuration files.",
   "devDependencies": {
+    "@eslint/css-tree": "^4.1.1",
     "@types/estree": "^1.0.11",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.10.6",
