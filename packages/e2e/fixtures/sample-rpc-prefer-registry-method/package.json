@@ -1,0 +1,15 @@
+{
+  "name": "sample-rpc-prefer-registry-method",
+  "version": "0.0.0-dev",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/main.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:ci": "eslint . --format json --output-file result.json"
+  },
+  "devDependencies": {
+    "@lvce-editor/rpc-registry": "^9.67.1",
+    "eslint": "10.16.0"
+  }
+}
