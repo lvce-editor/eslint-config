@@ -2,6 +2,7 @@ import type { Linter } from 'eslint'
 import css from '@eslint/css'
 import json from '@eslint/json'
 import * as defineConfig from './rules/define-config.ts'
+import * as noRedundantPlaywright from './rules/no-redundant-playwright.ts'
 import * as noStrictContainmentQuickPickItem from './rules/no-strict-containment-quickpick-item.ts'
 import * as preferRecommendedActions from './rules/prefer-recommended-actions.ts'
 import * as preferRecommendedRegex from './rules/prefer-recommended-regex.ts'
@@ -15,6 +16,7 @@ const plugin = {
   },
   rules: {
     'define-config': defineConfig,
+    'no-redundant-playwright': noRedundantPlaywright,
     'no-strict-containment-quickpick-item': noStrictContainmentQuickPickItem,
     'prefer-recommended-actions': preferRecommendedActions,
     'prefer-recommended-regex': preferRecommendedRegex,
@@ -45,6 +47,7 @@ export const recommendedPackageJson: Linter.Config[] = [
       json,
     },
     rules: {
+      'eslint-config/no-redundant-playwright': 'error',
       'eslint-config/prettier-config': 'error',
     },
   },
