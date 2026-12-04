@@ -82,6 +82,9 @@ key or a `.prettierrc*`/`prettier.config.*` file is reported. Pass `{ config: {.
 
 ## Declared dependencies
 
+The default rule `eslint-config/no-redundant-playwright` reports a direct `playwright` dependency when the same
+`package.json` declares `@lvce-editor/test-with-playwright`, which already supplies Playwright.
+
 The default configuration enables `n/no-extraneous-import`: every imported package must be declared in a `package.json`
 of the project. In npm workspaces, the root and every workspace package count. Packages that are only installed as
 a transitive dependency, such as `@jest/globals` through `jest`, are reported.
