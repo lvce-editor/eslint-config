@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "package.json:14",
+    "message": "Use the shared Prettier configuration {\"printWidth\":150,\"semi\":false,\"singleQuote\":true} in package.json."
+  }
+]

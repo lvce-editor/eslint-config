@@ -14,6 +14,7 @@
   "description": "ESLint rules for ESLint flat configuration files.",
   "devDependencies": {
     "@eslint/css-tree": "^4.1.1",
+    "@humanwhocodes/momoa": "^3.3.13",
     "@types/estree": "^1.0.11",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.10.6",
@@ -46,6 +47,7 @@
     ]
   },
   "dependencies": {
-    "@eslint/css": "^2.0.1"
+    "@eslint/css": "^2.0.1",
+    "@eslint/json": "2.1.1"
   }
 }
