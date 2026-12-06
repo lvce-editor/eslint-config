@@ -13,7 +13,7 @@
   "license": "MIT",
   "description": "Lint .nvmrc files.",
   "dependencies": {
-    "@eslint/json": "2.1.1",
+    "@eslint/json": "2.1.2",
     "semver": "^7.8.6"
   },
   "devDependencies": {

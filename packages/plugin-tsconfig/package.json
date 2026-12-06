@@ -13,7 +13,7 @@
   "license": "MIT",
   "description": "ESLint rules for TypeScript configuration files.",
   "dependencies": {
-    "@eslint/json": "2.1.1"
+    "@eslint/json": "2.1.2"
   },
   "devDependencies": {
     "@humanwhocodes/momoa": "^3.3.13",

@@ -13,11 +13,11 @@
   "license": "MIT",
   "description": "ESLint rules for LVCE extension providers and manifests.",
   "dependencies": {
-    "@eslint/json": "2.1.1"
+    "@eslint/json": "2.1.2"
   },
   "devDependencies": {
     "@humanwhocodes/momoa": "^3.3.13",
-    "@lvce-editor/api": "9.55.0",
+    "@lvce-editor/api": "9.57.0",
     "@types/estree": "^1.0.11",
     "eslint": "10.16.0",
     "typescript-eslint": "8.74.0"
