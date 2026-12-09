@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "src/parts/InitializeExtensionManagementWorkerRpc/InitializeExtensionManagementWorkerRpc.ts:10",
+    "message": "LazyTransferMessagePortRpcParent.create() only connects when the RPC is first used, so this try/catch cannot catch connection errors. Remove it."
+  }
+]

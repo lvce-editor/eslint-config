@@ -107,7 +107,7 @@ rules: {
 
 ## RPC calls
 
-Both rules are in the default config.
+These rules are in the default config.
 
 - `rpc/prefer-registry-method` reports `X.invoke('Command.id', ...)` when `X` is imported from `@lvce-editor/rpc-registry`
   and the registry has a wrapper that passes its parameters straight through, for example
@@ -117,6 +117,9 @@ Both rules are in the default config.
 - `rpc/no-manual-json-rpc-messages` reports hand-built `{ jsonrpc: '2.0', method: 'Namespace.method', ... }` objects. Use
   `rpc.send(...)` or `rpc.invoke(...)` from `@lvce-editor/rpc`. Messages for other protocols, such as Language Server Protocol
   methods like `initialize` or `textDocument/didOpen`, are not reported.
+- `rpc/no-lazy-rpc-try-catch` reports a `try`/`catch` whose block only creates, stores (`Worker.set(rpc)`) or returns a lazy RPC
+  from `@lvce-editor/rpc`, such as `LazyTransferMessagePortRpcParent.create(...)`. Lazy RPCs connect when they are first used, so
+  the `catch` block never sees connection errors. It auto-fixes by removing the `try`/`catch` when that is safe.
 
 ## E2E test best practices
 
