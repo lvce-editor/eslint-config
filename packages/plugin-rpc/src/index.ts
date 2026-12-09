@@ -1,4 +1,5 @@
 import type { Linter } from 'eslint'
+import * as noLazyRpcTryCatch from './rules/no-lazy-rpc-try-catch.ts'
 import * as noLowLevelRpcPackages from './rules/no-low-level-rpc-packages.ts'
 import * as noManualJsonRpcMessages from './rules/no-manual-json-rpc-messages.ts'
 import * as noRpcRegistryDestructuring from './rules/no-rpc-registry-destructuring.ts'
@@ -12,6 +13,7 @@ const plugin = {
     version: '0.0.1',
   },
   rules: {
+    'no-lazy-rpc-try-catch': noLazyRpcTryCatch,
     'no-low-level-rpc-packages': noLowLevelRpcPackages,
     'no-manual-json-rpc-messages': noManualJsonRpcMessages,
     'no-renderer-worker-destructuring': noRpcRegistryDestructuring,
@@ -28,6 +30,7 @@ const recommended: Linter.Config[] = [
       rpc: plugin,
     },
     rules: {
+      'rpc/no-lazy-rpc-try-catch': 'error',
       'rpc/no-low-level-rpc-packages': 'error',
       'rpc/no-manual-json-rpc-messages': 'error',
       'rpc/no-rpc-registry-destructuring': 'error',

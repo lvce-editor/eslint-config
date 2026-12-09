@@ -1,3 +1,4 @@
+import './no-lazy-rpc-try-catch.test.ts'
 import './no-low-level-rpc-packages.test.ts'
 import './no-manual-json-rpc-messages.test.ts'
 import './no-renderer-worker-destructuring.test.ts'
