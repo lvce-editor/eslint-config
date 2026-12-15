@@ -32,6 +32,7 @@ import * as requireAwaitedOpfsCleanup from './rules/require-awaited-opfs-cleanup
 import * as requireNameMatchesFilename from './rules/require-name-matches-filename.ts'
 import * as requireSetupBeforeOpen from './rules/require-setup-before-open.ts'
 import * as requireSkipReason from './rules/require-skip-reason.ts'
+import * as requireStateIsolation from './rules/require-state-isolation.ts'
 
 const plugin = {
   configs: {},
@@ -128,6 +129,7 @@ const unitTestPlugin = {
   },
   rules: {
     'no-real-timers': noRealTimers,
+    'require-state-isolation': requireStateIsolation,
   },
 }
 
@@ -139,6 +141,7 @@ export const recommendedUnitTest: Linter.Config[] = [
     },
     rules: {
       'unit-test/no-real-timers': 'error',
+      'unit-test/require-state-isolation': 'error',
     },
   },
 ]
