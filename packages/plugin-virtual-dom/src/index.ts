@@ -19,6 +19,7 @@ import * as noRawTextChildren from './rules/no-raw-text-children.ts'
 import * as noRestrictedDependencies from './rules/no-restricted-dependencies.ts'
 import * as noSharedEventListenerHandlers from './rules/no-shared-event-listener-handlers.ts'
 import * as noStaleStateAfterAwait from './rules/no-stale-state-after-await.ts'
+import * as noStateMutation from './rules/no-state-mutation.ts'
 import * as noTextHelper from './rules/no-text-helper.ts'
 import * as noTreeHelper from './rules/no-tree-helper.ts'
 import * as noUnclearedTimer from './rules/no-uncleared-timer.ts'
@@ -65,6 +66,7 @@ const plugin = {
     'no-restricted-dependencies': noRestrictedDependencies,
     'no-shared-event-listener-handlers': noSharedEventListenerHandlers,
     'no-stale-state-after-await': noStaleStateAfterAwait,
+    'no-state-mutation': noStateMutation,
     'no-text-helper': noTextHelper,
     'no-tree-helper': noTreeHelper,
     'no-uncleared-timer': noUnclearedTimer,
@@ -124,6 +126,7 @@ const recommended: Linter.Config[] = [
       'virtual-dom/no-raw-text-children': 'error',
       'virtual-dom/no-shared-event-listener-handlers': 'error',
       'virtual-dom/no-stale-state-after-await': 'error',
+      'virtual-dom/no-state-mutation': 'error',
       'virtual-dom/no-text-helper': 'error',
       'virtual-dom/no-tree-helper': 'error',
       'virtual-dom/no-uncleared-timer': 'error',

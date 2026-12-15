@@ -290,6 +290,7 @@ not reported, and neither are handles passed to an imported module, which may cl
 | `virtual-dom/no-element-helper` (extended)         | `recommendedVirtualDom` | No tree helpers that take a `VirtualDomElements.*` type: `element(...)`, and local `node(...)` / `Dom.node(...)` helpers. Build flat node arrays instead.    |
 | `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom` | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files. |
 | `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom` | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.   |
+| `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom` | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.           |
 
 To opt in to `noUncheckedIndexedAccess`:
 
