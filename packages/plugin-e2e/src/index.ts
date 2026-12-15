@@ -10,6 +10,7 @@ import * as noInlineNthInExpect from './rules/no-inline-nth-in-expect.ts'
 import * as noLazyNthVariableName from './rules/no-lazy-nth-variable-name.ts'
 import * as noManualRetry from './rules/no-manual-retry.ts'
 import * as noMenuItemClick from './rules/no-menu-item-click.ts'
+import * as noNondeterministicValues from './rules/no-nondeterministic-values.ts'
 import * as noNthCssPseudo from './rules/no-nth-css-pseudo.ts'
 import * as noRealTimers from './rules/no-real-timers.ts'
 import * as noSkipZero from './rules/no-skip-zero.ts'
@@ -48,6 +49,7 @@ const plugin = {
     'no-lazy-nth-variable-name': noLazyNthVariableName,
     'no-manual-retry': noManualRetry,
     'no-menu-item-click': noMenuItemClick,
+    'no-nondeterministic-values': noNondeterministicValues,
     'no-nth-css-pseudo': noNthCssPseudo,
     'no-skip-zero': noSkipZero,
     'no-sleep-command': noSleepCommand,
@@ -87,6 +89,7 @@ const recommended: Linter.Config[] = [
       'e2e/no-lazy-nth-variable-name': 'error',
       'e2e/no-manual-retry': 'error',
       'e2e/no-menu-item-click': 'error',
+      'e2e/no-nondeterministic-values': 'error',
       'e2e/no-nth-css-pseudo': 'error',
       'e2e/no-skip-zero': 'error',
       'e2e/no-sleep-command': 'error',
