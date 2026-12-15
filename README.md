@@ -143,6 +143,11 @@ These rules are in the default config.
 - `rpc/no-lazy-rpc-try-catch` reports a `try`/`catch` whose block only creates, stores (`Worker.set(rpc)`) or returns a lazy RPC
   from `@lvce-editor/rpc`, such as `LazyTransferMessagePortRpcParent.create(...)`. Lazy RPCs connect when they are first used, so
   the `catch` block never sees connection errors. It auto-fixes by removing the `try`/`catch` when that is safe.
+- `rpc/no-unawaited-promise-binding` reports a variable that holds a Promise and is only stored, for example in an object
+  (`{ commands }`), an array or a property (`state.x = promise`), but never awaited, returned or passed on. This catches a
+  missing `await` such as `const commands = invoke('Widget.render2', uid)` followed by `{ ...widget, commands }`. Properties
+  typed as `Promise<...>` are allowed. It needs type information, so it only checks TypeScript files, and it treats `invoke`
+  and `invokeAndTransfer` calls that return `any` as Promises. It suggests adding `await` in async functions.
 
 ## Event listeners on long-lived targets
 

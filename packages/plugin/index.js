@@ -71,6 +71,7 @@ const defaultConfig = tseslint.config(
             words: [
               'Activedescendant',
               'ignoreawait',
+              'unawaited',
               'appname',
               'asar',
               'testdir',
