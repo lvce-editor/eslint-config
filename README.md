@@ -105,6 +105,29 @@ rules: {
 `virtual-dom/no-restricted-dependencies` also forbids these two packages in `package.json`, and requires
 `@lvce-editor/rpc` `>=6.0.0`, `@lvce-editor/rpc-registry` `>=9.0.0` and `@lvce-editor/virtual-dom-worker` `>=11.0.0`.
 
+## View state after `await`
+
+`virtual-dom/no-stale-state-after-await` (in `recommendedVirtualDom`) reports `...state` in an object after an `await` in
+an async function whose first parameter is `state`, `oldState`, `newState` or typed as `*State`. Other commands can update
+the view state while the `await` is pending, and spreading the captured `state` afterwards overwrites those changes:
+
+```ts
+// Reported
+export const handleClick = async (state: State): Promise<State> => {
+  const data = await RendererWorker.invoke('Data.get')
+  return { ...state, data }
+}
+
+// OK: update the latest state
+export const handleClick = async (context: AsyncCommandContext<State>): Promise<void> => {
+  const data = await RendererWorker.invoke('Data.get')
+  await context.updateState((state) => ({ ...state, data }))
+}
+```
+
+`loadContent` and non-exported helpers in the same module are not checked, because they run before the view is visible.
+Change the list with the `ignoreFunctions` option.
+
 ## RPC calls
 
 These rules are in the default config.
@@ -120,6 +143,11 @@ These rules are in the default config.
 - `rpc/no-lazy-rpc-try-catch` reports a `try`/`catch` whose block only creates, stores (`Worker.set(rpc)`) or returns a lazy RPC
   from `@lvce-editor/rpc`, such as `LazyTransferMessagePortRpcParent.create(...)`. Lazy RPCs connect when they are first used, so
   the `catch` block never sees connection errors. It auto-fixes by removing the `try`/`catch` when that is safe.
+- `rpc/no-unawaited-promise-binding` reports a variable that holds a Promise and is only stored, for example in an object
+  (`{ commands }`), an array or a property (`state.x = promise`), but never awaited, returned or passed on. This catches a
+  missing `await` such as `const commands = invoke('Widget.render2', uid)` followed by `{ ...widget, commands }`. Properties
+  typed as `Promise<...>` are allowed. It needs type information, so it only checks TypeScript files, and it treats `invoke`
+  and `invokeAndTransfer` calls that return `any` as Promises. It suggests adding `await` in async functions.
 
 ## Event listeners on long-lived targets
 
@@ -238,6 +266,22 @@ reported, because another module may clean them up.
 `nvmrc/valid-version` accepts `20.0.0` up to `26.14.0` by default, and `nvmrc/insecure-version` rejects releases affected by
 CVE-2026-111497. The default maximum is a release that both rules accept, so `recommendedNvmrc` works without options.
 
+## Timers in views
+
+`virtual-dom/no-uncleared-timer` is in the virtual-dom recommended config. Timers that outlive their view keep firing against
+disposed state and keep their closures alive. It reports, per file:
+
+- `setInterval(...)` whose handle is discarded, because the interval can never be cleared.
+- `setInterval(...)` whose handle is stored when the file never calls `clearInterval`.
+- `setTimeout(...)`, `requestAnimationFrame(...)` or `requestIdleCallback(...)` whose handle is stored in a module-scope
+  variable, a property of a module-scope object, or a module-scope `Map`, `Set` or array, directly, through a local variable
+  or inside an object literal. It is reported when the file never calls the matching `clearTimeout`, `cancelAnimationFrame`
+  or `cancelIdleCallback`, or only calls it to reschedule, in the same function that starts the timer. Clear pending timers
+  when the view is disposed, for example by iterating the collection in a `clear()` function.
+
+`globalThis.`, `self.` and `window.` prefixes are matched too. One-shot timers whose handle is discarded or stays local are
+not reported, and neither are handles passed to an imported module, which may clear them itself.
+
 ## GitHub Actions, tsconfig, .nvmrc and virtual-dom rules
 
 | Rule                                               | Preset                  | Enforces                                                                                                                                                     |
@@ -254,6 +298,7 @@ CVE-2026-111497. The default maximum is a release that both rules accept, so `re
 | `virtual-dom/no-element-helper` (extended)         | `recommendedVirtualDom` | No tree helpers that take a `VirtualDomElements.*` type: `element(...)`, and local `node(...)` / `Dom.node(...)` helpers. Build flat node arrays instead.    |
 | `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom` | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files. |
 | `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom` | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.   |
+| `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom` | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.           |
 
 To opt in to `noUncheckedIndexedAccess`:
 
