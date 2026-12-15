@@ -200,6 +200,14 @@ The default configuration enables `unit-test/no-real-timers` for `**/*.test.ts` 
 promise or event under test instead. Files that call `jest.useFakeTimers()` are not checked, since their timers don't
 wait for real time.
 
+## View state cleanup
+
+`virtual-dom/no-uncleared-module-state` is in `recommendedVirtualDom`. It reports module-level `new Map()`, `new Set()`,
+`Object.create(null)` or `{}` collections that store entries by view uid (`x.set(uid, ...)`, `x.add(editorUid)`,
+`x[state.uid] = ...`) but never remove them with `x.delete(...)`, `x.clear()`, `delete x[...]` or by reassigning `x`. Each
+opened and closed view would otherwise leak its entry. Exported collections and collections passed to a function are not
+reported, because another module may clean them up.
+
 ## .nvmrc version defaults
 
 `nvmrc/valid-version` accepts `20.0.0` up to `26.14.0` by default, and `nvmrc/insecure-version` rejects releases affected by
