@@ -24,6 +24,7 @@ import * as preferImportMetaResolve from './rules/prefer-import-meta-resolve.ts'
 import * as preferSettingsUpdate from './rules/prefer-settings-update.ts'
 import * as preferShouldHaveHelper from './rules/prefer-should-have-helper.ts'
 import * as preferToBeHidden from './rules/prefer-to-be-hidden.ts'
+import * as preferTypedApi from './rules/prefer-typed-api.ts'
 import * as preferWorkspaceSetUri from './rules/prefer-workspace-set-uri.ts'
 import * as requireAssertionAfterLastAction from './rules/require-assertion-after-last-action.ts'
 import * as requireAssertion from './rules/require-assertion.ts'
@@ -66,6 +67,7 @@ const plugin = {
     'prefer-settings-update': preferSettingsUpdate,
     'prefer-should-have-helper': preferShouldHaveHelper,
     'prefer-to-be-hidden': preferToBeHidden,
+    'prefer-typed-api': preferTypedApi,
     'prefer-workspace-set-uri': preferWorkspaceSetUri,
     'require-assertion': requireAssertion,
     'require-assertion-after-last-action': requireAssertionAfterLastAction,
@@ -109,6 +111,7 @@ const recommended: Linter.Config[] = [
       'e2e/prefer-settings-update': 'error',
       'e2e/prefer-should-have-helper': 'error',
       'e2e/prefer-to-be-hidden': 'error',
+      'e2e/prefer-typed-api': 'error',
       'e2e/prefer-workspace-set-uri': 'error',
       'e2e/require-assertion': 'error',
       'e2e/require-assertion-after-last-action': 'error',
