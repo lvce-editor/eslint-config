@@ -47,7 +47,9 @@ const getParameterNames = (params: FunctionNode['params']): string[] => {
 
 const isExportedTest = (node: FunctionNode, ancestors: ESTree.Node[]): boolean => {
   if (node.type === 'FunctionDeclaration') {
-    return node.id?.name === 'test' && ancestors.at(-1)?.type === 'ExportNamedDeclaration'
+    // `export default function () {}` has no id, although the ESTree type says otherwise.
+    const { id } = node as { readonly id: ESTree.Identifier | null }
+    return id?.name === 'test' && ancestors.at(-1)?.type === 'ExportNamedDeclaration'
   }
   const declarator = ancestors.at(-1)
   return (
@@ -63,7 +65,7 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   const functionParameterNames: string[][] = []
 
   const enterFunction = (node: FunctionNode): void => {
-    const [parameter] = node.params
+    const parameter = node.params.at(0)
     const pattern = parameter?.type === 'AssignmentPattern' ? parameter.left : parameter
     if (pattern && pattern.type !== 'ObjectPattern' && isExportedTest(node, context.sourceCode.getAncestors(node))) {
       context.report({

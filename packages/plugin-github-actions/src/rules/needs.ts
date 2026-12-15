@@ -62,8 +62,6 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
   return {
     YAMLPair(node: AST.YAMLPair): void {
       if (
-        node &&
-        node.type === 'YAMLPair' &&
         node.key &&
         typeof node.key === 'object' &&
         'type' in node.key &&

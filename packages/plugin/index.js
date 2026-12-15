@@ -364,6 +364,7 @@ const defaultConfig = tseslint.config(
         },
       ],
       '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-unnecessary-condition': ['error', { allowConstantLoopConditions: 'only-allowed-literals' }],
 
       // off
       '@typescript-eslint/no-unsafe-member-access': 'off',

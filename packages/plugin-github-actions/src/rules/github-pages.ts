@@ -34,7 +34,7 @@ const isDeployPagesAction = (node: YamlValue): boolean => {
 }
 
 const isTopLevelPair = (node: AST.YAMLPair): boolean => {
-  return node.parent?.parent?.type === 'YAMLDocument'
+  return node.parent.parent.type === 'YAMLDocument'
 }
 
 const getMappingValue = (mapping: AST.YAMLMapping, key: string): YamlValue => {

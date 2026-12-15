@@ -96,7 +96,9 @@ const getFunctionName = (node: FunctionNode): string | undefined => {
 
 const getDeclaredNames = (statement: ESTree.Node): string[] => {
   if (statement.type === 'FunctionDeclaration') {
-    return statement.id ? [statement.id.name] : []
+    // `export default function () {}` has no id, although the ESTree type says otherwise.
+    const { id } = statement as { readonly id: ESTree.Identifier | null }
+    return id ? [id.name] : []
   }
   if (statement.type === 'VariableDeclaration') {
     return statement.declarations

@@ -47,7 +47,7 @@ export const create = (context: Rule.RuleContext): { readonly Document: (node: D
         })
         return
       }
-      const [firstDirective] = contentSecurityPolicy.value.elements
+      const firstDirective = contentSecurityPolicy.value.elements.at(0)
       if (!firstDirective || !isStringNode(firstDirective.value) || firstDirective.value.value !== requiredFirstDirective) {
         context.report({
           loc: contentSecurityPolicy.name.loc,

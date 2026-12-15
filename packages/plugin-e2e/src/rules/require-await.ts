@@ -20,7 +20,9 @@ export const meta: Rule.RuleMetaData = {
 
 const isExportedTest = (node: FunctionNode, ancestors: readonly ESTree.Node[]): boolean => {
   if (node.type === 'FunctionDeclaration') {
-    return node.id?.name === 'test' && ancestors.at(-1)?.type === 'ExportNamedDeclaration'
+    // `export default function () {}` has no id, although the ESTree type says otherwise.
+    const { id } = node as { readonly id: ESTree.Identifier | null }
+    return id?.name === 'test' && ancestors.at(-1)?.type === 'ExportNamedDeclaration'
   }
   const declarator = ancestors.at(-1)
   return (

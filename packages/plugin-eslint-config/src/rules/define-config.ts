@@ -14,10 +14,7 @@ const getImportedName = (specifier: ESTree.ImportSpecifier): string | undefined 
   if (imported.type === 'Identifier') {
     return imported.name
   }
-  if (imported.type === 'Literal' && typeof imported.value === 'string') {
-    return imported.value
-  }
-  return undefined
+  return typeof imported.value === 'string' ? imported.value : undefined
 }
 
 const getDefineConfigBindings = (program: ESTree.Program): DefineConfigBindings => {
