@@ -151,7 +151,8 @@ These rules are in the default config.
 
 ## Event listeners on long-lived targets
 
-`recommendedVirtualDom` enables `virtual-dom/no-unremoved-listener`. It reports `addEventListener` calls inside a function
+`recommendedVirtualDomStrict` enables `virtual-dom/no-unremoved-listener`. It is not part of `recommendedVirtualDom`, because
+it cannot tell a setup function that runs once per page from one that runs once per view. It reports `addEventListener` calls inside a function
 when the target lives as long as the page: `window`, `document`, `globalThis`, `self`, `document.body`,
 `document.documentElement`, `visualViewport`, `navigator.*` and the result of `matchMedia(...)`. A listener that is added
 every time a view is created and never removed keeps the view alive and keeps firing after the view is disposed. Listeners
