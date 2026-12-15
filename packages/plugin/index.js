@@ -421,6 +421,8 @@ const defaultConfig = tseslint.config(
       '@typescript-eslint/only-throw-error': 'off',
       'unicorn/no-global-object-property-assignment': 'off',
       '@typescript-eslint/prefer-promise-reject-errors': 'off',
+      // A bare toThrow() also passes when the code throws for an unrelated reason.
+      'jest/require-to-throw-message': 'error',
       'jest/no-restricted-jest-methods': [
         'error',
         {
