@@ -29,6 +29,7 @@ import * as requireAssertion from './rules/require-assertion.ts'
 import * as requireAwait from './rules/require-await.ts'
 import * as requireAwaitedOpfsCleanup from './rules/require-awaited-opfs-cleanup.ts'
 import * as requireNameMatchesFilename from './rules/require-name-matches-filename.ts'
+import * as requireSetupBeforeOpen from './rules/require-setup-before-open.ts'
 import * as requireSkipReason from './rules/require-skip-reason.ts'
 
 const plugin = {
@@ -67,6 +68,7 @@ const plugin = {
     'require-await': requireAwait,
     'require-awaited-opfs-cleanup': requireAwaitedOpfsCleanup,
     'require-name-matches-filename': requireNameMatchesFilename,
+    'require-setup-before-open': requireSetupBeforeOpen,
     'require-skip-reason': requireSkipReason,
   },
 }
@@ -107,6 +109,7 @@ const recommended: Linter.Config[] = [
       'e2e/require-await': 'error',
       'e2e/require-awaited-opfs-cleanup': 'error',
       'e2e/require-name-matches-filename': 'error',
+      'e2e/require-setup-before-open': 'error',
       'e2e/require-skip-reason': 'error',
     },
   },
