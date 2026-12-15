@@ -1,0 +1,14 @@
+{
+  "name": "sample-e2e-require-await",
+  "version": "0.0.0-dev",
+  "license": "MIT",
+  "type": "module",
+  "main": "e2e/main.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:ci": "eslint . --format json --output-file result.json"
+  },
+  "devDependencies": {
+    "eslint": "10.16.0"
+  }
+}
