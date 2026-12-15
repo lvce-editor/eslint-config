@@ -174,3 +174,11 @@ void test('restricts dependency versions in root and workspace manifests', () =>
     }
   }
 })
+
+void test('disallows view state mutation in the recommended preset', () => {
+  const code = `export const handleFocus = (state) => { state.focused = true; return state }`
+  const linter = new Linter()
+  const messages = linter.verify(code, recommended, { filename: 'src/handleFocus.js' })
+  equal(messages.length, 1)
+  equal(messages[0].ruleId, 'virtual-dom/no-state-mutation')
+})
