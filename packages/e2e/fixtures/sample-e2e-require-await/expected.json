@@ -1,0 +1,14 @@
+[
+  {
+    "filePath": "e2e/main.ts:6",
+    "message": "Await this e2e test API call. A call that is not awaited races with the rest of the test."
+  },
+  {
+    "filePath": "e2e/main.ts:7",
+    "message": "Await this e2e test API call. A call that is not awaited races with the rest of the test."
+  },
+  {
+    "filePath": "e2e/main.ts:12",
+    "message": "Await this e2e test API call. A call that is not awaited races with the rest of the test."
+  }
+]
