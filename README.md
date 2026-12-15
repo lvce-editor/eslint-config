@@ -105,6 +105,29 @@ rules: {
 `virtual-dom/no-restricted-dependencies` also forbids these two packages in `package.json`, and requires
 `@lvce-editor/rpc` `>=6.0.0`, `@lvce-editor/rpc-registry` `>=9.0.0` and `@lvce-editor/virtual-dom-worker` `>=11.0.0`.
 
+## View state after `await`
+
+`virtual-dom/no-stale-state-after-await` (in `recommendedVirtualDom`) reports `...state` in an object after an `await` in
+an async function whose first parameter is `state`, `oldState`, `newState` or typed as `*State`. Other commands can update
+the view state while the `await` is pending, and spreading the captured `state` afterwards overwrites those changes:
+
+```ts
+// Reported
+export const handleClick = async (state: State): Promise<State> => {
+  const data = await RendererWorker.invoke('Data.get')
+  return { ...state, data }
+}
+
+// OK: update the latest state
+export const handleClick = async (context: AsyncCommandContext<State>): Promise<void> => {
+  const data = await RendererWorker.invoke('Data.get')
+  await context.updateState((state) => ({ ...state, data }))
+}
+```
+
+`loadContent` and non-exported helpers in the same module are not checked, because they run before the view is visible.
+Change the list with the `ignoreFunctions` option.
+
 ## RPC calls
 
 These rules are in the default config.
