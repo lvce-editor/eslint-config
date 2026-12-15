@@ -61,7 +61,7 @@ const isStatic = (sourceCode: SourceCode, node: ESTree.Node, seen = new Set<Scop
       if (!variable || variable.scope.type !== 'module' || seen.has(variable)) {
         return false
       }
-      const definition = variable.defs[0]
+      const definition = variable.defs.at(0)
       if (definition?.type !== 'Variable' || definition.parent.kind !== 'const' || !definition.node.init) {
         return false
       }

@@ -198,7 +198,7 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
 
   const getUnwrappedText = (node: ESTree.TryStatement): string | undefined => {
     const { body } = node.block
-    const first = body[0]
+    const first = body.at(0)
     const last = body.at(-1)
     if (!first?.range || !last?.range || !first.loc || !last.loc || !node.loc) {
       return ''

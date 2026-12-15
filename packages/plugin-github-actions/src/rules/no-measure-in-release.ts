@@ -27,7 +27,7 @@ const runsMemoryMeasurement = (value: string): boolean => {
     if (npmIndex === -1) {
       continue
     }
-    const scriptName = tokens[npmIndex + 2]
+    const scriptName = tokens.at(npmIndex + 2)
     if (tokens[npmIndex + 1] === 'run' && (scriptName === 'measure' || scriptName?.startsWith('measure:'))) {
       return true
     }
@@ -44,8 +44,6 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
   return {
     YAMLPair(node: AST.YAMLPair): void {
       if (
-        node &&
-        node.type === 'YAMLPair' &&
         node.key &&
         typeof node.key === 'object' &&
         'type' in node.key &&

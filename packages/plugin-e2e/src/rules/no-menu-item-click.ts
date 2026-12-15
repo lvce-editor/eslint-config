@@ -16,7 +16,7 @@ const isMenuItemLocatorCall = (node: ESTree.Expression): boolean => {
     return false
   }
   if (node.callee.type === 'Identifier' && node.callee.name === 'Locator') {
-    const [selector] = node.arguments
+    const selector = node.arguments.at(0)
     return selector?.type === 'Literal' && selector.value === '.MenuItem'
   }
   return node.callee.type === 'MemberExpression' && node.callee.object.type !== 'Super' && isMenuItemLocatorCall(node.callee.object)

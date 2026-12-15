@@ -53,7 +53,7 @@ const getMemberName = (member: MemberNode): string | undefined => {
   if (member.name.type === 'String') {
     return member.name.value
   }
-  return member.name.type === 'Identifier' ? member.name.name : undefined
+  return member.name.name
 }
 
 const toPlainValue = (node: ValueNode): unknown => {

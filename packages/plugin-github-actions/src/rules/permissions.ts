@@ -24,8 +24,6 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
   return {
     YAMLPair(node: AST.YAMLPair): void {
       if (
-        node &&
-        node.type === 'YAMLPair' &&
         node.key &&
         typeof node.key === 'object' &&
         'type' in node.key &&
@@ -44,7 +42,7 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
           const supportedKey = Object.hasOwn(permissions, pair.key.value)
           if (supportedKey) {
             if (pair.value && pair.value.type === 'YAMLScalar' && typeof pair.value.value === 'string') {
-              const items = permissions[pair.key.value] || []
+              const items = permissions[pair.key.value]
               if (!items.includes(pair.value.value)) {
                 context.report({
                   data: {

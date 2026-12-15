@@ -1,4 +1,4 @@
-import type { Rule } from 'eslint'
+import type { Rule, Scope } from 'eslint'
 import type * as ESTree from 'estree'
 import ts from 'typescript'
 
@@ -31,13 +31,13 @@ const isUndefined = (context: Rule.RuleContext, node: ESTree.Expression): boolea
   if (node.type !== 'Identifier' || node.name !== 'undefined') {
     return false
   }
-  let scope = context.sourceCode.getScope(node)
+  let scope: Scope.Scope | null = context.sourceCode.getScope(node)
   while (scope) {
     const variable = scope.set.get('undefined')
     if (variable) {
       return variable.defs.length === 0
     }
-    scope = scope.upper!
+    scope = scope.upper
   }
   return true
 }

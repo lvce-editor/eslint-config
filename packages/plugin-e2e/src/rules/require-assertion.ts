@@ -51,7 +51,7 @@ const unwrapExpression = (node: ESTree.Node | null | undefined): ESTree.Node | u
 const getTestFunction = (node: ESTree.ExportNamedDeclaration): FunctionNode | undefined => {
   const { declaration } = node
   if (declaration?.type === 'FunctionDeclaration') {
-    return declaration.id?.name === 'test' ? declaration : undefined
+    return declaration.id.name === 'test' ? declaration : undefined
   }
   if (declaration?.type !== 'VariableDeclaration') {
     return undefined
