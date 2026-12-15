@@ -118,8 +118,12 @@ const getDeclaredNames = (callback: FunctionNode, visitorKeys: SourceCode.Visito
   const names = new Set<string>()
   walk(callback, visitorKeys, (node) => {
     if (isFunctionNode(node) || node.type === 'FunctionDeclaration') {
-      if (node.type === 'FunctionDeclaration' && node.id) {
-        names.add(node.id.name)
+      if (node.type === 'FunctionDeclaration') {
+        // `id` is null for `export default function () {}`.
+        const { id } = node as { readonly id: ESTree.Identifier | null }
+        if (id) {
+          names.add(id.name)
+        }
       }
       for (const param of node.params) {
         collectPatternNames(param, visitorKeys, names)
@@ -128,8 +132,12 @@ const getDeclaredNames = (callback: FunctionNode, visitorKeys: SourceCode.Visito
       collectPatternNames(node.id, visitorKeys, names)
     } else if (node.type === 'CatchClause' && node.param) {
       collectPatternNames(node.param, visitorKeys, names)
-    } else if (node.type === 'ClassDeclaration' && node.id) {
-      names.add(node.id.name)
+    } else if (node.type === 'ClassDeclaration') {
+      // `id` is null for `export default class {}`.
+      const { id } = node as { readonly id: ESTree.Identifier | null }
+      if (id) {
+        names.add(id.name)
+      }
     }
     return true
   })
@@ -215,7 +223,8 @@ const isSelfGuardingCall = (node: ESTree.CallExpression | ESTree.NewExpression, 
   if (!definition) {
     return false
   }
-  const param = definition.params[node.arguments.indexOf(argument as ESTree.Expression)]
+  // `argument` comes from `node.arguments`, so the index is never negative.
+  const param = definition.params.at(node.arguments.indexOf(argument as ESTree.Expression))
   if (param?.type !== 'Identifier' || definition.body.type !== 'BlockStatement') {
     return false
   }
