@@ -266,6 +266,26 @@ reported, because another module may clean them up.
 `nvmrc/valid-version` accepts `20.0.0` up to `26.14.0` by default, and `nvmrc/insecure-version` rejects releases affected by
 CVE-2026-111497. The default maximum is a release that both rules accept, so `recommendedNvmrc` works without options.
 
+## Deferred view callbacks
+
+`virtual-dom/require-uid-guard-in-deferred-callback` is in `recommendedVirtualDom`. View workers keep per-view state keyed by a
+`uid`, and a timer or promise callback can run after that view was disposed or replaced. The rule reports a callback passed to
+`setTimeout`, `setInterval`, `requestAnimationFrame`, `requestIdleCallback`, `queueMicrotask`, `.then`, `.catch` or `.finally`
+that passes a captured `uid` (or `editorUid`, `state.uid`) to a call without first checking it:
+
+```ts
+setTimeout(() => {
+  if (!hasExplorerState(uid)) {
+    return
+  }
+  void RendererWorker.invoke('Viewlet.executeViewletCommand', uid, 'updateGitIgnoredUris', uris)
+})
+```
+
+An `if` that returns or throws counts as a guard when its test uses the uid, a value read from it (`const state = get(uid)`),
+or a `generation`, `token`, `version`, `disposed`, `cancel` or `aborted` value. Calls like `timeouts.delete(uid)` and calls to a
+function in the same file that checks its uid parameter first are allowed.
+
 ## Timers in views
 
 `virtual-dom/no-uncleared-timer` is in the virtual-dom recommended config. Timers that outlive their view keep firing against
