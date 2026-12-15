@@ -69,6 +69,30 @@ try {
 }
 ```
 
+The recommended e2e configuration enables `e2e/require-assertion-after-last-action`. An action that runs after the
+last assertion of an exported `test` is never verified, so the test passes even when the action does nothing. Actions
+are calls on the test API objects destructured from the test parameters, such as `ContextMenu.selectItem(...)` or
+`Command.execute('Chat.openDebugView')`. Assertions are `expect(...)` matchers, `should*`, `waitFor*`, `assert*` and
+`verify*` calls (also as `Command.execute` ids), helpers that receive `expect` or assert in the same file, and `throw`.
+Reads (`get*`, `read*`, `is*`, `has*`, `create*`, `resolve*`), calls inside `finally`, and the cleanup calls
+`Settings.update`, `Preferences.update`, `FileSystem.remove`, `Main.closeAllEditors` and `PointerCapture.unmock` are
+ignored. Tests without any assertion are left to `e2e/require-assertion`.
+
+```ts
+// reported
+export const test: Test = async ({ ContextMenu, expect, Locator }) => {
+  await expect(Locator('.MenuItem', { hasText: 'Explorer' })).toBeVisible()
+  await ContextMenu.selectItem('Explorer')
+}
+
+// allowed
+export const test: Test = async ({ ContextMenu, expect, Locator }) => {
+  await expect(Locator('.MenuItem', { hasText: 'Explorer' })).toBeVisible()
+  await ContextMenu.selectItem('Explorer')
+  await expect(Locator('.Explorer')).toBeHidden()
+}
+```
+
 ## Prettier configuration
 
 `eslint-config/prettier-config` (default config) requires the shared Prettier configuration in `package.json`:
@@ -186,8 +210,10 @@ The recommended e2e configuration also enables these rules for files under `e2e/
 | `e2e/no-sleep-command`                     | No `Command.execute('Timeout.sleep', ...)`. Like `e2e/no-timeouts`, wait for an observable condition instead.                                                                                                                                                                                                                                                                                                                                      |
 | `e2e/require-assertion`                    | Each exported `test` function calls `expect(...)`, a `should*` API such as `ClipBoard.shouldHaveText(...)`, an `assert*`/`verify*`/`waitFor*` helper, a helper that receives `expect`, or `throw`s on failure. Empty placeholder tests are reported.                                                                                                                                                                                               |
 | `e2e/require-await`                        | Calls to the test API, such as `Editor.openCompletion()` or `expect(locator).toBeVisible()`, are awaited. Unlike `@typescript-eslint/no-floating-promises`, this works without type information, so calls on API objects that were not destructured or on misspelled methods are reported too. Use `void` to intentionally not await.                                                                                                              |
+| `e2e/require-setup-before-open`            | Fixture files are written before `Workspace.setUri`/`setPath`, extensions are added before the workspace or a file is opened, and settings are updated before `Main.openUri`, so setup does not race with the initial load. Setup followed by an assertion or a refresh, or after another action, is allowed.                                                                                                                                      |
 | `e2e/require-skip-reason`                  | An enabled `export const skip` has a comment directly above it or at the end of its line saying why.                                                                                                                                                                                                                                                                                                                                               |
 | `e2e/prefer-settings-update`               | `Settings.update(settings)` instead of `Command.execute('Preferences.update', settings)`. Auto-fixable when `Settings` is in scope.                                                                                                                                                                                                                                                                                                                |
+| `e2e/prefer-should-have-helper`            | `await FileSystem.shouldHaveFile(uri, expected)` (or `Editor.shouldHaveText`/`shouldHaveSelections`) instead of reading the value once and throwing if it differs, which is flaky while the value settles. Auto-fixable when a single `if (...) throw` directly follows the read.                                                                                                                                                                  |
 | `e2e/no-text-selector`                     | No `text=` selectors, which match any element on the page. Scope the locator by class or attribute, or pass `{ hasText }`.                                                                                                                                                                                                                                                                                                                         |
 | `e2e/no-nth-css-pseudo`                    | No `:nth-child(...)` or `:nth-of-type(...)` in locator selectors. Use `.nth(index)` assigned to a descriptive variable.                                                                                                                                                                                                                                                                                                                            |
 | `e2e/no-nondeterministic-values`           | No `Date.now()`, `performance.now()`, `Math.random()`, `crypto.randomUUID()` or `new Date()` without arguments as test input. Use fixed values; `FileSystem.getTmpDir()` is already unique. Duration and deadline checks such as `Date.now() - start` are allowed.                                                                                                                                                                                 |

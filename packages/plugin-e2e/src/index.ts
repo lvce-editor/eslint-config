@@ -22,13 +22,16 @@ import * as preferExecuteExtensionCommand from './rules/prefer-execute-extension
 import * as preferFileSystemSetFiles from './rules/prefer-filesystem-set-files.ts'
 import * as preferImportMetaResolve from './rules/prefer-import-meta-resolve.ts'
 import * as preferSettingsUpdate from './rules/prefer-settings-update.ts'
+import * as preferShouldHaveHelper from './rules/prefer-should-have-helper.ts'
 import * as preferToBeHidden from './rules/prefer-to-be-hidden.ts'
 import * as preferWorkspaceSetUri from './rules/prefer-workspace-set-uri.ts'
+import * as requireAssertionAfterLastAction from './rules/require-assertion-after-last-action.ts'
 import * as requireAssertion from './rules/require-assertion.ts'
 import * as requireAwait from './rules/require-await.ts'
 import * as requireAwaitedOpfsCleanup from './rules/require-awaited-opfs-cleanup.ts'
 import * as requireCountBeforeNthInteraction from './rules/require-count-before-nth-interaction.ts'
 import * as requireNameMatchesFilename from './rules/require-name-matches-filename.ts'
+import * as requireSetupBeforeOpen from './rules/require-setup-before-open.ts'
 import * as requireSkipReason from './rules/require-skip-reason.ts'
 
 const plugin = {
@@ -60,13 +63,16 @@ const plugin = {
     'prefer-filesystem-set-files': preferFileSystemSetFiles,
     'prefer-import-meta-resolve': preferImportMetaResolve,
     'prefer-settings-update': preferSettingsUpdate,
+    'prefer-should-have-helper': preferShouldHaveHelper,
     'prefer-to-be-hidden': preferToBeHidden,
     'prefer-workspace-set-uri': preferWorkspaceSetUri,
     'require-assertion': requireAssertion,
+    'require-assertion-after-last-action': requireAssertionAfterLastAction,
     'require-await': requireAwait,
     'require-awaited-opfs-cleanup': requireAwaitedOpfsCleanup,
     'require-count-before-nth-interaction': requireCountBeforeNthInteraction,
     'require-name-matches-filename': requireNameMatchesFilename,
+    'require-setup-before-open': requireSetupBeforeOpen,
     'require-skip-reason': requireSkipReason,
   },
 }
@@ -100,13 +106,16 @@ const recommended: Linter.Config[] = [
       'e2e/prefer-filesystem-set-files': 'error',
       'e2e/prefer-import-meta-resolve': 'error',
       'e2e/prefer-settings-update': 'error',
+      'e2e/prefer-should-have-helper': 'error',
       'e2e/prefer-to-be-hidden': 'error',
       'e2e/prefer-workspace-set-uri': 'error',
       'e2e/require-assertion': 'error',
+      'e2e/require-assertion-after-last-action': 'error',
       'e2e/require-await': 'error',
       'e2e/require-awaited-opfs-cleanup': 'error',
       'e2e/require-count-before-nth-interaction': 'error',
       'e2e/require-name-matches-filename': 'error',
+      'e2e/require-setup-before-open': 'error',
       'e2e/require-skip-reason': 'error',
     },
   },
