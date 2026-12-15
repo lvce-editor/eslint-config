@@ -21,6 +21,7 @@ import * as noSharedEventListenerHandlers from './rules/no-shared-event-listener
 import * as noTextHelper from './rules/no-text-helper.ts'
 import * as noTreeHelper from './rules/no-tree-helper.ts'
 import * as noUnclearedTimer from './rules/no-uncleared-timer.ts'
+import * as noUnremovedListener from './rules/no-unremoved-listener.ts'
 import * as preferClassNameConstants from './rules/prefer-class-name-constants.ts'
 import * as preferConstants from './rules/prefer-constants.ts'
 import * as preferLayoutDestructuring from './rules/prefer-layout-destructuring.ts'
@@ -65,6 +66,7 @@ const plugin = {
     'no-text-helper': noTextHelper,
     'no-tree-helper': noTreeHelper,
     'no-uncleared-timer': noUnclearedTimer,
+    'no-unremoved-listener': noUnremovedListener,
     'prefer-class-name-constants': preferClassNameConstants,
     'prefer-constants': preferConstants,
     'prefer-layout-destructuring': preferLayoutDestructuring,
@@ -122,6 +124,7 @@ const recommended: Linter.Config[] = [
       'virtual-dom/no-text-helper': 'error',
       'virtual-dom/no-tree-helper': 'error',
       'virtual-dom/no-uncleared-timer': 'error',
+      'virtual-dom/no-unremoved-listener': 'error',
       'virtual-dom/prefer-constants': 'error',
       'virtual-dom/prefer-layout-destructuring': 'error',
       'virtual-dom/prefer-lazy-date-time-format': 'error',
