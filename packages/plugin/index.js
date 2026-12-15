@@ -71,6 +71,7 @@ const defaultConfig = tseslint.config(
             words: [
               'Activedescendant',
               'ignoreawait',
+              'unawaited',
               'appname',
               'asar',
               'testdir',
@@ -344,6 +345,8 @@ const defaultConfig = tseslint.config(
       'no-console': ['error', { allow: ['warn', 'error'] }],
       'prefer-destructuring': ['error', { object: true, array: false }],
       '@typescript-eslint/no-deprecated': 'error',
+      // Returning a promise without await inside try skips the catch/finally handling when it rejects.
+      '@typescript-eslint/return-await': ['error', 'in-try-catch'],
       '@typescript-eslint/switch-exhaustiveness-check': [
         'error',
         {
@@ -502,6 +505,9 @@ const defaultConfig = tseslint.config(
       'unicorn/prefer-short-arrow-method': 'off',
       'unicorn/consistent-boolean-name': 'off',
       'unicorn/no-nonstandard-builtin-properties': 'off',
+      // Also report in-place sort()/reverse() statements: they silently mutate arrays shared with (immutable) state.
+      'unicorn/no-array-reverse': ['error', { allowExpressionStatement: false }],
+      'unicorn/no-array-sort': ['error', { allowExpressionStatement: false }],
     },
   },
   {

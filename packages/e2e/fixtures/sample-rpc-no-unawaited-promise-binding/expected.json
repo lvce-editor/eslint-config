@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "src/parts/RestoreWidgetState/RestoreWidgetState.ts:11",
+    "message": "`commands` holds a Promise that is stored without being awaited. Did you forget `await`?"
+  }
+]
