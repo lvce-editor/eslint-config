@@ -69,6 +69,30 @@ try {
 }
 ```
 
+The recommended e2e configuration enables `e2e/require-assertion-after-last-action`. An action that runs after the
+last assertion of an exported `test` is never verified, so the test passes even when the action does nothing. Actions
+are calls on the test API objects destructured from the test parameters, such as `ContextMenu.selectItem(...)` or
+`Command.execute('Chat.openDebugView')`. Assertions are `expect(...)` matchers, `should*`, `waitFor*`, `assert*` and
+`verify*` calls (also as `Command.execute` ids), helpers that receive `expect` or assert in the same file, and `throw`.
+Reads (`get*`, `read*`, `is*`, `has*`, `create*`, `resolve*`), calls inside `finally`, and the cleanup calls
+`Settings.update`, `Preferences.update`, `FileSystem.remove`, `Main.closeAllEditors` and `PointerCapture.unmock` are
+ignored. Tests without any assertion are left to `e2e/require-assertion`.
+
+```ts
+// reported
+export const test: Test = async ({ ContextMenu, expect, Locator }) => {
+  await expect(Locator('.MenuItem', { hasText: 'Explorer' })).toBeVisible()
+  await ContextMenu.selectItem('Explorer')
+}
+
+// allowed
+export const test: Test = async ({ ContextMenu, expect, Locator }) => {
+  await expect(Locator('.MenuItem', { hasText: 'Explorer' })).toBeVisible()
+  await ContextMenu.selectItem('Explorer')
+  await expect(Locator('.Explorer')).toBeHidden()
+}
+```
+
 ## Prettier configuration
 
 `eslint-config/prettier-config` (default config) requires the shared Prettier configuration in `package.json`:
