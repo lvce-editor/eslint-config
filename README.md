@@ -121,6 +121,31 @@ These rules are in the default config.
   from `@lvce-editor/rpc`, such as `LazyTransferMessagePortRpcParent.create(...)`. Lazy RPCs connect when they are first used, so
   the `catch` block never sees connection errors. It auto-fixes by removing the `try`/`catch` when that is safe.
 
+## Event listeners on long-lived targets
+
+`recommendedVirtualDom` enables `virtual-dom/no-unremoved-listener`. It reports `addEventListener` calls inside a function
+when the target lives as long as the page: `window`, `document`, `globalThis`, `self`, `document.body`,
+`document.documentElement`, `visualViewport`, `navigator.*` and the result of `matchMedia(...)`. A listener that is added
+every time a view is created and never removed keeps the view alive and keeps firing after the view is disposed. Listeners
+on elements that the view creates are not reported, because they go away with the element. Calls at the module top level
+are not reported either.
+
+A call is allowed when its options include `signal` or `once: true`, or when the same file calls `removeEventListener` with
+the same target, event name and handler. An inline function or a `.bind(...)` call can never be removed, so it needs
+`signal` or `once: true`.
+
+```ts
+// reported
+export const create = (state) => {
+  window.addEventListener('resize', () => handleResize(state))
+}
+
+// allowed
+export const create = (state) => {
+  window.addEventListener('resize', () => handleResize(state), { signal: state.abortController.signal })
+}
+```
+
 ## E2E test best practices
 
 The recommended e2e configuration also enables these rules for files under `e2e/`:
