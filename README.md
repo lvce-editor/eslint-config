@@ -105,6 +105,29 @@ rules: {
 `virtual-dom/no-restricted-dependencies` also forbids these two packages in `package.json`, and requires
 `@lvce-editor/rpc` `>=6.0.0`, `@lvce-editor/rpc-registry` `>=9.0.0` and `@lvce-editor/virtual-dom-worker` `>=11.0.0`.
 
+## View state after `await`
+
+`virtual-dom/no-stale-state-after-await` (in `recommendedVirtualDom`) reports `...state` in an object after an `await` in
+an async function whose first parameter is `state`, `oldState`, `newState` or typed as `*State`. Other commands can update
+the view state while the `await` is pending, and spreading the captured `state` afterwards overwrites those changes:
+
+```ts
+// Reported
+export const handleClick = async (state: State): Promise<State> => {
+  const data = await RendererWorker.invoke('Data.get')
+  return { ...state, data }
+}
+
+// OK: update the latest state
+export const handleClick = async (context: AsyncCommandContext<State>): Promise<void> => {
+  const data = await RendererWorker.invoke('Data.get')
+  await context.updateState((state) => ({ ...state, data }))
+}
+```
+
+`loadContent` and non-exported helpers in the same module are not checked, because they run before the view is visible.
+Change the list with the `ignoreFunctions` option.
+
 ## RPC calls
 
 These rules are in the default config.
@@ -249,6 +272,22 @@ setTimeout(() => {
 An `if` that returns or throws counts as a guard when its test uses the uid, a value read from it (`const state = get(uid)`),
 or a `generation`, `token`, `version`, `disposed`, `cancel` or `aborted` value. Calls like `timeouts.delete(uid)` and calls to a
 function in the same file that checks its uid parameter first are allowed.
+
+## Timers in views
+
+`virtual-dom/no-uncleared-timer` is in the virtual-dom recommended config. Timers that outlive their view keep firing against
+disposed state and keep their closures alive. It reports, per file:
+
+- `setInterval(...)` whose handle is discarded, because the interval can never be cleared.
+- `setInterval(...)` whose handle is stored when the file never calls `clearInterval`.
+- `setTimeout(...)`, `requestAnimationFrame(...)` or `requestIdleCallback(...)` whose handle is stored in a module-scope
+  variable, a property of a module-scope object, or a module-scope `Map`, `Set` or array, directly, through a local variable
+  or inside an object literal. It is reported when the file never calls the matching `clearTimeout`, `cancelAnimationFrame`
+  or `cancelIdleCallback`, or only calls it to reschedule, in the same function that starts the timer. Clear pending timers
+  when the view is disposed, for example by iterating the collection in a `clear()` function.
+
+`globalThis.`, `self.` and `window.` prefixes are matched too. One-shot timers whose handle is discarded or stays local are
+not reported, and neither are handles passed to an imported module, which may clear them itself.
 
 ## GitHub Actions, tsconfig, .nvmrc and virtual-dom rules
 
