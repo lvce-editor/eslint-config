@@ -29,6 +29,7 @@ import * as preferStateDestructuring from './rules/prefer-state-destructuring.ts
 import * as preferUrlCanParse from './rules/prefer-url-can-parse.ts'
 import * as requireEventListenerOptions from './rules/require-event-listener-options.ts'
 import * as requireImageAlt from './rules/require-image-alt.ts'
+import * as requireUidGuardInDeferredCallback from './rules/require-uid-guard-in-deferred-callback.ts'
 import * as secureLinks from './rules/secure-links.ts'
 import * as validAriaProperties from './rules/valid-aria-properties.ts'
 import * as validAriaValues from './rules/valid-aria-values.ts'
@@ -72,6 +73,7 @@ const plugin = {
     'prefer-url-can-parse': preferUrlCanParse,
     'require-event-listener-options': requireEventListenerOptions,
     'require-image-alt': requireImageAlt,
+    'require-uid-guard-in-deferred-callback': requireUidGuardInDeferredCallback,
     'secure-links': secureLinks,
     'valid-aria-properties': validAriaProperties,
     'valid-aria-values': validAriaValues,
@@ -126,6 +128,7 @@ const recommended: Linter.Config[] = [
       'virtual-dom/prefer-state-destructuring': 'error',
       'virtual-dom/prefer-url-can-parse': 'error',
       'virtual-dom/require-event-listener-options': 'error',
+      'virtual-dom/require-uid-guard-in-deferred-callback': 'error',
       'virtual-dom/secure-links': 'error',
       'virtual-dom/valid-child-count': 'error',
     },
