@@ -15,7 +15,8 @@
     "test": "npm test --workspaces --if-present",
     "type-check": "tsc -b",
     "update-action-versions": "node packages/build/src/updateActionVersions.ts",
-    "update-rpc-registry-methods": "node packages/build/src/updateRpcRegistryMethods.ts"
+    "update-rpc-registry-methods": "node packages/build/src/updateRpcRegistryMethods.ts",
+    "update-test-api-methods": "node packages/build/src/updateTestApiMethods.ts"
   },
   "repository": {
     "type": "git",

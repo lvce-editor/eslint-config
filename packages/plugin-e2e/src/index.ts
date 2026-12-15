@@ -22,6 +22,7 @@ import * as preferFileSystemSetFiles from './rules/prefer-filesystem-set-files.t
 import * as preferImportMetaResolve from './rules/prefer-import-meta-resolve.ts'
 import * as preferSettingsUpdate from './rules/prefer-settings-update.ts'
 import * as preferToBeHidden from './rules/prefer-to-be-hidden.ts'
+import * as preferTypedApi from './rules/prefer-typed-api.ts'
 import * as preferWorkspaceSetUri from './rules/prefer-workspace-set-uri.ts'
 import * as requireAssertion from './rules/require-assertion.ts'
 import * as requireAwait from './rules/require-await.ts'
@@ -58,6 +59,7 @@ const plugin = {
     'prefer-import-meta-resolve': preferImportMetaResolve,
     'prefer-settings-update': preferSettingsUpdate,
     'prefer-to-be-hidden': preferToBeHidden,
+    'prefer-typed-api': preferTypedApi,
     'prefer-workspace-set-uri': preferWorkspaceSetUri,
     'require-assertion': requireAssertion,
     'require-await': requireAwait,
@@ -96,6 +98,7 @@ const recommended: Linter.Config[] = [
       'e2e/prefer-import-meta-resolve': 'error',
       'e2e/prefer-settings-update': 'error',
       'e2e/prefer-to-be-hidden': 'error',
+      'e2e/prefer-typed-api': 'error',
       'e2e/prefer-workspace-set-uri': 'error',
       'e2e/require-assertion': 'error',
       'e2e/require-await': 'error',
