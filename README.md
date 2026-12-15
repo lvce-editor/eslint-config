@@ -205,6 +205,22 @@ wait for real time.
 `nvmrc/valid-version` accepts `20.0.0` up to `26.14.0` by default, and `nvmrc/insecure-version` rejects releases affected by
 CVE-2026-111497. The default maximum is a release that both rules accept, so `recommendedNvmrc` works without options.
 
+## Timers in views
+
+`virtual-dom/no-uncleared-timer` is in the virtual-dom recommended config. Timers that outlive their view keep firing against
+disposed state and keep their closures alive. It reports, per file:
+
+- `setInterval(...)` whose handle is discarded, because the interval can never be cleared.
+- `setInterval(...)` whose handle is stored when the file never calls `clearInterval`.
+- `setTimeout(...)`, `requestAnimationFrame(...)` or `requestIdleCallback(...)` whose handle is stored in a module-scope
+  variable, a property of a module-scope object, or a module-scope `Map`, `Set` or array, directly, through a local variable
+  or inside an object literal. It is reported when the file never calls the matching `clearTimeout`, `cancelAnimationFrame`
+  or `cancelIdleCallback`, or only calls it to reschedule, in the same function that starts the timer. Clear pending timers
+  when the view is disposed, for example by iterating the collection in a `clear()` function.
+
+`globalThis.`, `self.` and `window.` prefixes are matched too. One-shot timers whose handle is discarded or stays local are
+not reported, and neither are handles passed to an imported module, which may clear them itself.
+
 ## GitHub Actions, tsconfig, .nvmrc and virtual-dom rules
 
 | Rule                                               | Preset                  | Enforces                                                                                                                                                     |
