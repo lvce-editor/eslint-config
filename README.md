@@ -253,6 +253,23 @@ The default configuration enables `unit-test/no-real-timers` for `**/*.test.ts` 
 promise or event under test instead. Files that call `jest.useFakeTimers()` are not checked, since their timers don't
 wait for real time.
 
+`unit-test/require-state-isolation` is also in `recommendedUnitTest`. View state registries such as `ExplorerStates` or
+`EditorStates` are module-level, so entries a test writes with `ExplorerStates.set(uid, ...)` are still there in the next
+test of the same file. When an imported `*State`/`*States` module is written (`set(uid, ...)`, `add`, `register`, also via a
+helper function defined in the file) in two or more tests, or in a test and at module level, the rule reports the first write
+of every later test unless a `beforeEach`/`afterEach` at file level or in an enclosing `describe` resets it (`X.clear()`,
+`X.reset()`, `X.dispose(uid)`, `X.remove(id)`, assigning `X.state...`, or `jest.resetModules()`), or the test calls
+`X.clear()`/`X.reset()` before writing:
+
+```ts
+afterEach(() => {
+  ExplorerStates.clear()
+})
+```
+
+Single-argument `X.set(value)` calls replace the whole state and are not reported. Registries created with
+`ViewletRegistry.create()` already have a `clear` method; re-export it from the registry module to use it in tests.
+
 ## View state cleanup
 
 `virtual-dom/no-uncleared-module-state` is in `recommendedVirtualDom`. It reports module-level `new Map()`, `new Set()`,
