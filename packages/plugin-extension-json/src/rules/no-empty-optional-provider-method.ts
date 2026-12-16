@@ -75,7 +75,7 @@ const returnsUndefined = (checker: ts.TypeChecker, property: ts.Symbol, node: ts
       return false
     }
     const types = returnType.isUnion() ? returnType.types : [returnType]
-    return types.some((type) => !!(type.flags & ts.TypeFlags.Undefined))
+    return types.some((type) => (type.flags & ts.TypeFlags.Undefined) !== 0)
   })
 }
 

@@ -14,11 +14,11 @@
   "description": "ESLint rules for ESLint flat configuration files.",
   "devDependencies": {
     "@eslint/css-tree": "^4.1.5",
-    "@humanwhocodes/momoa": "^3.3.13",
+    "@humanwhocodes/momoa": "^3.3.16",
     "@types/estree": "^1.0.11",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.10.6",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "jest": "^30.5.2",
     "ts-jest": "^29.4.15"
   },
