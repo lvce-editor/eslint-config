@@ -10,6 +10,7 @@ import * as noInlineNthInExpect from './rules/no-inline-nth-in-expect.ts'
 import * as noLazyNthVariableName from './rules/no-lazy-nth-variable-name.ts'
 import * as noManualRetry from './rules/no-manual-retry.ts'
 import * as noMenuItemClick from './rules/no-menu-item-click.ts'
+import * as noNondeterministicValues from './rules/no-nondeterministic-values.ts'
 import * as noNthCssPseudo from './rules/no-nth-css-pseudo.ts'
 import * as noRealTimers from './rules/no-real-timers.ts'
 import * as noSkipZero from './rules/no-skip-zero.ts'
@@ -21,13 +22,19 @@ import * as preferExecuteExtensionCommand from './rules/prefer-execute-extension
 import * as preferFileSystemSetFiles from './rules/prefer-filesystem-set-files.ts'
 import * as preferImportMetaResolve from './rules/prefer-import-meta-resolve.ts'
 import * as preferSettingsUpdate from './rules/prefer-settings-update.ts'
+import * as preferShouldHaveHelper from './rules/prefer-should-have-helper.ts'
 import * as preferToBeHidden from './rules/prefer-to-be-hidden.ts'
+import * as preferTypedApi from './rules/prefer-typed-api.ts'
 import * as preferWorkspaceSetUri from './rules/prefer-workspace-set-uri.ts'
+import * as requireAssertionAfterLastAction from './rules/require-assertion-after-last-action.ts'
 import * as requireAssertion from './rules/require-assertion.ts'
 import * as requireAwait from './rules/require-await.ts'
 import * as requireAwaitedOpfsCleanup from './rules/require-awaited-opfs-cleanup.ts'
+import * as requireCountBeforeNthInteraction from './rules/require-count-before-nth-interaction.ts'
 import * as requireNameMatchesFilename from './rules/require-name-matches-filename.ts'
+import * as requireSetupBeforeOpen from './rules/require-setup-before-open.ts'
 import * as requireSkipReason from './rules/require-skip-reason.ts'
+import * as requireStateIsolation from './rules/require-state-isolation.ts'
 
 const plugin = {
   configs: {},
@@ -47,6 +54,7 @@ const plugin = {
     'no-lazy-nth-variable-name': noLazyNthVariableName,
     'no-manual-retry': noManualRetry,
     'no-menu-item-click': noMenuItemClick,
+    'no-nondeterministic-values': noNondeterministicValues,
     'no-nth-css-pseudo': noNthCssPseudo,
     'no-skip-zero': noSkipZero,
     'no-sleep-command': noSleepCommand,
@@ -57,12 +65,17 @@ const plugin = {
     'prefer-filesystem-set-files': preferFileSystemSetFiles,
     'prefer-import-meta-resolve': preferImportMetaResolve,
     'prefer-settings-update': preferSettingsUpdate,
+    'prefer-should-have-helper': preferShouldHaveHelper,
     'prefer-to-be-hidden': preferToBeHidden,
+    'prefer-typed-api': preferTypedApi,
     'prefer-workspace-set-uri': preferWorkspaceSetUri,
     'require-assertion': requireAssertion,
+    'require-assertion-after-last-action': requireAssertionAfterLastAction,
     'require-await': requireAwait,
     'require-awaited-opfs-cleanup': requireAwaitedOpfsCleanup,
+    'require-count-before-nth-interaction': requireCountBeforeNthInteraction,
     'require-name-matches-filename': requireNameMatchesFilename,
+    'require-setup-before-open': requireSetupBeforeOpen,
     'require-skip-reason': requireSkipReason,
   },
 }
@@ -85,6 +98,7 @@ const recommended: Linter.Config[] = [
       'e2e/no-lazy-nth-variable-name': 'error',
       'e2e/no-manual-retry': 'error',
       'e2e/no-menu-item-click': 'error',
+      'e2e/no-nondeterministic-values': 'error',
       'e2e/no-nth-css-pseudo': 'error',
       'e2e/no-skip-zero': 'error',
       'e2e/no-sleep-command': 'error',
@@ -95,12 +109,17 @@ const recommended: Linter.Config[] = [
       'e2e/prefer-filesystem-set-files': 'error',
       'e2e/prefer-import-meta-resolve': 'error',
       'e2e/prefer-settings-update': 'error',
+      'e2e/prefer-should-have-helper': 'error',
       'e2e/prefer-to-be-hidden': 'error',
+      'e2e/prefer-typed-api': 'error',
       'e2e/prefer-workspace-set-uri': 'error',
       'e2e/require-assertion': 'error',
+      'e2e/require-assertion-after-last-action': 'error',
       'e2e/require-await': 'error',
       'e2e/require-awaited-opfs-cleanup': 'error',
+      'e2e/require-count-before-nth-interaction': 'error',
       'e2e/require-name-matches-filename': 'error',
+      'e2e/require-setup-before-open': 'error',
       'e2e/require-skip-reason': 'error',
     },
   },
@@ -116,6 +135,7 @@ const unitTestPlugin = {
   },
   rules: {
     'no-real-timers': noRealTimers,
+    'require-state-isolation': requireStateIsolation,
   },
 }
 
@@ -127,6 +147,7 @@ export const recommendedUnitTest: Linter.Config[] = [
     },
     rules: {
       'unit-test/no-real-timers': 'error',
+      'unit-test/require-state-isolation': 'error',
     },
   },
 ]

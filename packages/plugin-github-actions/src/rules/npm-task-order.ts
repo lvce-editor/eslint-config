@@ -79,7 +79,7 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
       let earliestLaterStep: NpmTaskStep | undefined
 
       for (let index = steps.length - 1; index >= 0; index--) {
-        const step = steps[index]
+        const step = steps.at(index)
         if (!step) {
           continue
         }

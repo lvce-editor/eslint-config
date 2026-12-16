@@ -40,7 +40,7 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
         })
         return
       }
-      const [firstPair] = withMapping?.pairs ?? []
+      const firstPair = withMapping?.pairs.at(0)
       context.report({
         fix:
           firstPair && withMapping?.style === 'block'

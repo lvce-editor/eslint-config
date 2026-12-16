@@ -16,10 +16,7 @@ const getMemberName = (member: MemberNode): string | undefined => {
   if (member.name.type === 'String') {
     return member.name.value
   }
-  if (member.name.type === 'Identifier') {
-    return member.name.name
-  }
-  return undefined
+  return member.name.name
 }
 
 export const findMember = (node: AnyNode | null | undefined, name: string): MemberNode | undefined => {

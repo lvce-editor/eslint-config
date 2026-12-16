@@ -170,3 +170,9 @@ for (const plugin of bundledPlugins) {
     outFile: join(root, '.tmp', packageName, 'dist/index.js'),
   })
 }
+
+// Rules read this JSON at runtime from their own bundle directory, so it must ship next to dist/index.js.
+await cp(
+  join(root, 'packages', 'plugin-e2e', 'src', 'rules', 'test-api-methods.json'),
+  join(root, '.tmp', 'plugin-e2e', 'dist', 'test-api-methods.json'),
+)

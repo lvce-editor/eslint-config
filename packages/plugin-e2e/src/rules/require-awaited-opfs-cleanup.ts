@@ -75,7 +75,7 @@ const getDirectoryPath = (context: Rule.RuleContext, node: ESTree.Expression, se
     return getDirectoryPath(context, value, seen)
   }
   if (value.type === 'CallExpression' && getMethod(value) === 'getDirectoryHandle' && value.callee.type === 'MemberExpression') {
-    const [name] = value.arguments
+    const name = value.arguments.at(0)
     if (name) {
       return [...getDirectoryPath(context, value.callee.object as ESTree.Expression, seen), name]
     }
@@ -144,8 +144,8 @@ const getFinalizers = (context: Rule.RuleContext, node: Call): readonly ESTree.B
     return ancestor.type === 'TryStatement' && ancestor.finalizer && localAncestors.includes(ancestor.block) ? [ancestor.finalizer] : []
   })
   const declarationIndex = ancestors.findLastIndex((ancestor) => ancestor.type === 'VariableDeclaration')
-  const declaration = ancestors[declarationIndex]
-  const parentBlock = ancestors[declarationIndex - 1]
+  const declaration = declarationIndex === -1 ? undefined : ancestors[declarationIndex]
+  const parentBlock = declarationIndex < 1 ? undefined : ancestors[declarationIndex - 1]
   if (
     declaration?.type === 'VariableDeclaration' &&
     declaration.declarations.length === 1 &&
@@ -153,7 +153,7 @@ const getFinalizers = (context: Rule.RuleContext, node: Call): readonly ESTree.B
     unwrapAwait(declaration.declarations[0].init) === node &&
     parentBlock?.type === 'BlockStatement'
   ) {
-    const next = parentBlock.body[parentBlock.body.indexOf(declaration) + 1]
+    const next = parentBlock.body.at(parentBlock.body.indexOf(declaration) + 1)
     if (next?.type === 'TryStatement' && next.finalizer) {
       finalizers.push(next.finalizer)
     }
@@ -165,11 +165,12 @@ const matchesRemoval = (context: Rule.RuleContext, creation: Call, removal: Call
   if (getMethod(removal) !== 'removeEntry' || creation.callee.type !== 'MemberExpression' || removal.callee.type !== 'MemberExpression') {
     return false
   }
-  const [name] = creation.arguments
-  const [removedName, options] = removal.arguments
+  const name = creation.arguments.at(0)
+  const removedName = removal.arguments.at(0)
   if (!name || !removedName) {
     return false
   }
+  const options = removal.arguments.at(1)
   const createdPath = [...getDirectoryPath(context, creation.callee.object as ESTree.Expression), name]
   const removedPath = [...getDirectoryPath(context, removal.callee.object as ESTree.Expression), removedName]
   const needsRecursive = removedPath.length < createdPath.length || getMethod(creation) === 'getDirectoryHandle'

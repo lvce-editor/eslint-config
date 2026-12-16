@@ -69,6 +69,30 @@ try {
 }
 ```
 
+The recommended e2e configuration enables `e2e/require-assertion-after-last-action`. An action that runs after the
+last assertion of an exported `test` is never verified, so the test passes even when the action does nothing. Actions
+are calls on the test API objects destructured from the test parameters, such as `ContextMenu.selectItem(...)` or
+`Command.execute('Chat.openDebugView')`. Assertions are `expect(...)` matchers, `should*`, `waitFor*`, `assert*` and
+`verify*` calls (also as `Command.execute` ids), helpers that receive `expect` or assert in the same file, and `throw`.
+Reads (`get*`, `read*`, `is*`, `has*`, `create*`, `resolve*`), calls inside `finally`, and the cleanup calls
+`Settings.update`, `Preferences.update`, `FileSystem.remove`, `Main.closeAllEditors` and `PointerCapture.unmock` are
+ignored. Tests without any assertion are left to `e2e/require-assertion`.
+
+```ts
+// reported
+export const test: Test = async ({ ContextMenu, expect, Locator }) => {
+  await expect(Locator('.MenuItem', { hasText: 'Explorer' })).toBeVisible()
+  await ContextMenu.selectItem('Explorer')
+}
+
+// allowed
+export const test: Test = async ({ ContextMenu, expect, Locator }) => {
+  await expect(Locator('.MenuItem', { hasText: 'Explorer' })).toBeVisible()
+  await ContextMenu.selectItem('Explorer')
+  await expect(Locator('.Explorer')).toBeHidden()
+}
+```
+
 ## Prettier configuration
 
 `eslint-config/prettier-config` (default config) requires the shared Prettier configuration in `package.json`:
@@ -105,6 +129,29 @@ rules: {
 `virtual-dom/no-restricted-dependencies` also forbids these two packages in `package.json`, and requires
 `@lvce-editor/rpc` `>=6.0.0`, `@lvce-editor/rpc-registry` `>=9.0.0` and `@lvce-editor/virtual-dom-worker` `>=11.0.0`.
 
+## View state after `await`
+
+`virtual-dom/no-stale-state-after-await` (in `recommendedVirtualDom`) reports `...state` in an object after an `await` in
+an async function whose first parameter is `state`, `oldState`, `newState` or typed as `*State`. Other commands can update
+the view state while the `await` is pending, and spreading the captured `state` afterwards overwrites those changes:
+
+```ts
+// Reported
+export const handleClick = async (state: State): Promise<State> => {
+  const data = await RendererWorker.invoke('Data.get')
+  return { ...state, data }
+}
+
+// OK: update the latest state
+export const handleClick = async (context: AsyncCommandContext<State>): Promise<void> => {
+  const data = await RendererWorker.invoke('Data.get')
+  await context.updateState((state) => ({ ...state, data }))
+}
+```
+
+`loadContent` and non-exported helpers in the same module are not checked, because they run before the view is visible.
+Change the list with the `ignoreFunctions` option.
+
 ## RPC calls
 
 These rules are in the default config.
@@ -120,24 +167,64 @@ These rules are in the default config.
 - `rpc/no-lazy-rpc-try-catch` reports a `try`/`catch` whose block only creates, stores (`Worker.set(rpc)`) or returns a lazy RPC
   from `@lvce-editor/rpc`, such as `LazyTransferMessagePortRpcParent.create(...)`. Lazy RPCs connect when they are first used, so
   the `catch` block never sees connection errors. It auto-fixes by removing the `try`/`catch` when that is safe.
+- `rpc/no-unawaited-promise-binding` reports a variable that holds a Promise and is only stored, for example in an object
+  (`{ commands }`), an array or a property (`state.x = promise`), but never awaited, returned or passed on. This catches a
+  missing `await` such as `const commands = invoke('Widget.render2', uid)` followed by `{ ...widget, commands }`. Properties
+  typed as `Promise<...>` are allowed. It needs type information, so it only checks TypeScript files, and it treats `invoke`
+  and `invokeAndTransfer` calls that return `any` as Promises. It suggests adding `await` in async functions.
+
+## Event listeners on long-lived targets
+
+`recommendedVirtualDomStrict` enables `virtual-dom/no-unremoved-listener`. It is not part of `recommendedVirtualDom`, because
+it cannot tell a setup function that runs once per page from one that runs once per view. It reports `addEventListener` calls inside a function
+when the target lives as long as the page: `window`, `document`, `globalThis`, `self`, `document.body`,
+`document.documentElement`, `visualViewport`, `navigator.*` and the result of `matchMedia(...)`. A listener that is added
+every time a view is created and never removed keeps the view alive and keeps firing after the view is disposed. Listeners
+on elements that the view creates are not reported, because they go away with the element. Calls at the module top level
+are not reported either.
+
+A call is allowed when its options include `signal` or `once: true`, or when the same file calls `removeEventListener` with
+the same target, event name and handler. An inline function or a `.bind(...)` call can never be removed, so it needs
+`signal` or `once: true`.
+
+```ts
+// reported
+export const create = (state) => {
+  window.addEventListener('resize', () => handleResize(state))
+}
+
+// allowed
+export const create = (state) => {
+  window.addEventListener('resize', () => handleResize(state), { signal: state.abortController.signal })
+}
+```
 
 ## E2E test best practices
 
 The recommended e2e configuration also enables these rules for files under `e2e/`:
 
-| Rule                                | Enforces                                                                                                                                                                                                                                                                                                                              |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `e2e/require-name-matches-filename` | `export const name` equals the file name without its extension, so failures point at the right file and names stay unique. Auto-fixable.                                                                                                                                                                                              |
-| `e2e/no-manual-retry`               | No polling loops (loops that `await` and then `break`, or loop until `Date.now()` reaches a deadline) and no `expect(...)` inside a `try`/`catch` whose `catch` does not rethrow. `expect(...)` already retries on its own.                                                                                                           |
-| `e2e/no-sleep-command`              | No `Command.execute('Timeout.sleep', ...)`. Like `e2e/no-timeouts`, wait for an observable condition instead.                                                                                                                                                                                                                         |
-| `e2e/require-assertion`             | Each exported `test` function calls `expect(...)`, a `should*` API such as `ClipBoard.shouldHaveText(...)`, an `assert*`/`verify*`/`waitFor*` helper, a helper that receives `expect`, or `throw`s on failure. Empty placeholder tests are reported.                                                                                  |
-| `e2e/require-await`                 | Calls to the test API, such as `Editor.openCompletion()` or `expect(locator).toBeVisible()`, are awaited. Unlike `@typescript-eslint/no-floating-promises`, this works without type information, so calls on API objects that were not destructured or on misspelled methods are reported too. Use `void` to intentionally not await. |
-| `e2e/require-skip-reason`           | An enabled `export const skip` has a comment directly above it or at the end of its line saying why.                                                                                                                                                                                                                                  |
-| `e2e/prefer-settings-update`        | `Settings.update(settings)` instead of `Command.execute('Preferences.update', settings)`. Auto-fixable when `Settings` is in scope.                                                                                                                                                                                                   |
-| `e2e/no-text-selector`              | No `text=` selectors, which match any element on the page. Scope the locator by class or attribute, or pass `{ hasText }`.                                                                                                                                                                                                            |
-| `e2e/no-nth-css-pseudo`             | No `:nth-child(...)` or `:nth-of-type(...)` in locator selectors. Use `.nth(index)` assigned to a descriptive variable.                                                                                                                                                                                                               |
-| `e2e/no-first-last`                 | No `.first()` or `.last()` on locators, which hide duplicated elements. Make the selector unique instead.                                                                                                                                                                                                                             |
-| `e2e/no-hardcoded-workspace-uri`    | Files that call `FileSystem.getTmpDir()` build URIs from its result instead of hardcoding `memfs://` URIs.                                                                                                                                                                                                                            |
+| Rule                                       | Enforces                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `e2e/require-name-matches-filename`        | `export const name` equals the file name without its extension, so failures point at the right file and names stay unique. Auto-fixable.                                                                                                                                                                                                                                                                                                           |
+| `e2e/no-manual-retry`                      | No polling loops (loops that `await` and then `break`, or loop until `Date.now()` reaches a deadline) and no `expect(...)` inside a `try`/`catch` whose `catch` does not rethrow. `expect(...)` already retries on its own.                                                                                                                                                                                                                        |
+| `e2e/no-sleep-command`                     | No `Command.execute('Timeout.sleep', ...)`. Like `e2e/no-timeouts`, wait for an observable condition instead.                                                                                                                                                                                                                                                                                                                                      |
+| `e2e/require-assertion`                    | Each exported `test` function calls `expect(...)`, a `should*` API such as `ClipBoard.shouldHaveText(...)`, an `assert*`/`verify*`/`waitFor*` helper, a helper that receives `expect`, or `throw`s on failure. Empty placeholder tests are reported.                                                                                                                                                                                               |
+| `e2e/require-await`                        | Calls to the test API, such as `Editor.openCompletion()` or `expect(locator).toBeVisible()`, are awaited. Unlike `@typescript-eslint/no-floating-promises`, this works without type information, so calls on API objects that were not destructured or on misspelled methods are reported too. Use `void` to intentionally not await.                                                                                                              |
+| `e2e/require-setup-before-open`            | Fixture files are written before `Workspace.setUri`/`setPath`, extensions are added before the workspace or a file is opened, and settings are updated before `Main.openUri`, so setup does not race with the initial load. Setup followed by an assertion or a refresh, or after another action, is allowed.                                                                                                                                      |
+| `e2e/require-skip-reason`                  | An enabled `export const skip` has a comment directly above it or at the end of its line saying why.                                                                                                                                                                                                                                                                                                                                               |
+| `e2e/prefer-settings-update`               | `Settings.update(settings)` instead of `Command.execute('Preferences.update', settings)`. Auto-fixable when `Settings` is in scope.                                                                                                                                                                                                                                                                                                                |
+| `e2e/prefer-should-have-helper`            | `await FileSystem.shouldHaveFile(uri, expected)` (or `Editor.shouldHaveText`/`shouldHaveSelections`) instead of reading the value once and throwing if it differs, which is flaky while the value settles. Auto-fixable when a single `if (...) throw` directly follows the read.                                                                                                                                                                  |
+| `e2e/prefer-typed-api`                     | Typed test API calls such as `Explorer.clickCurrent()` instead of `Command.execute('Explorer.handleClickCurrent')` when the API method only forwards its parameters to that command. Auto-fixable; see below.                                                                                                                                                                                                                                      |
+| `e2e/no-text-selector`                     | No `text=` selectors, which match any element on the page. Scope the locator by class or attribute, or pass `{ hasText }`.                                                                                                                                                                                                                                                                                                                         |
+| `e2e/no-nth-css-pseudo`                    | No `:nth-child(...)` or `:nth-of-type(...)` in locator selectors. Use `.nth(index)` assigned to a descriptive variable.                                                                                                                                                                                                                                                                                                                            |
+| `e2e/no-nondeterministic-values`           | No `Date.now()`, `performance.now()`, `Math.random()`, `crypto.randomUUID()` or `new Date()` without arguments as test input. Use fixed values; `FileSystem.getTmpDir()` is already unique. Duration and deadline checks such as `Date.now() - start` are allowed.                                                                                                                                                                                 |
+| `e2e/no-first-last`                        | No `.first()` or `.last()` on locators, which hide duplicated elements. Make the selector unique instead.                                                                                                                                                                                                                                                                                                                                          |
+| `e2e/require-count-before-nth-interaction` | Before interacting with `list.nth(index)` (`.click()`, `.hover()`, `.dispatchEvent()`, passing it to a test API action, ...), an earlier statement asserts `toHaveCount(...)` on the list or a positive assertion such as `toBeVisible()` on the item. Otherwise the index targets whatever is rendered there at that moment. Pass `{ checkAssertions: true }` to also require it before content assertions such as `toHaveText(...)` on the item. |
+| `e2e/no-hardcoded-workspace-uri`           | Files that call `FileSystem.getTmpDir()` build URIs from its result instead of hardcoding `memfs://` URIs.                                                                                                                                                                                                                                                                                                                                         |
+
+`e2e/prefer-typed-api` auto-fixes when the argument count matches and the namespace is destructured from the test function's
+first parameter, or can be added to it; `Command` is removed from the parameter list once it is no longer used. The method
+table is generated from a published `@lvce-editor/test-worker` version; update it with `npm run update-test-api-methods [version]`.
 
 Assertions made through a helper with a different name can be allowed explicitly:
 
@@ -200,10 +287,71 @@ The default configuration enables `unit-test/no-real-timers` for `**/*.test.ts` 
 promise or event under test instead. Files that call `jest.useFakeTimers()` are not checked, since their timers don't
 wait for real time.
 
+`unit-test/require-state-isolation` is also in `recommendedUnitTest`. View state registries such as `ExplorerStates` or
+`EditorStates` are module-level, so entries a test writes with `ExplorerStates.set(uid, ...)` are still there in the next
+test of the same file. When an imported `*State`/`*States` module is written (`set(uid, ...)`, `add`, `register`, also via a
+helper function defined in the file) in two or more tests, or in a test and at module level, the rule reports the first write
+of every later test unless a `beforeEach`/`afterEach` at file level or in an enclosing `describe` resets it (`X.clear()`,
+`X.reset()`, `X.dispose(uid)`, `X.remove(id)`, assigning `X.state...`, or `jest.resetModules()`), or the test calls
+`X.clear()`/`X.reset()` before writing:
+
+```ts
+afterEach(() => {
+  ExplorerStates.clear()
+})
+```
+
+Single-argument `X.set(value)` calls replace the whole state and are not reported. Registries created with
+`ViewletRegistry.create()` already have a `clear` method; re-export it from the registry module to use it in tests.
+
+## View state cleanup
+
+`virtual-dom/no-uncleared-module-state` is in `recommendedVirtualDom`. It reports module-level `new Map()`, `new Set()`,
+`Object.create(null)` or `{}` collections that store entries by view uid (`x.set(uid, ...)`, `x.add(editorUid)`,
+`x[state.uid] = ...`) but never remove them with `x.delete(...)`, `x.clear()`, `delete x[...]` or by reassigning `x`. Each
+opened and closed view would otherwise leak its entry. Exported collections and collections passed to a function are not
+reported, because another module may clean them up.
+
 ## .nvmrc version defaults
 
 `nvmrc/valid-version` accepts `20.0.0` up to `26.14.0` by default, and `nvmrc/insecure-version` rejects releases affected by
 CVE-2026-111497. The default maximum is a release that both rules accept, so `recommendedNvmrc` works without options.
+
+## Deferred view callbacks
+
+`virtual-dom/require-uid-guard-in-deferred-callback` is in `recommendedVirtualDom`. View workers keep per-view state keyed by a
+`uid`, and a timer or promise callback can run after that view was disposed or replaced. The rule reports a callback passed to
+`setTimeout`, `setInterval`, `requestAnimationFrame`, `requestIdleCallback`, `queueMicrotask`, `.then`, `.catch` or `.finally`
+that passes a captured `uid` (or `editorUid`, `state.uid`) to a call without first checking it:
+
+```ts
+setTimeout(() => {
+  if (!hasExplorerState(uid)) {
+    return
+  }
+  void RendererWorker.invoke('Viewlet.executeViewletCommand', uid, 'updateGitIgnoredUris', uris)
+})
+```
+
+An `if` that returns or throws counts as a guard when its test uses the uid, a value read from it (`const state = get(uid)`),
+or a `generation`, `token`, `version`, `disposed`, `cancel` or `aborted` value. Calls like `timeouts.delete(uid)` and calls to a
+function in the same file that checks its uid parameter first are allowed.
+
+## Timers in views
+
+`virtual-dom/no-uncleared-timer` is in the virtual-dom recommended config. Timers that outlive their view keep firing against
+disposed state and keep their closures alive. It reports, per file:
+
+- `setInterval(...)` whose handle is discarded, because the interval can never be cleared.
+- `setInterval(...)` whose handle is stored when the file never calls `clearInterval`.
+- `setTimeout(...)`, `requestAnimationFrame(...)` or `requestIdleCallback(...)` whose handle is stored in a module-scope
+  variable, a property of a module-scope object, or a module-scope `Map`, `Set` or array, directly, through a local variable
+  or inside an object literal. It is reported when the file never calls the matching `clearTimeout`, `cancelAnimationFrame`
+  or `cancelIdleCallback`, or only calls it to reschedule, in the same function that starts the timer. Clear pending timers
+  when the view is disposed, for example by iterating the collection in a `clear()` function.
+
+`globalThis.`, `self.` and `window.` prefixes are matched too. One-shot timers whose handle is discarded or stays local are
+not reported, and neither are handles passed to an imported module, which may clear them itself.
 
 ## GitHub Actions, tsconfig, .nvmrc and virtual-dom rules
 
@@ -221,6 +369,7 @@ CVE-2026-111497. The default maximum is a release that both rules accept, so `re
 | `virtual-dom/no-element-helper` (extended)         | `recommendedVirtualDom` | No tree helpers that take a `VirtualDomElements.*` type: `element(...)`, and local `node(...)` / `Dom.node(...)` helpers. Build flat node arrays instead.    |
 | `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom` | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files. |
 | `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom` | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.   |
+| `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom` | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.           |
 
 To opt in to `noUncheckedIndexedAccess`:
 

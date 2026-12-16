@@ -18,8 +18,13 @@ import * as noPositiveTabIndex from './rules/no-positive-tab-index.ts'
 import * as noRawTextChildren from './rules/no-raw-text-children.ts'
 import * as noRestrictedDependencies from './rules/no-restricted-dependencies.ts'
 import * as noSharedEventListenerHandlers from './rules/no-shared-event-listener-handlers.ts'
+import * as noStaleStateAfterAwait from './rules/no-stale-state-after-await.ts'
+import * as noStateMutation from './rules/no-state-mutation.ts'
 import * as noTextHelper from './rules/no-text-helper.ts'
 import * as noTreeHelper from './rules/no-tree-helper.ts'
+import * as noUnclearedModuleState from './rules/no-uncleared-module-state.ts'
+import * as noUnclearedTimer from './rules/no-uncleared-timer.ts'
+import * as noUnremovedListener from './rules/no-unremoved-listener.ts'
 import * as preferClassNameConstants from './rules/prefer-class-name-constants.ts'
 import * as preferConstants from './rules/prefer-constants.ts'
 import * as preferLayoutDestructuring from './rules/prefer-layout-destructuring.ts'
@@ -29,6 +34,7 @@ import * as preferStateDestructuring from './rules/prefer-state-destructuring.ts
 import * as preferUrlCanParse from './rules/prefer-url-can-parse.ts'
 import * as requireEventListenerOptions from './rules/require-event-listener-options.ts'
 import * as requireImageAlt from './rules/require-image-alt.ts'
+import * as requireUidGuardInDeferredCallback from './rules/require-uid-guard-in-deferred-callback.ts'
 import * as secureLinks from './rules/secure-links.ts'
 import * as validAriaProperties from './rules/valid-aria-properties.ts'
 import * as validAriaValues from './rules/valid-aria-values.ts'
@@ -61,8 +67,13 @@ const plugin = {
     'no-raw-text-children': noRawTextChildren,
     'no-restricted-dependencies': noRestrictedDependencies,
     'no-shared-event-listener-handlers': noSharedEventListenerHandlers,
+    'no-stale-state-after-await': noStaleStateAfterAwait,
+    'no-state-mutation': noStateMutation,
     'no-text-helper': noTextHelper,
     'no-tree-helper': noTreeHelper,
+    'no-uncleared-module-state': noUnclearedModuleState,
+    'no-uncleared-timer': noUnclearedTimer,
+    'no-unremoved-listener': noUnremovedListener,
     'prefer-class-name-constants': preferClassNameConstants,
     'prefer-constants': preferConstants,
     'prefer-layout-destructuring': preferLayoutDestructuring,
@@ -72,6 +83,7 @@ const plugin = {
     'prefer-url-can-parse': preferUrlCanParse,
     'require-event-listener-options': requireEventListenerOptions,
     'require-image-alt': requireImageAlt,
+    'require-uid-guard-in-deferred-callback': requireUidGuardInDeferredCallback,
     'secure-links': secureLinks,
     'valid-aria-properties': validAriaProperties,
     'valid-aria-values': validAriaValues,
@@ -117,8 +129,12 @@ const recommended: Linter.Config[] = [
       'virtual-dom/no-object-attribute-values': 'error',
       'virtual-dom/no-raw-text-children': 'error',
       'virtual-dom/no-shared-event-listener-handlers': 'error',
+      'virtual-dom/no-stale-state-after-await': 'error',
+      'virtual-dom/no-state-mutation': 'error',
       'virtual-dom/no-text-helper': 'error',
       'virtual-dom/no-tree-helper': 'error',
+      'virtual-dom/no-uncleared-module-state': 'error',
+      'virtual-dom/no-uncleared-timer': 'error',
       'virtual-dom/prefer-constants': 'error',
       'virtual-dom/prefer-layout-destructuring': 'error',
       'virtual-dom/prefer-lazy-date-time-format': 'error',
@@ -126,6 +142,7 @@ const recommended: Linter.Config[] = [
       'virtual-dom/prefer-state-destructuring': 'error',
       'virtual-dom/prefer-url-can-parse': 'error',
       'virtual-dom/require-event-listener-options': 'error',
+      'virtual-dom/require-uid-guard-in-deferred-callback': 'error',
       'virtual-dom/secure-links': 'error',
       'virtual-dom/valid-child-count': 'error',
     },
@@ -150,6 +167,7 @@ export const strict: Linter.Config[] = [
       'virtual-dom/accessible-control-name': 'error',
       'virtual-dom/no-nullish-attribute-values': 'error',
       'virtual-dom/no-positive-tab-index': 'error',
+      'virtual-dom/no-unremoved-listener': 'error',
       'virtual-dom/prefer-class-name-constants': 'error',
       'virtual-dom/require-image-alt': 'error',
       'virtual-dom/valid-aria-properties': 'error',

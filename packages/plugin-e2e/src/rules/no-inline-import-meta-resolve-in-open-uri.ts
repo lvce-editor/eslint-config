@@ -41,7 +41,7 @@ const isMainOpenUriCall = (node: ESTree.SimpleCallExpression): boolean => {
 export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   return {
     CallExpression(node: ESTree.SimpleCallExpression): void {
-      const [uri] = node.arguments
+      const uri = node.arguments.at(0)
       if (!uri || !isMainOpenUriCall(node) || !isImportMetaResolveCall(uri)) {
         return
       }
