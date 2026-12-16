@@ -1,0 +1,4121 @@
+{
+  "version": "17.36.0",
+  "methods": {
+    "About.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "About",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "About.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "About",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "About.handleClickClose": {
+      "hasRest": false,
+      "method": "handleClickClose",
+      "namespace": "About",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "About.handleClickCopy": {
+      "hasRest": false,
+      "method": "handleClickCopy",
+      "namespace": "About",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "About.handleClickOk": {
+      "hasRest": false,
+      "method": "handleClickOk",
+      "namespace": "About",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "About.showAbout": {
+      "hasRest": false,
+      "method": "show",
+      "namespace": "About",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "ActivityBar.focus": {
+      "hasRest": false,
+      "method": "focus",
+      "namespace": "ActivityBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ActivityBar.focusFirst": {
+      "hasRest": false,
+      "method": "focusFirst",
+      "namespace": "ActivityBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ActivityBar.focusLast": {
+      "hasRest": false,
+      "method": "focusLast",
+      "namespace": "ActivityBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ActivityBar.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "ActivityBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ActivityBar.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "ActivityBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ActivityBar.handleClickAccount": {
+      "hasRest": false,
+      "method": "handleClickAccount",
+      "namespace": "ActivityBar",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "ActivityBar.handleClickAdditionalViews": {
+      "hasRest": false,
+      "method": "handleClickAdditionalViews",
+      "namespace": "ActivityBar",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "ActivityBar.handleClickSettings": {
+      "hasRest": false,
+      "method": "handleClickSettings",
+      "namespace": "ActivityBar",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "ActivityBar.handleContextMenu": {
+      "hasRest": false,
+      "method": "handleContextMenu",
+      "namespace": "ActivityBar",
+      "parameterCount": 4,
+      "returnsResult": false
+    },
+    "ActivityBar.handleExtensionsChanged": {
+      "hasRest": false,
+      "method": "handleExtensionsChanged",
+      "namespace": "ActivityBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ActivityBar.handleSettingsChanged": {
+      "hasRest": false,
+      "method": "handleSettingsChanged",
+      "namespace": "ActivityBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ActivityBar.handleSideBarHidden": {
+      "hasRest": false,
+      "method": "handleSideBarHidden",
+      "namespace": "ActivityBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ActivityBar.handleUpdateStateChange": {
+      "hasRest": false,
+      "method": "setUpdateState",
+      "namespace": "ActivityBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ActivityBar.resize": {
+      "hasRest": false,
+      "method": "resize",
+      "namespace": "ActivityBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ActivityBar.selectCurrent": {
+      "hasRest": false,
+      "method": "selectCurrent",
+      "namespace": "ActivityBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ActivityBar.setAccountEnabled": {
+      "hasRest": false,
+      "method": "setAccountEnabled",
+      "namespace": "ActivityBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ActivityBar.toggleActivityBarItem": {
+      "hasRest": false,
+      "method": "toggleActivityBarItem",
+      "namespace": "ActivityBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.chatListFocusFirst": {
+      "hasRest": false,
+      "method": "chatListFocusFirst",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Chat.chatListFocusLast": {
+      "hasRest": false,
+      "method": "chatListFocusLast",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Chat.chatListFocusNext": {
+      "hasRest": false,
+      "method": "chatListFocusNext",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Chat.chatListFocusPrevious": {
+      "hasRest": false,
+      "method": "chatListFocusPrevious",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Chat.clearInput": {
+      "hasRest": false,
+      "method": "clearInput",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.closeGitBranchPicker": {
+      "hasRest": false,
+      "method": "closeGitBranchPicker",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.deleteSessionAtIndex": {
+      "hasRest": false,
+      "method": "deleteSessionAtIndex",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.enterNewLine": {
+      "hasRest": false,
+      "method": "enterNewLine",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.getAuthState": {
+      "hasRest": false,
+      "method": "getAuthState",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Chat.getSelectedSessionId": {
+      "hasRest": false,
+      "method": "getSelectedSessionId",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Chat.handleAgentModeChange": {
+      "hasRest": false,
+      "method": "handleAgentModeChange",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "Chat.handleChatListContextMenu": {
+      "hasRest": false,
+      "method": "handleChatListContextMenu",
+      "namespace": "Chat",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Chat.handleClickBack": {
+      "hasRest": false,
+      "method": "handleClickBack",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.handleClickClose": {
+      "hasRest": false,
+      "method": "handleClickClose",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.handleClickDelete": {
+      "hasRest": false,
+      "method": "handleClickDelete",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.handleClickFileName": {
+      "hasRest": false,
+      "method": "handleClickFileName",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.handleClickNew": {
+      "hasRest": false,
+      "method": "handleClickNew",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.handleClickSessionDebug": {
+      "hasRest": false,
+      "method": "handleClickSessionDebug",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.handleClickSettings": {
+      "hasRest": false,
+      "method": "handleClickSettings",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.handleContextMenuChatImageAttachment": {
+      "hasRest": false,
+      "method": "handleContextMenuChatImageAttachment",
+      "namespace": "Chat",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Chat.handleErrorComposerAttachmentPreviewOverlay": {
+      "hasRest": false,
+      "method": "handleErrorComposerAttachmentPreviewOverlay",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.handleInputCopy": {
+      "hasRest": false,
+      "method": "handleInputCopy",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.handleInputCut": {
+      "hasRest": false,
+      "method": "handleInputCut",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.handleInputPaste": {
+      "hasRest": false,
+      "method": "handleInputPaste",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.handleMessagesScroll": {
+      "hasRest": false,
+      "method": "handleMessagesScroll",
+      "namespace": "Chat",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Chat.handleModelChange": {
+      "hasRest": false,
+      "method": "handleModelChange",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.handleModelInputBlur": {
+      "hasRest": false,
+      "method": "handleModelInputBlur",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.handleProjectListContextMenu": {
+      "hasRest": false,
+      "method": "handleProjectListContextMenu",
+      "namespace": "Chat",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Chat.handleSubmit": {
+      "hasRest": false,
+      "method": "handleSubmit",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.mockBackendAuthResponse": {
+      "hasRest": false,
+      "method": "mockBackendAuthResponse",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.mockOpenAiResponse": {
+      "hasRest": false,
+      "method": "mockOpenAiResponse",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "Chat.mockOpenApiRequestGetAll": {
+      "hasRest": false,
+      "method": "mockOpenApiRequestGetAll",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Chat.mockOpenApiRequestReset": {
+      "hasRest": false,
+      "method": "mockOpenApiRequestReset",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.mockOpenApiSetResponse": {
+      "hasRest": false,
+      "method": "mockOpenApiSetResponse",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "Chat.mockOpenApiStreamFinish": {
+      "hasRest": false,
+      "method": "mockOpenApiStreamFinish",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.mockOpenApiStreamPushChunk": {
+      "hasRest": false,
+      "method": "mockOpenApiStreamPushChunk",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.mockOpenApiStreamReset": {
+      "hasRest": false,
+      "method": "mockOpenApiStreamReset",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.openAgentModePicker": {
+      "hasRest": false,
+      "method": "openAgentModePicker",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.openDebugView": {
+      "hasRest": false,
+      "method": "openDebugView",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Chat.openGitBranchPicker": {
+      "hasRest": false,
+      "method": "openGitBranchPicker",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.openMockSession": {
+      "hasRest": false,
+      "method": "openMockSession",
+      "namespace": "Chat",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Chat.openModelPicker": {
+      "hasRest": false,
+      "method": "openModelPicker",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.registerMockResponse": {
+      "hasRest": false,
+      "method": "registerMockResponse",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.rerender": {
+      "hasRest": false,
+      "method": "rerender",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.reset": {
+      "hasRest": false,
+      "method": "reset",
+      "namespace": "Chat",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Chat.selectIndex": {
+      "hasRest": false,
+      "method": "selectIndex",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setAddContextButtonEnabled": {
+      "hasRest": false,
+      "method": "setAddContextButtonEnabled",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setAuthEnabled": {
+      "hasRest": false,
+      "method": "setAuthEnabled",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setBackendUrl": {
+      "hasRest": false,
+      "method": "setBackendUrl",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setNewChatModelPickerEnabled": {
+      "hasRest": false,
+      "method": "setNewChatModelPickerEnabled",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setNowForTest": {
+      "hasRest": false,
+      "method": "setNowForTest",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setQuestionToolEnabled": {
+      "hasRest": false,
+      "method": "setQuestionToolEnabled",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setReasoningEffort": {
+      "hasRest": false,
+      "method": "setReasoningEffort",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setReasoningPickerEnabled": {
+      "hasRest": false,
+      "method": "setReasoningPickerEnabled",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setScrollDownButtonEnabled": {
+      "hasRest": false,
+      "method": "setScrollDownButtonEnabled",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setSearchEnabled": {
+      "hasRest": false,
+      "method": "setSearchEnabled",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setShowChatListTime": {
+      "hasRest": false,
+      "method": "setShowChatListTime",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "Chat.setStreamingEnabled": {
+      "hasRest": false,
+      "method": "setStreamingEnabled",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.setUseOwnBackend": {
+      "hasRest": false,
+      "method": "setUseOwnBackend",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Chat.showComposerAttachmentPreviewOverlay": {
+      "hasRest": false,
+      "method": "showComposerAttachmentPreviewOverlay",
+      "namespace": "Chat",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ChatDebug.appendStoredEventForTest": {
+      "hasRest": false,
+      "method": "appendStoredEventForTest",
+      "namespace": "ChatDebug",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ChatDebug.handleClickRefresh": {
+      "hasRest": false,
+      "method": "handleClickRefresh",
+      "namespace": "ChatDebug",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ChatDebug.handleEventCategoryFilter": {
+      "hasRest": false,
+      "method": "handleEventCategoryFilter",
+      "namespace": "ChatDebug",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ChatDebug.handleHeaderContextMenu": {
+      "hasRest": false,
+      "method": "handleHeaderContextMenu",
+      "namespace": "ChatDebug",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "ChatDebug.handleInput": {
+      "hasRest": false,
+      "method": "handleInput",
+      "namespace": "ChatDebug",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "ChatDebug.handlePreviewTextPointerDown": {
+      "hasRest": false,
+      "method": "handlePreviewTextPointerDown",
+      "namespace": "ChatDebug",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "ChatDebug.handleRootContextMenu": {
+      "hasRest": false,
+      "method": "handleRootContextMenu",
+      "namespace": "ChatDebug",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ChatDebug.handleTableBodyContextMenu": {
+      "hasRest": false,
+      "method": "handleTableBodyContextMenu",
+      "namespace": "ChatDebug",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "ChatDebug.handleTableFocus": {
+      "hasRest": false,
+      "method": "handleTableFocus",
+      "namespace": "ChatDebug",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ChatDebug.handleTimelineDoubleClick": {
+      "hasRest": false,
+      "method": "handleTimelineDoubleClick",
+      "namespace": "ChatDebug",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ChatDebug.handleTimelinePointerDown": {
+      "hasRest": false,
+      "method": "handleTimelinePointerDown",
+      "namespace": "ChatDebug",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "ChatDebug.handleTimelinePointerMove": {
+      "hasRest": false,
+      "method": "handleTimelinePointerMove",
+      "namespace": "ChatDebug",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ChatDebug.handleTimelinePointerUp": {
+      "hasRest": false,
+      "method": "handleTimelinePointerUp",
+      "namespace": "ChatDebug",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ChatDebug.setEvents": {
+      "hasRest": false,
+      "method": "setEvents",
+      "namespace": "ChatDebug",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ChatDebug.setIndexedDbSupportForTest": {
+      "hasRest": false,
+      "method": "setIndexedDbSupportForTest",
+      "namespace": "ChatDebug",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ChatDebug.setSessionId": {
+      "hasRest": false,
+      "method": "setSessionId",
+      "namespace": "ChatDebug",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ClipBoard.readNativeFiles": {
+      "hasRest": false,
+      "method": "readNativeFiles",
+      "namespace": "ClipBoard",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ClipBoard.writeNativeFiles": {
+      "hasRest": false,
+      "method": "writeNativeFiles",
+      "namespace": "ClipBoard",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ClipBoard.writeText": {
+      "hasRest": false,
+      "method": "writeText",
+      "namespace": "ClipBoard",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ColorPicker.setRelativeX": {
+      "hasRest": false,
+      "method": "setRelativeX",
+      "namespace": "ColorPicker",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ColorTheme.setColorTheme": {
+      "hasRest": false,
+      "method": "setColorTheme",
+      "namespace": "ColorTheme",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ComponentState.getComponents": {
+      "hasRest": false,
+      "method": "getComponents",
+      "namespace": "ComponentState",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "ComponentState.getState": {
+      "hasRest": false,
+      "method": "getState",
+      "namespace": "ComponentState",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "ComponentState.setState": {
+      "hasRest": false,
+      "method": "setState",
+      "namespace": "ComponentState",
+      "parameterCount": 2,
+      "returnsResult": true
+    },
+    "ContextMenu.show2": {
+      "hasRest": true,
+      "method": "show2",
+      "namespace": "ContextMenu",
+      "parameterCount": 4,
+      "returnsResult": false
+    },
+    "Developer.openCacheFolder": {
+      "hasRest": false,
+      "method": "openCacheFolder",
+      "namespace": "Developer",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Developer.openComponentState": {
+      "hasRest": false,
+      "method": "openComponentState",
+      "namespace": "Developer",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Developer.openConfigFolder": {
+      "hasRest": false,
+      "method": "openConfigFolder",
+      "namespace": "Developer",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Developer.openIframeInspector": {
+      "hasRest": false,
+      "method": "openIframeInspector",
+      "namespace": "Developer",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Developer.openLogsFolder": {
+      "hasRest": false,
+      "method": "openLogsFolder",
+      "namespace": "Developer",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Developer.openProcessExplorer": {
+      "hasRest": false,
+      "method": "openProcessExplorer",
+      "namespace": "Developer",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Developer.reloadColorTheme": {
+      "hasRest": false,
+      "method": "reloadColorTheme",
+      "namespace": "Developer",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Developer.reloadIconTheme": {
+      "hasRest": false,
+      "method": "reloadIconTheme",
+      "namespace": "Developer",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Developer.toggleDeveloperTools": {
+      "hasRest": false,
+      "method": "toggleDeveloperTools",
+      "namespace": "Developer",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "DiffView.handleClickAt": {
+      "hasRest": false,
+      "method": "handleClickAt",
+      "namespace": "DiffView",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "DiffView.handleInput": {
+      "hasRest": false,
+      "method": "handleInput",
+      "namespace": "DiffView",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "DiffView.handleResize": {
+      "hasRest": false,
+      "method": "handleResize",
+      "namespace": "DiffView",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "DiffView.handleSashPointerDown": {
+      "hasRest": false,
+      "method": "handleSashPointerDown",
+      "namespace": "DiffView",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "DiffView.handleSashPointerMove": {
+      "hasRest": false,
+      "method": "handleSashPointerMove",
+      "namespace": "DiffView",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "DiffView.handleSashPointerUp": {
+      "hasRest": false,
+      "method": "handleSashPointerUp",
+      "namespace": "DiffView",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "DiffView.handleScrollBarPointerDown": {
+      "hasRest": false,
+      "method": "handleScrollBarPointerDown",
+      "namespace": "DiffView",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "DiffView.handleScrollBarPointerMove": {
+      "hasRest": false,
+      "method": "handleScrollBarPointerMove",
+      "namespace": "DiffView",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "DiffView.handleScrollBarPointerUp": {
+      "hasRest": false,
+      "method": "handleScrollBarPointerUp",
+      "namespace": "DiffView",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "DiffView.handleWheel": {
+      "hasRest": false,
+      "method": "handleWheel",
+      "namespace": "DiffView",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "DiffView.handleWorkspaceChange": {
+      "hasRest": false,
+      "method": "handleWorkspaceChange",
+      "namespace": "DiffView",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "DiffView.setCursorPosition": {
+      "hasRest": false,
+      "method": "setCursorPosition",
+      "namespace": "DiffView",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "DiffView.setDiffMode": {
+      "hasRest": false,
+      "method": "setDiffMode",
+      "namespace": "DiffView",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "DiffView.setFontFamily": {
+      "hasRest": false,
+      "method": "setFontFamily",
+      "namespace": "DiffView",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "DiffView.setLayout": {
+      "hasRest": false,
+      "method": "setLayout",
+      "namespace": "DiffView",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "DiffView.setWordWrap": {
+      "hasRest": false,
+      "method": "setWordWrap",
+      "namespace": "DiffView",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "DiffView.toggleDiffMode": {
+      "hasRest": false,
+      "method": "toggleDiffMode",
+      "namespace": "DiffView",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "DiffView.toggleWhitespace": {
+      "hasRest": false,
+      "method": "toggleWhitespace",
+      "namespace": "DiffView",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.addAllMissingImports": {
+      "hasRest": false,
+      "method": "addAllMissingImports",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.braceCompletion": {
+      "hasRest": false,
+      "method": "invokeBraceCompletion",
+      "namespace": "Editor",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Editor.cancelSelection": {
+      "hasRest": false,
+      "method": "cancelSelection",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.closeColorPicker": {
+      "hasRest": false,
+      "method": "closeColorPicker",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.copy": {
+      "hasRest": false,
+      "method": "copy",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.copyLineDown": {
+      "hasRest": false,
+      "method": "copyLineDown",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.copyLineUp": {
+      "hasRest": false,
+      "method": "copyLineUp",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.cursorCharacterLeft": {
+      "hasRest": false,
+      "method": "cursorCharacterLeft",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.cursorCharacterRight": {
+      "hasRest": false,
+      "method": "cursorCharacterRight",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.cursorDown": {
+      "hasRest": false,
+      "method": "cursorDown",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.cursorEnd": {
+      "hasRest": false,
+      "method": "cursorEnd",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.cursorHome": {
+      "hasRest": false,
+      "method": "cursorHome",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.cursorSet": {
+      "hasRest": false,
+      "method": "setCursor",
+      "namespace": "Editor",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Editor.cursorUp": {
+      "hasRest": false,
+      "method": "cursorUp",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.cursorWordLeft": {
+      "hasRest": false,
+      "method": "cursorWordLeft",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.cursorWordPartLeft": {
+      "hasRest": false,
+      "method": "cursorWordPartLeft",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.cursorWordPartRight": {
+      "hasRest": false,
+      "method": "cursorWordPartRight",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.cursorWordRight": {
+      "hasRest": false,
+      "method": "cursorWordRight",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.deleteAll": {
+      "hasRest": false,
+      "method": "deleteAll",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.deleteAllLeft": {
+      "hasRest": false,
+      "method": "deleteAllLeft",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.deleteAllRight": {
+      "hasRest": false,
+      "method": "deleteAllRight",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.deleteCharacterLeft": {
+      "hasRest": false,
+      "method": "deleteCharacterLeft",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.deleteCharacterRight": {
+      "hasRest": false,
+      "method": "deleteCharacterRight",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.deleteHorizontalRight": {
+      "hasRest": false,
+      "method": "deleteHorizontalRight",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.deleteWordLeft": {
+      "hasRest": false,
+      "method": "deleteWordLeft",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.deleteWordPartLeft": {
+      "hasRest": false,
+      "method": "deleteWordPartLeft",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.deleteWordPartRight": {
+      "hasRest": false,
+      "method": "deleteWordPartRight",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.deleteWordRight": {
+      "hasRest": false,
+      "method": "deleteWordRight",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.format": {
+      "hasRest": false,
+      "method": "format",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.goToDefinition": {
+      "hasRest": false,
+      "method": "goToDefinition",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.goToTypeDefinition": {
+      "hasRest": false,
+      "method": "goToTypeDefinition",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.handleBlur": {
+      "hasRest": false,
+      "method": "handleBlur",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.handleFocus": {
+      "hasRest": false,
+      "method": "handleFocus",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.handleTab": {
+      "hasRest": false,
+      "method": "handleTab",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.indentLess": {
+      "hasRest": false,
+      "method": "indentLess",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.indentMore": {
+      "hasRest": false,
+      "method": "indentMore",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.insertLineBreak": {
+      "hasRest": false,
+      "method": "insertLineBreak",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.moveLineDown": {
+      "hasRest": false,
+      "method": "moveLineDown",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.openColorPicker": {
+      "hasRest": false,
+      "method": "openColorPicker",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.openCompletion": {
+      "hasRest": false,
+      "method": "openCompletion",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.openFind": {
+      "hasRest": false,
+      "method": "openFindWidget",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.openFind2": {
+      "hasRest": false,
+      "method": "openFind",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.openRename": {
+      "hasRest": false,
+      "method": "openRename",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.organizeImports": {
+      "hasRest": false,
+      "method": "organizeImports",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.pasteText": {
+      "hasRest": false,
+      "method": "pasteText",
+      "namespace": "Editor",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Editor.rename": {
+      "hasRest": false,
+      "method": "rename",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectAllLeft": {
+      "hasRest": false,
+      "method": "selectAllLeft",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectAllOccurrences": {
+      "hasRest": false,
+      "method": "selectAllOccurrences",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectAllRight": {
+      "hasRest": false,
+      "method": "selectAllRight",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectCharacterLeft": {
+      "hasRest": false,
+      "method": "selectCharacterLeft",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectCharacterRight": {
+      "hasRest": false,
+      "method": "selectCharacterRight",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectDown": {
+      "hasRest": false,
+      "method": "selectDown",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectionGrow": {
+      "hasRest": false,
+      "method": "selectionGrow",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectionShrink": {
+      "hasRest": false,
+      "method": "selectionShrink",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectLine": {
+      "hasRest": false,
+      "method": "selectLine",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectNextOccurrence": {
+      "hasRest": false,
+      "method": "selectNextOccurrence",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectPreviousOccurrence": {
+      "hasRest": false,
+      "method": "selectPreviousOccurrence",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectUp": {
+      "hasRest": false,
+      "method": "selectUp",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectWordLeft": {
+      "hasRest": false,
+      "method": "selectWordLeft",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.selectWordRight": {
+      "hasRest": false,
+      "method": "selectWordRight",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.setDeltaY": {
+      "hasRest": false,
+      "method": "setDeltaY",
+      "namespace": "Editor",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Editor.setSelections": {
+      "hasRest": false,
+      "method": "setSelections",
+      "namespace": "Editor",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Editor.setText": {
+      "hasRest": false,
+      "method": "setText",
+      "namespace": "Editor",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Editor.showSourceActions2": {
+      "hasRest": false,
+      "method": "openSourceActions",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.sortImports": {
+      "hasRest": false,
+      "method": "sortImports",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.sortLinesAscending": {
+      "hasRest": false,
+      "method": "sortLinesAscending",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.toggleBlockComment": {
+      "hasRest": false,
+      "method": "toggleBlockComment",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.toggleLineComment": {
+      "hasRest": false,
+      "method": "toggleLineComment",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Editor.type": {
+      "hasRest": false,
+      "method": "type",
+      "namespace": "Editor",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Editor.typeWithAutoClosing": {
+      "hasRest": false,
+      "method": "typeWithAutoClosing",
+      "namespace": "Editor",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Editor.unIndent": {
+      "hasRest": false,
+      "method": "unIndent",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "EditorCompletion.close": {
+      "hasRest": false,
+      "method": "close",
+      "namespace": "EditorCompletion",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "EditorCompletion.closeDetails": {
+      "hasRest": false,
+      "method": "closeCompletionDetails",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "EditorCompletion.handlePointerdown": {
+      "hasRest": false,
+      "method": "handlePointerdown",
+      "namespace": "EditorCompletion",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "EditorCompletion.handleWheel": {
+      "hasRest": false,
+      "method": "handleWheel",
+      "namespace": "EditorCompletion",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "EditorCompletion.openDetails": {
+      "hasRest": false,
+      "method": "openCompletionDetails",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "EditorCompletion.selectCurrentIndex": {
+      "hasRest": false,
+      "method": "selectCurrentIndex",
+      "namespace": "EditorCompletion",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "EditorCompletion.selectIndex": {
+      "hasRest": false,
+      "method": "selectIndex",
+      "namespace": "EditorCompletion",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "EditorCompletion.toggleDetails": {
+      "hasRest": false,
+      "method": "toggleCompletionDetails",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "EditorHover.close": {
+      "hasRest": false,
+      "method": "close",
+      "namespace": "EditorHover",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "EditorRename.accept": {
+      "hasRest": false,
+      "method": "accept",
+      "namespace": "EditorRename",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "EditorRename.cancel": {
+      "hasRest": false,
+      "method": "cancel",
+      "namespace": "EditorRename",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "EditorSourceAction.selectCurrentIndex": {
+      "hasRest": false,
+      "method": "selectCurrentIndex",
+      "namespace": "EditorSourceAction",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "EditorSourceAction.selectIndex": {
+      "hasRest": false,
+      "method": "selectIndex",
+      "namespace": "EditorSourceAction",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "EditorSourceAction.selectItem": {
+      "hasRest": false,
+      "method": "selectItem",
+      "namespace": "EditorSourceAction",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "EditorSourceActions.selectCurrent": {
+      "hasRest": false,
+      "method": "sourceActionsSelectCurrent",
+      "namespace": "Editor",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.acceptEdit": {
+      "hasRest": false,
+      "method": "acceptEdit",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.cancelEdit": {
+      "hasRest": false,
+      "method": "cancelEdit",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.collapseAll": {
+      "hasRest": false,
+      "method": "collapseAll",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.copyPath": {
+      "hasRest": false,
+      "method": "copyPath",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.copyRelativePath": {
+      "hasRest": false,
+      "method": "copyRelativePath",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.expandAll": {
+      "hasRest": false,
+      "method": "expandAll",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.expandRecursively": {
+      "hasRest": false,
+      "method": "expandRecursively",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.focusFirst": {
+      "hasRest": false,
+      "method": "focusFirst",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.focusIndex": {
+      "hasRest": false,
+      "method": "focusIndex",
+      "namespace": "Explorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Explorer.focusLast": {
+      "hasRest": false,
+      "method": "focusLast",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.focusNone": {
+      "hasRest": false,
+      "method": "focusNone",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handleArrowLeft": {
+      "hasRest": false,
+      "method": "handleArrowLeft",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handleArrowRight": {
+      "hasRest": false,
+      "method": "handleArrowRight",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handleBlur": {
+      "hasRest": false,
+      "method": "handleBlur",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handleClick": {
+      "hasRest": false,
+      "method": "handleClick",
+      "namespace": "Explorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Explorer.handleClickAt": {
+      "hasRest": false,
+      "method": "handleClickAt",
+      "namespace": "Explorer",
+      "parameterCount": 6,
+      "returnsResult": false
+    },
+    "Explorer.handleClickCurrent": {
+      "hasRest": false,
+      "method": "clickCurrent",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handleClickOpenFolder": {
+      "hasRest": false,
+      "method": "handleClickOpenFolder",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handleContextMenuKeyboard": {
+      "hasRest": false,
+      "method": "openContextMenu",
+      "namespace": "Explorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Explorer.handleCopy": {
+      "hasRest": false,
+      "method": "handleCopy",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handleCut": {
+      "hasRest": false,
+      "method": "handleCut",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handleDoubleClick": {
+      "hasRest": false,
+      "method": "handleDoubleClick",
+      "namespace": "Explorer",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Explorer.handleDragLeave": {
+      "hasRest": false,
+      "method": "handleDragLeave",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handleDragOver": {
+      "hasRest": false,
+      "method": "handleDragOver",
+      "namespace": "Explorer",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Explorer.handleDragOverIndex": {
+      "hasRest": false,
+      "method": "handleDragOverIndex",
+      "namespace": "Explorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Explorer.handleDrop": {
+      "hasRest": false,
+      "method": "handleDrop",
+      "namespace": "Explorer",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Explorer.handleDropIndex": {
+      "hasRest": false,
+      "method": "handleDropIndex",
+      "namespace": "Explorer",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Explorer.handleEscape": {
+      "hasRest": false,
+      "method": "handleEscape",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handleInputBlur": {
+      "hasRest": false,
+      "method": "handleInputBlur",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handleKeyDown": {
+      "hasRest": false,
+      "method": "handleKeyDown",
+      "namespace": "Explorer",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Explorer.handlePaste": {
+      "hasRest": false,
+      "method": "handlePaste",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.handlePointerDown": {
+      "hasRest": false,
+      "method": "handlePointerDown",
+      "namespace": "Explorer",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Explorer.handleResize": {
+      "hasRest": false,
+      "method": "handleResize",
+      "namespace": "Explorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Explorer.newFile": {
+      "hasRest": false,
+      "method": "newFile",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.newFolder": {
+      "hasRest": false,
+      "method": "newFolder",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.refresh": {
+      "hasRest": false,
+      "method": "refresh",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.removeDirent": {
+      "hasRest": false,
+      "method": "removeDirent",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.renameDirent": {
+      "hasRest": false,
+      "method": "renameDirent",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.reveal": {
+      "hasRest": false,
+      "method": "reveal",
+      "namespace": "Explorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Explorer.saveState": {
+      "hasRest": false,
+      "method": "saveState",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Explorer.selectAll": {
+      "hasRest": false,
+      "method": "selectAll",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.selectDown": {
+      "hasRest": false,
+      "method": "selectDown",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.selectIndices": {
+      "hasRest": false,
+      "method": "selectIndices",
+      "namespace": "Explorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Explorer.selectUp": {
+      "hasRest": false,
+      "method": "selectUp",
+      "namespace": "Explorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Explorer.setDeltaY": {
+      "hasRest": false,
+      "method": "setDeltaY",
+      "namespace": "Explorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Explorer.toggleIndividualSelection": {
+      "hasRest": false,
+      "method": "toggleIndividualSelection",
+      "namespace": "Explorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Explorer.updateEditingValue": {
+      "hasRest": false,
+      "method": "updateEditingValue",
+      "namespace": "Explorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ExtensionDetail.copyReadmeLink": {
+      "hasRest": false,
+      "method": "copyReadmeLink",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ExtensionDetail.focusNextTab": {
+      "hasRest": false,
+      "method": "focusNextTab",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ExtensionDetail.focusPreviousTab": {
+      "hasRest": false,
+      "method": "focusPreviousTab",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ExtensionDetail.handleClickCategory": {
+      "hasRest": false,
+      "method": "handleClickCategory",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ExtensionDetail.handleClickDisable": {
+      "hasRest": false,
+      "method": "handleClickDisable",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ExtensionDetail.handleClickEnable": {
+      "hasRest": false,
+      "method": "handleClickEnable",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ExtensionDetail.handleClickSetColorTheme": {
+      "hasRest": false,
+      "method": "handleClickSetColorTheme",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ExtensionDetail.handleClickSettings": {
+      "hasRest": false,
+      "method": "handleClickSettings",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "ExtensionDetail.handleClickUninstall": {
+      "hasRest": false,
+      "method": "handleClickUninstall",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "ExtensionDetail.handleFeaturesClick": {
+      "hasRest": false,
+      "method": "openFeature",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "ExtensionDetail.handleImageContextMenu": {
+      "hasRest": false,
+      "method": "handleImageContextMenu",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 2,
+      "returnsResult": true
+    },
+    "ExtensionDetail.handleMarkdownImageError": {
+      "hasRest": false,
+      "method": "handleMarkdownImageError",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "ExtensionDetail.handleReadmeContextMenu": {
+      "hasRest": false,
+      "method": "handleReadmeContextMenu",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 4,
+      "returnsResult": false
+    },
+    "ExtensionDetail.handleScroll": {
+      "hasRest": false,
+      "method": "handleScroll",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "ExtensionDetail.handleTabFocus": {
+      "hasRest": false,
+      "method": "handleTabFocus",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "ExtensionDetail.hideSizeLink": {
+      "hasRest": false,
+      "method": "hideSizeLink",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "ExtensionDetail.mockGithubApi": {
+      "hasRest": false,
+      "method": "mockGithubApi",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ExtensionDetail.selectFeature": {
+      "hasRest": false,
+      "method": "selectFeature",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "ExtensionDetail.selectTab": {
+      "hasRest": false,
+      "method": "selectTab",
+      "namespace": "ExtensionDetail",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "Extensions.acceptCompletion": {
+      "hasRest": false,
+      "method": "acceptCompletion",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.clearSearchResults": {
+      "hasRest": false,
+      "method": "clearSearchResults",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.closeSuggest": {
+      "hasRest": false,
+      "method": "closeSuggest",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.copyExtensionId": {
+      "hasRest": false,
+      "method": "copyExtensionId",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.copyExtensionInfo": {
+      "hasRest": false,
+      "method": "copyExtensionInfo",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.focusFirst": {
+      "hasRest": false,
+      "method": "focusFirst",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.focusLast": {
+      "hasRest": false,
+      "method": "focusLast",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.handleBlur": {
+      "hasRest": false,
+      "method": "handleBlur",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.handleClick": {
+      "hasRest": false,
+      "method": "handleClick",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Extensions.handleClickAt": {
+      "hasRest": false,
+      "method": "handleClickAt",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 4,
+      "returnsResult": false
+    },
+    "Extensions.handleClickFilter": {
+      "hasRest": false,
+      "method": "handleClickFilter",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.handleContextMenu": {
+      "hasRest": false,
+      "method": "handleContextMenu",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Extensions.handleSettingsButtonClick": {
+      "hasRest": false,
+      "method": "handleSettingsButtonClick",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Extensions.handleUninstall": {
+      "hasRest": false,
+      "method": "handleUninstall",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Extensions.selectNextCompletion": {
+      "hasRest": false,
+      "method": "selectNextCompletion",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Extensions.selectPreviousCompletion": {
+      "hasRest": false,
+      "method": "selectPreviousCompletion",
+      "namespace": "ExtensionSearch",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FilePicker.showSaveFilePicker": {
+      "hasRest": false,
+      "method": "showSaveFilePicker",
+      "namespace": "Dialog",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FileSystem.addFileHandle": {
+      "hasRest": false,
+      "method": "addFileHandle",
+      "namespace": "FileSystem",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "FileSystem.chmod": {
+      "hasRest": false,
+      "method": "chmod",
+      "namespace": "FileSystem",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "FileSystem.deleteFile": {
+      "hasRest": false,
+      "method": "deleteFile",
+      "namespace": "FileSystem",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "FileSystem.mkdir": {
+      "hasRest": false,
+      "method": "mkdir",
+      "namespace": "FileSystem",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "FileSystem.readDirWithFileTypes": {
+      "hasRest": false,
+      "method": "readDir",
+      "namespace": "FileSystem",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "FileSystem.readFile": {
+      "hasRest": false,
+      "method": "readFile",
+      "namespace": "FileSystem",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "FileSystem.remove": {
+      "hasRest": false,
+      "method": "remove",
+      "namespace": "FileSystem",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "FileSystem.rename": {
+      "hasRest": false,
+      "method": "rename",
+      "namespace": "FileSystem",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "FileSystem.setReadOnly": {
+      "hasRest": false,
+      "method": "setReadOnly",
+      "namespace": "FileSystem",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "FileSystem.symlink": {
+      "hasRest": false,
+      "method": "symlink",
+      "namespace": "FileSystem",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "FileSystem.writeFile": {
+      "hasRest": false,
+      "method": "writeFile",
+      "namespace": "FileSystem",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "FileSystemHandle.addFileHandle": {
+      "hasRest": false,
+      "method": "registerFileHandle",
+      "namespace": "FileSystem",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "FileSystemHandle.getDirectoryHandle": {
+      "hasRest": false,
+      "method": "getDirectoryHandle",
+      "namespace": "FileSystem",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "FileSystemHandle.removeFileHandle": {
+      "hasRest": false,
+      "method": "removeFileHandle",
+      "namespace": "FileSystem",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "FileSystemProvider.setError": {
+      "hasRest": false,
+      "method": "setProviderError",
+      "namespace": "FileSystem",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "FileSystemProvider.setInvalidData": {
+      "hasRest": false,
+      "method": "setProviderInvalidData",
+      "namespace": "FileSystem",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "FindWidget.close": {
+      "hasRest": false,
+      "method": "close",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FindWidget.focusElement": {
+      "hasRest": false,
+      "method": "focusElement",
+      "namespace": "FindWidget",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "FindWidget.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FindWidget.focusNextElement": {
+      "hasRest": false,
+      "method": "focusNextElement",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FindWidget.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FindWidget.focusPreviousElement": {
+      "hasRest": false,
+      "method": "focusPreviousElement",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FindWidget.replace": {
+      "hasRest": false,
+      "method": "replace",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FindWidget.replaceAll": {
+      "hasRest": false,
+      "method": "replaceAll",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FindWidget.toggleMatchCase": {
+      "hasRest": false,
+      "method": "toggleMatchCase",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FindWidget.toggleMatchWholeWord": {
+      "hasRest": false,
+      "method": "toggleMatchWholeWord",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FindWidget.togglePreserveCase": {
+      "hasRest": false,
+      "method": "togglePreserveCase",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FindWidget.toggleReplace": {
+      "hasRest": false,
+      "method": "toggleReplace",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "FindWidget.toggleUseRegularExpression": {
+      "hasRest": false,
+      "method": "toggleUseRegularExpression",
+      "namespace": "FindWidget",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "IconTheme.getFileIcon": {
+      "hasRest": false,
+      "method": "getFileIcon",
+      "namespace": "IconTheme",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "IconTheme.setIconTheme": {
+      "hasRest": false,
+      "method": "setIconTheme",
+      "namespace": "IconTheme",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "IframeInspector.focusFirst": {
+      "hasRest": false,
+      "method": "focusFirst",
+      "namespace": "IframeInspector",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "IframeInspector.focusLast": {
+      "hasRest": false,
+      "method": "focusLast",
+      "namespace": "IframeInspector",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "IframeInspector.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "IframeInspector",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "IframeInspector.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "IframeInspector",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "IframeInspector.selectIndex": {
+      "hasRest": false,
+      "method": "selectIndex",
+      "namespace": "IframeInspector",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "KeyBindings.addKeyBinding": {
+      "hasRest": false,
+      "method": "addKeyBinding",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.changeWhenExpression": {
+      "hasRest": false,
+      "method": "changeWhenExpression",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.clearInput": {
+      "hasRest": false,
+      "method": "clearInput",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.copyCommandId": {
+      "hasRest": false,
+      "method": "copyCommandId",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.copyCommandTitle": {
+      "hasRest": false,
+      "method": "copyCommandTitle",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.focusFirst": {
+      "hasRest": false,
+      "method": "focusFirst",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.focusIndex": {
+      "hasRest": false,
+      "method": "focusIndex",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "KeyBindings.focusLast": {
+      "hasRest": false,
+      "method": "focusLast",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.handleClick": {
+      "hasRest": false,
+      "method": "handleClick",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 2,
+      "returnsResult": true
+    },
+    "KeyBindings.handleContextMenu": {
+      "hasRest": false,
+      "method": "handleContextMenu",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 3,
+      "returnsResult": true
+    },
+    "KeyBindings.handleDoubleClick": {
+      "hasRest": false,
+      "method": "handleDoubleClick",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 2,
+      "returnsResult": true
+    },
+    "KeyBindings.handleInput": {
+      "hasRest": false,
+      "method": "handleInput",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "KeyBindings.handleWheel": {
+      "hasRest": false,
+      "method": "handleWheel",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 2,
+      "returnsResult": true
+    },
+    "KeyBindings.removeKeyBinding": {
+      "hasRest": false,
+      "method": "removeKeyBinding",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.resetKeyBinding": {
+      "hasRest": false,
+      "method": "resetKeyBinding",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.showSameKeyBindings": {
+      "hasRest": false,
+      "method": "showSameKeyBindings",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.sortByPrecedence": {
+      "hasRest": false,
+      "method": "sortByPrecedence",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.startRecordingKeys": {
+      "hasRest": false,
+      "method": "startRecordingKeys",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.stopRecordingKeys": {
+      "hasRest": false,
+      "method": "stopRecordingKeys",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "KeyBindings.toggleRecordingKeys": {
+      "hasRest": false,
+      "method": "toggleRecordingKeys",
+      "namespace": "KeyBindingsEditor",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "LanguageModels.addModel": {
+      "hasRest": false,
+      "method": "addModel",
+      "namespace": "LanguageModels",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "LanguageModels.clearFilterInput": {
+      "hasRest": false,
+      "method": "clearFilterInput",
+      "namespace": "LanguageModels",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "LanguageModels.handleFilterInput": {
+      "hasRest": false,
+      "method": "handleFilterInput",
+      "namespace": "LanguageModels",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "LanguageModels.removeModel": {
+      "hasRest": false,
+      "method": "removeModel",
+      "namespace": "LanguageModels",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Layout.getSideBarPosition": {
+      "hasRest": false,
+      "method": "getSideBarPosition",
+      "namespace": "Layout",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Layout.getSideBarVisible": {
+      "hasRest": false,
+      "method": "getSideBarVisible",
+      "namespace": "Layout",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Layout.handleExtensionsChanged": {
+      "hasRest": false,
+      "method": "handleExtensionsChanged",
+      "namespace": "Layout",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Layout.handleWorkspaceRefresh": {
+      "hasRest": false,
+      "method": "handleWorkspaceRefresh",
+      "namespace": "Layout",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Layout.hidePanel": {
+      "hasRest": false,
+      "method": "hide",
+      "namespace": "Panel",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Layout.hideSecondarySideBar": {
+      "hasRest": false,
+      "method": "hideSecondarySideBar",
+      "namespace": "Layout",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Layout.hideSideBar": {
+      "hasRest": false,
+      "method": "hideSideBar",
+      "namespace": "Layout",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Layout.maximizePanel": {
+      "hasRest": false,
+      "method": "maximize",
+      "namespace": "Panel",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Layout.setBadgeCount": {
+      "hasRest": false,
+      "method": "setBadgeCount",
+      "namespace": "Layout",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Layout.showPanel": {
+      "hasRest": false,
+      "method": "open",
+      "namespace": "Panel",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Layout.showPreview": {
+      "hasRest": false,
+      "method": "open",
+      "namespace": "Preview",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Layout.showSecondarySideBar": {
+      "hasRest": false,
+      "method": "showSecondarySideBar",
+      "namespace": "Layout",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Layout.showSideBar": {
+      "hasRest": false,
+      "method": "showSideBar",
+      "namespace": "Layout",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Layout.unmaximizePanel": {
+      "hasRest": false,
+      "method": "unmaximize",
+      "namespace": "Panel",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.closeActiveEditor": {
+      "hasRest": false,
+      "method": "closeActiveEditor",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.closeAllEditors": {
+      "hasRest": false,
+      "method": "closeAllEditors",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.closeOthers": {
+      "hasRest": false,
+      "method": "closeOthers",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.closeTabsLeft": {
+      "hasRest": false,
+      "method": "closeTabsLeft",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.closeTabsRight": {
+      "hasRest": false,
+      "method": "closeTabsRight",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.copyPath": {
+      "hasRest": false,
+      "method": "copyPath",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.copyRelativePath": {
+      "hasRest": false,
+      "method": "copyRelativePath",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.focusFirst": {
+      "hasRest": false,
+      "method": "focusFirst",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.focusLast": {
+      "hasRest": false,
+      "method": "focusLast",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.handleClickAction": {
+      "hasRest": false,
+      "method": "handleClickAction",
+      "namespace": "Main",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Main.handleClickCloseTab": {
+      "hasRest": false,
+      "method": "handleClickCloseTab",
+      "namespace": "Main",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Main.handleClickTogglePreview": {
+      "hasRest": false,
+      "method": "handleClickTogglePreview",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.handleDrop": {
+      "hasRest": false,
+      "method": "handleDrop",
+      "namespace": "Main",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Main.handleModifiedStatusChange": {
+      "hasRest": false,
+      "method": "handleModifiedStatusChange",
+      "namespace": "Main",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Main.handleTabContextMenu": {
+      "hasRest": false,
+      "method": "handleTabContextMenu",
+      "namespace": "Main",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Main.openInput": {
+      "hasRest": false,
+      "method": "openInput",
+      "namespace": "Main",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Main.openKeyBindings": {
+      "hasRest": false,
+      "method": "openKeyBindings",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.openUri": {
+      "hasRest": false,
+      "method": "openUri",
+      "namespace": "Main",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Main.openUris": {
+      "hasRest": false,
+      "method": "openUris",
+      "namespace": "Main",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Main.save": {
+      "hasRest": false,
+      "method": "save",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.saveAll": {
+      "hasRest": false,
+      "method": "saveAll",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.saveState": {
+      "hasRest": false,
+      "method": "saveState",
+      "namespace": "Main",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "Main.selectTab": {
+      "hasRest": false,
+      "method": "selectTab",
+      "namespace": "Main",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Main.splitDown": {
+      "hasRest": false,
+      "method": "splitDown",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Main.splitRight": {
+      "hasRest": false,
+      "method": "splitRight",
+      "namespace": "Main",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Menu.selectIndex": {
+      "hasRest": false,
+      "method": "selectIndex",
+      "namespace": "ContextMenu",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Menu.selectItem": {
+      "hasRest": false,
+      "method": "selectItem",
+      "namespace": "ContextMenu",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Outline.collapseAll": {
+      "hasRest": false,
+      "method": "collapseAll",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.expandAll": {
+      "hasRest": false,
+      "method": "expandAll",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.focusChildOrExpand": {
+      "hasRest": false,
+      "method": "focusChildOrExpand",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.focusFirst": {
+      "hasRest": false,
+      "method": "focusFirst",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.focusLast": {
+      "hasRest": false,
+      "method": "focusLast",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.focusParentOrCollapse": {
+      "hasRest": false,
+      "method": "focusParentOrCollapse",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.handleBlur": {
+      "hasRest": false,
+      "method": "handleBlur",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.handleClickItem": {
+      "hasRest": false,
+      "method": "handleClickItem",
+      "namespace": "Outline",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Outline.handleClickToggle": {
+      "hasRest": false,
+      "method": "handleClickToggle",
+      "namespace": "Outline",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Outline.handleFocus": {
+      "hasRest": false,
+      "method": "handleFocus",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.handleWheel": {
+      "hasRest": false,
+      "method": "handleWheel",
+      "namespace": "Outline",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Outline.refresh": {
+      "hasRest": false,
+      "method": "refresh",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.selectFocused": {
+      "hasRest": false,
+      "method": "selectFocused",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Outline.toggleFocused": {
+      "hasRest": false,
+      "method": "toggleFocused",
+      "namespace": "Outline",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Output.clear": {
+      "hasRest": false,
+      "method": "clear",
+      "namespace": "Output",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Output.saveAs": {
+      "hasRest": false,
+      "method": "saveAs",
+      "namespace": "Output",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Output.selectChannel": {
+      "hasRest": false,
+      "method": "selectChannel",
+      "namespace": "Output",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Panel.handleClickClose": {
+      "hasRest": false,
+      "method": "close",
+      "namespace": "Panel",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Panel.selectIndex": {
+      "hasRest": false,
+      "method": "selectIndex",
+      "namespace": "Panel",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Panel.selectIndexRaw": {
+      "hasRest": false,
+      "method": "selectIndexRaw",
+      "namespace": "Panel",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Panel.selectName": {
+      "hasRest": false,
+      "method": "select",
+      "namespace": "Panel",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Panel.toggleView": {
+      "hasRest": false,
+      "method": "toggleView",
+      "namespace": "Panel",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Platform.getNodePath": {
+      "hasRest": false,
+      "method": "getNodePath",
+      "namespace": "Platform",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Ports.cancelAddPort": {
+      "hasRest": false,
+      "method": "cancelAddPort",
+      "namespace": "Ports",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Ports.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "Ports",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Ports.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "Ports",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Ports.handleAddPortInput": {
+      "hasRest": false,
+      "method": "handleAddPortInput",
+      "namespace": "Ports",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Ports.removePort": {
+      "hasRest": false,
+      "method": "removePort",
+      "namespace": "Ports",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Ports.setDeltaY": {
+      "hasRest": false,
+      "method": "setDeltaY",
+      "namespace": "Ports",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Ports.setPorts": {
+      "hasRest": false,
+      "method": "setPorts",
+      "namespace": "Ports",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Ports.startAddPort": {
+      "hasRest": false,
+      "method": "startAddPort",
+      "namespace": "Ports",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Ports.submitAddPort": {
+      "hasRest": false,
+      "method": "submitAddPort",
+      "namespace": "Ports",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Ports.togglePortActive": {
+      "hasRest": false,
+      "method": "togglePortActive",
+      "namespace": "Ports",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Preview.handleClick": {
+      "hasRest": false,
+      "method": "handleClick",
+      "namespace": "Preview",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Preview.handleInput": {
+      "hasRest": false,
+      "method": "handleInput",
+      "namespace": "Preview",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Preview.handleKeyDown": {
+      "hasRest": false,
+      "method": "handleKeyDown",
+      "namespace": "Preview",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Preview.handleMouseDown": {
+      "hasRest": false,
+      "method": "handleMouseDown",
+      "namespace": "Preview",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Preview.handleMouseMove": {
+      "hasRest": false,
+      "method": "handleMouseMove",
+      "namespace": "Preview",
+      "parameterCount": 4,
+      "returnsResult": false
+    },
+    "Preview.handleMouseUp": {
+      "hasRest": false,
+      "method": "handleMouseUp",
+      "namespace": "Preview",
+      "parameterCount": 4,
+      "returnsResult": false
+    },
+    "Preview.setUri": {
+      "hasRest": false,
+      "method": "setUri",
+      "namespace": "Preview",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Preview.waitForClick": {
+      "hasRest": false,
+      "method": "waitForClick",
+      "namespace": "Preview",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Preview.waitForMutation": {
+      "hasRest": false,
+      "method": "waitForMutation",
+      "namespace": "Preview",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Problems.copyMessage": {
+      "hasRest": false,
+      "method": "copyMessage",
+      "namespace": "Problems",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Problems.focusIndex": {
+      "hasRest": false,
+      "method": "focusIndex",
+      "namespace": "Problems",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Problems.handleActiveEditorChange": {
+      "hasRest": false,
+      "method": "handleActiveEditorChange",
+      "namespace": "Problems",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Problems.handleArrowLeft": {
+      "hasRest": false,
+      "method": "handleArrowLeft",
+      "namespace": "Problems",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Problems.handleArrowRight": {
+      "hasRest": false,
+      "method": "handleArrowRight",
+      "namespace": "Problems",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Problems.handleBlur": {
+      "hasRest": false,
+      "method": "handleBlur",
+      "namespace": "Problems",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Problems.handleClickAt": {
+      "hasRest": false,
+      "method": "handleClickAt",
+      "namespace": "Problems",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Problems.handleClickMoreFilters": {
+      "hasRest": false,
+      "method": "handleClickMoreFilters",
+      "namespace": "Problems",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Problems.handleContextMenu": {
+      "hasRest": false,
+      "method": "handleContextMenu",
+      "namespace": "Problems",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Problems.handleIconThemeChange": {
+      "hasRest": false,
+      "method": "handleIconThemeChange",
+      "namespace": "Problems",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Problems.viewAsList": {
+      "hasRest": false,
+      "method": "viewAsList",
+      "namespace": "Problems",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Problems.viewAsTable": {
+      "hasRest": false,
+      "method": "viewAsTable",
+      "namespace": "Problems",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ProcessExplorer.collapseAll": {
+      "hasRest": false,
+      "method": "collapseAll",
+      "namespace": "ProcessExplorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ProcessExplorer.expandAll": {
+      "hasRest": false,
+      "method": "expandAll",
+      "namespace": "ProcessExplorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ProcessExplorer.focusFirst": {
+      "hasRest": false,
+      "method": "focusFirst",
+      "namespace": "ProcessExplorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ProcessExplorer.focusLast": {
+      "hasRest": false,
+      "method": "focusLast",
+      "namespace": "ProcessExplorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ProcessExplorer.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "ProcessExplorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ProcessExplorer.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "ProcessExplorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ProcessExplorer.handleArrowLeft": {
+      "hasRest": false,
+      "method": "handleArrowLeft",
+      "namespace": "ProcessExplorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ProcessExplorer.handleArrowRight": {
+      "hasRest": false,
+      "method": "handleArrowRight",
+      "namespace": "ProcessExplorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ProcessExplorer.handleClickAt": {
+      "hasRest": false,
+      "method": "clickRow",
+      "namespace": "ProcessExplorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "ProcessExplorer.refresh": {
+      "hasRest": false,
+      "method": "refresh",
+      "namespace": "ProcessExplorer",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "ProcessExplorer.setUpdateInterval": {
+      "hasRest": false,
+      "method": "setUpdateInterval",
+      "namespace": "ProcessExplorer",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "QuickPick.focusFirst": {
+      "hasRest": false,
+      "method": "focusFirst",
+      "namespace": "QuickPick",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "QuickPick.focusIndex": {
+      "hasRest": false,
+      "method": "focusIndex",
+      "namespace": "QuickPick",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "QuickPick.focusLast": {
+      "hasRest": false,
+      "method": "focusLast",
+      "namespace": "QuickPick",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "QuickPick.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "QuickPick",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "QuickPick.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "QuickPick",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "QuickPick.handleClickAt": {
+      "hasRest": false,
+      "method": "handleClickAt",
+      "namespace": "QuickPick",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "QuickPick.selectCurrentIndex": {
+      "hasRest": false,
+      "method": "selectCurrentIndex",
+      "namespace": "QuickPick",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "QuickPick.selectIndex": {
+      "hasRest": false,
+      "method": "selectIndex",
+      "namespace": "QuickPick",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "QuickPick.setValue": {
+      "hasRest": false,
+      "method": "setValue",
+      "namespace": "QuickPick",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "QuickPick.showRecent": {
+      "hasRest": false,
+      "method": "showRecent",
+      "namespace": "QuickPick",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "RecentlyOpened.addToRecentlyOpened": {
+      "hasRest": false,
+      "method": "add",
+      "namespace": "RecentlyOpened",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "RecentlyOpened.clearRecentlyOpened": {
+      "hasRest": false,
+      "method": "clear",
+      "namespace": "RecentlyOpened",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "RecentlyOpened.getRecentlyOpened": {
+      "hasRest": false,
+      "method": "get",
+      "namespace": "RecentlyOpened",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "RecentlyOpened.removeRecentlyOpened": {
+      "hasRest": false,
+      "method": "remove",
+      "namespace": "RecentlyOpened",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "References.clear": {
+      "hasRest": false,
+      "method": "clear",
+      "namespace": "References",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "References.collapseAll": {
+      "hasRest": false,
+      "method": "collapseAll",
+      "namespace": "References",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "References.refresh": {
+      "hasRest": false,
+      "method": "refresh",
+      "namespace": "References",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Run And Debug.acceptWatchExpressionEdit": {
+      "hasRest": false,
+      "method": "acceptWatchExpressionEdit",
+      "namespace": "RunAndDebug",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Run And Debug.addWatchExpression": {
+      "hasRest": false,
+      "method": "addWatchExpression",
+      "namespace": "RunAndDebug",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Run And Debug.handleClickSectionBreakPoints": {
+      "hasRest": false,
+      "method": "handleClickSectionBreakPoints",
+      "namespace": "RunAndDebug",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Run And Debug.handleClickSectionWatch": {
+      "hasRest": false,
+      "method": "handleClickSectionWatch",
+      "namespace": "RunAndDebug",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Run And Debug.handleRename": {
+      "hasRest": false,
+      "method": "handleRename",
+      "namespace": "RunAndDebug",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Run And Debug.handleSpace": {
+      "hasRest": false,
+      "method": "handleSpace",
+      "namespace": "RunAndDebug",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Run And Debug.handleWatchValueChange": {
+      "hasRest": false,
+      "method": "handleWatchValueChange",
+      "namespace": "RunAndDebug",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Run And Debug.selectIndex": {
+      "hasRest": false,
+      "method": "selectIndex",
+      "namespace": "RunAndDebug",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Run And Debug.setPauseOnExceptions": {
+      "hasRest": false,
+      "method": "setPauseOnExceptions",
+      "namespace": "RunAndDebug",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "RunningExtensions.copyId": {
+      "hasRest": false,
+      "method": "copyId",
+      "namespace": "RunningExtensions",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "RunningExtensions.disable": {
+      "hasRest": false,
+      "method": "disable",
+      "namespace": "RunningExtensions",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "RunningExtensions.disableWorkspace": {
+      "hasRest": false,
+      "method": "disableWorkspace",
+      "namespace": "RunningExtensions",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "RunningExtensions.reportIssue": {
+      "hasRest": false,
+      "method": "reportIssue",
+      "namespace": "RunningExtensions",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "RunningExtensions.setExtensions": {
+      "hasRest": false,
+      "method": "setExtensions",
+      "namespace": "RunningExtensions",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "RunningExtensions.startProfile": {
+      "hasRest": false,
+      "method": "startProfile",
+      "namespace": "RunningExtensions",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.clearSearchResults": {
+      "hasRest": false,
+      "method": "clearSearchResults",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.collapseAll": {
+      "hasRest": false,
+      "method": "collapseAll",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.collapseDetails": {
+      "hasRest": false,
+      "method": "collapseDetails",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.copy": {
+      "hasRest": false,
+      "method": "copy",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.copyPath": {
+      "hasRest": false,
+      "method": "copyPath",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.disableRenderFolderPaths": {
+      "hasRest": false,
+      "method": "disableRenderFolderPaths",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.dismissItem": {
+      "hasRest": false,
+      "method": "dismissItem",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.enableRenderFolderPaths": {
+      "hasRest": false,
+      "method": "enableRenderFolderPaths",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.focusFirst": {
+      "hasRest": false,
+      "method": "focusFirst",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.focusIndex": {
+      "hasRest": false,
+      "method": "focusIndex",
+      "namespace": "Search",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Search.focusNext": {
+      "hasRest": false,
+      "method": "focusNext",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.focusPage": {
+      "hasRest": false,
+      "method": "focusNextPage",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.focusPrevious": {
+      "hasRest": false,
+      "method": "focusPrevious",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.focusPreviousPage": {
+      "hasRest": false,
+      "method": "focusPreviousPage",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.handleContextMenu": {
+      "hasRest": false,
+      "method": "handleContextMenu",
+      "namespace": "Search",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Search.handleInputConextMenu": {
+      "hasRest": false,
+      "method": "handleInputContextMenu",
+      "namespace": "Search",
+      "parameterCount": 4,
+      "returnsResult": false
+    },
+    "Search.handleInputCopy": {
+      "hasRest": false,
+      "method": "handleInputCopy",
+      "namespace": "Search",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Search.handleInputCut": {
+      "hasRest": false,
+      "method": "handleInputCut",
+      "namespace": "Search",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Search.handleInputPaste": {
+      "hasRest": false,
+      "method": "handleInputPaste",
+      "namespace": "Search",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Search.handleInputSelectionChange": {
+      "hasRest": false,
+      "method": "handleInputSelectionChange",
+      "namespace": "Search",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Search.handleListBlur": {
+      "hasRest": false,
+      "method": "handleListBlur",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.handleWheel": {
+      "hasRest": false,
+      "method": "handleWheel",
+      "namespace": "Search",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Search.openDetails": {
+      "hasRest": false,
+      "method": "openDetails",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.replaceAll": {
+      "hasRest": false,
+      "method": "replaceAll",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.selectIndex": {
+      "hasRest": false,
+      "method": "selectIndex",
+      "namespace": "Search",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Search.setLimit": {
+      "hasRest": false,
+      "method": "setLimit",
+      "namespace": "Search",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Search.toggleMatchCase": {
+      "hasRest": false,
+      "method": "toggleMatchCase",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.toggleMatchWholeWord": {
+      "hasRest": false,
+      "method": "toggleMatchWholeWord",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.togglePreserveCase": {
+      "hasRest": false,
+      "method": "togglePreserveCase",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.toggleReplace": {
+      "hasRest": false,
+      "method": "toggleReplace",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.toggleSearchDetails": {
+      "hasRest": false,
+      "method": "toggleSearchDetails",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Search.toggleUseRegularExpression": {
+      "hasRest": false,
+      "method": "toggleUseRegularExpression",
+      "namespace": "Search",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "SecretsView.setData": {
+      "hasRest": false,
+      "method": "setData",
+      "namespace": "SecretsView",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Settings.clearHistory": {
+      "hasRest": false,
+      "method": "clearHistory",
+      "namespace": "SettingsView",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Settings.handleClickFilterButton": {
+      "hasRest": false,
+      "method": "handleClickFilterButton",
+      "namespace": "SettingsView",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Settings.handleClickTab": {
+      "hasRest": false,
+      "method": "selectTab",
+      "namespace": "SettingsView",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "Settings.useNextSearchValue": {
+      "hasRest": false,
+      "method": "useNextSearchValue",
+      "namespace": "SettingsView",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "Settings.usePreviousSearchValue": {
+      "hasRest": false,
+      "method": "usePreviousSearchValue",
+      "namespace": "SettingsView",
+      "parameterCount": 0,
+      "returnsResult": true
+    },
+    "SideBar.openViewlet": {
+      "hasRest": false,
+      "method": "open",
+      "namespace": "SideBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Source Control.acceptInput": {
+      "hasRest": false,
+      "method": "acceptInput",
+      "namespace": "SourceControl",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Source Control.handleClickSourceControlButtons": {
+      "hasRest": false,
+      "method": "handleClickSourceControlButtons",
+      "namespace": "SourceControl",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "Source Control.handleContextMenu": {
+      "hasRest": false,
+      "method": "handleContextMenu",
+      "namespace": "SourceControl",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "Source Control.revealInExplorer": {
+      "hasRest": false,
+      "method": "revealInExplorer",
+      "namespace": "SourceControl",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Source Control.selectIndex": {
+      "hasRest": false,
+      "method": "selectIndex",
+      "namespace": "SourceControl",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "StatusBar.handleClick": {
+      "hasRest": false,
+      "method": "click",
+      "namespace": "StatusBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "StatusBar.handleContextMenu": {
+      "hasRest": false,
+      "method": "handleContextMenu",
+      "namespace": "StatusBar",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "StatusBar.handleExtensionsChanged": {
+      "hasRest": false,
+      "method": "handleExtensionsChanged",
+      "namespace": "StatusBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "StatusBar.itemLeftUpdate": {
+      "hasRest": false,
+      "method": "updateItemLeft",
+      "namespace": "StatusBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "StatusBar.itemRightCreate": {
+      "hasRest": false,
+      "method": "createItemRight",
+      "namespace": "StatusBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "StatusBar.itemRightUpdate": {
+      "hasRest": false,
+      "method": "updateItemRight",
+      "namespace": "StatusBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "StatusBar.updateStatusBarItems": {
+      "hasRest": false,
+      "method": "update",
+      "namespace": "StatusBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "TestFrameWork.createDropSession": {
+      "hasRest": false,
+      "method": "createDropSession",
+      "namespace": "DragAndDrop",
+      "parameterCount": 1,
+      "returnsResult": true
+    },
+    "TitleBar.closeMenu": {
+      "hasRest": false,
+      "method": "closeMenu",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "TitleBar.focus": {
+      "hasRest": false,
+      "method": "focus",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "TitleBar.focusFirst": {
+      "hasRest": false,
+      "method": "focusFirst",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "TitleBar.focusIndex": {
+      "hasRest": false,
+      "method": "focusIndex",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "TitleBar.focusLast": {
+      "hasRest": false,
+      "method": "focusLast",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "TitleBar.handleClick": {
+      "hasRest": false,
+      "method": "handleClick",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "TitleBar.handleCommandCenterClick": {
+      "hasRest": false,
+      "method": "handleCommandCenterClick",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "TitleBar.handleCommandCenterKeyDown": {
+      "hasRest": false,
+      "method": "handleCommandCenterKeyDown",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "TitleBar.handleContextMenu": {
+      "hasRest": false,
+      "method": "handleContextMenu",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 3,
+      "returnsResult": false
+    },
+    "TitleBar.handleMenuClick": {
+      "hasRest": false,
+      "method": "handleMenuClick",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "TitleBar.handleMouseOver": {
+      "hasRest": false,
+      "method": "handleMouseOver",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "TitleBar.handlePointerOut": {
+      "hasRest": false,
+      "method": "handlePointerOut",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 2,
+      "returnsResult": false
+    },
+    "TitleBar.handleWorkspaceChange": {
+      "hasRest": false,
+      "method": "handleWorkspaceChange",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "TitleBar.hideCommandCenter": {
+      "hasRest": false,
+      "method": "hideCommandCenter",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "TitleBar.setTitleTemplate": {
+      "hasRest": false,
+      "method": "setTitleTemplate",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "TitleBar.setWidth": {
+      "hasRest": false,
+      "method": "setWidth",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "TitleBar.showCommandCenter": {
+      "hasRest": false,
+      "method": "showCommandCenter",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "TitleBar.toggleIndex": {
+      "hasRest": false,
+      "method": "toggleIndex",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "TitleBar.toggleMenu": {
+      "hasRest": false,
+      "method": "toggleMenu",
+      "namespace": "TitleBarMenuBar",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Workers.autoRefresh": {
+      "hasRest": false,
+      "method": "autoRefresh",
+      "namespace": "WorkersView",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Workers.refresh": {
+      "hasRest": false,
+      "method": "refresh",
+      "namespace": "WorkersView",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Workers.setError": {
+      "hasRest": false,
+      "method": "setError",
+      "namespace": "WorkersView",
+      "parameterCount": 1,
+      "returnsResult": false
+    },
+    "Workspace.close": {
+      "hasRest": false,
+      "method": "close",
+      "namespace": "Workspace",
+      "parameterCount": 0,
+      "returnsResult": false
+    },
+    "Workspace.setUri": {
+      "hasRest": false,
+      "method": "setUri",
+      "namespace": "Workspace",
+      "parameterCount": 1,
+      "returnsResult": false
+    }
+  }
+}
