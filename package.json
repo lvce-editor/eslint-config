@@ -51,7 +51,7 @@
     "eslint": ">=10.0.0 <11.0.0-0"
   },
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^19.2.0",
+    "@lvce-editor/eslint-config": "^19.4.0",
     "@lvce-editor/server": "0.129.19",
     "@lvce-editor/shared-process": "0.129.19",
     "@types/node": "^24.2.1",
