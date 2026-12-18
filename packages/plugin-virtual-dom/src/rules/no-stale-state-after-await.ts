@@ -50,6 +50,24 @@ const stateParameterNames = new Set(['newState', 'oldState', 'state'])
 
 const defaultIgnoreFunctions = ['loadContent']
 
+// Numbered revisions such as `loadContent2` share the contract of their base function: the caller merges the
+// returned state into the latest state, so they are ignored together with it.
+const isDigit = (character: string): boolean => {
+  return character >= '0' && character <= '9'
+}
+
+const getBaseFunctionName = (name: string): string => {
+  let end = name.length
+  while (end > 0 && isDigit(name[end - 1])) {
+    end--
+  }
+  return name.slice(0, end)
+}
+
+const isIgnoredFunctionName = (name: string, ignoreFunctions: ReadonlySet<string>): boolean => {
+  return ignoreFunctions.has(name) || ignoreFunctions.has(getBaseFunctionName(name))
+}
+
 const getTypeName = (typeName: TypeNameNode | undefined): string | undefined => {
   if (!typeName) {
     return undefined
@@ -133,8 +151,8 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   const ignoreFunctions = new Set(options?.ignoreFunctions ?? defaultIgnoreFunctions)
   const { sourceCode } = context
   const stack: FunctionInfo[] = []
-  // Non-exported helpers next to an ignored function, such as `loadContentInternal` in a module that defines
-  // `loadContent`, run as part of that function.
+  // Top-level helpers next to an ignored function, such as `loadContentInternal` in a module that defines
+  // `loadContent` or `loadContent2`, run as part of that function.
   let ignoreTopLevelHelpers = false
 
   const recordAwait = (node: ESTree.Node): void => {
@@ -168,7 +186,7 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
       return
     }
     const name = getFunctionName(node)
-    if (name !== undefined && ignoreFunctions.has(name)) {
+    if (name !== undefined && isIgnoredFunctionName(name, ignoreFunctions)) {
       return
     }
     if (ignoreTopLevelHelpers && isTopLevelHelper(node)) {
@@ -220,7 +238,7 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
         if (!declaration) {
           return false
         }
-        return getDeclaredNames(declaration).some((name) => ignoreFunctions.has(name))
+        return getDeclaredNames(declaration).some((name) => isIgnoredFunctionName(name, ignoreFunctions))
       })
     },
   }

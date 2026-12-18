@@ -147,6 +147,25 @@ export const loadContent = async (state) => {
     },
     {
       code: `
+export const loadContent2 = async (state) => {
+  const items = await getItems()
+  return { ...state, items }
+}
+`,
+      errors: [{ messageId: 'noStaleStateAfterAwait' }],
+      options: [{ ignoreFunctions: [] }],
+    },
+    {
+      code: `
+export const loadContentLater = async (state) => {
+  const items = await getItems()
+  return { ...state, items }
+}
+`,
+      errors: [{ messageId: 'noStaleStateAfterAwait' }],
+    },
+    {
+      code: `
 export const handleWorkspaceChange = async (state) => {
   const items = await getItems()
   return { ...state, items }
@@ -214,6 +233,44 @@ const loadContentInternal = async (state) => {
 
 export const loadContent = (state) => loadContentInternal(state)
 `,
+    `
+export const loadContent2 = async (state: TitleBarMenuBarState): Promise<TitleBarMenuBarState> => {
+  const { labelFontWeight, platform, titleBarStyleCustom } = state
+  const workspaceUri = await getWorkspaceUri()
+  const titleBarEntries = await MenuEntriesTitleBar.getMenuEntries(platform, workspaceUri)
+  const title = getTitle(workspaceUri, state.titleTemplate, state.applicationName)
+  const [withWidths, titleWidth] = await Promise.all([
+    AddWidths.addWidths(titleBarEntries, labelFontWeight),
+    measureTitleWidth(title, labelFontWeight),
+  ])
+  if (!titleBarStyleCustom && platform === PlatformType.Electron) {
+    return hydrate(state)
+  }
+  return {
+    ...state,
+    title,
+    titleBarEntries: withWidths,
+    titleWidth,
+  }
+}
+`,
+    `
+const loadContentInternal = async (state) => {
+  const items = await getItems()
+  return { ...state, items }
+}
+
+export const loadContent2 = (state) => loadContentInternal(state)
+`,
+    {
+      code: `
+export const restore2 = async (state) => {
+  const items = await getItems()
+  return { ...state, items }
+}
+`,
+      options: [{ ignoreFunctions: ['restore'] }],
+    },
     {
       code: `
 export const restore = async (state) => {
