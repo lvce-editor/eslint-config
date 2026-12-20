@@ -1,4 +1,9 @@
 {
+  "commands": [
+    {
+      "id": "sample.run"
+    }
+  ],
   "keybindings": [
     {
       "key": "Ctrl+Nope",

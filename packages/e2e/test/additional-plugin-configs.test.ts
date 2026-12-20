@@ -93,11 +93,20 @@ const cases = [
   {
     expected: [
       {
-        filePath: 'extension.json:4',
+        filePath: 'extension.json:9',
         message: 'extension keybinding key is invalid',
       },
     ],
     name: 'plugin-extension-json-valid-keybindings',
+  },
+  {
+    expected: [
+      {
+        filePath: 'extension.json:14',
+        message: 'extension keybinding command "sample.stop" must be declared in commands',
+      },
+    ],
+    name: 'plugin-extension-json-keybinding-command-declared',
   },
   {
     expected: [

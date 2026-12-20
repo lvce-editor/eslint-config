@@ -1,0 +1,17 @@
+{
+  "commands": [
+    {
+      "id": "sample.run"
+    }
+  ],
+  "keybindings": [
+    {
+      "key": "Ctrl+N",
+      "command": "sample.run"
+    },
+    {
+      "key": "Ctrl+M",
+      "command": "sample.stop"
+    }
+  ]
+}
