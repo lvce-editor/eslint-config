@@ -152,6 +152,33 @@ export const handleClick = async (context: AsyncCommandContext<State>): Promise<
 `loadContent` and non-exported helpers in the same module are not checked, because they run before the view is visible.
 Change the list with the `ignoreFunctions` option.
 
+## Diff result in `render2`
+
+`virtual-dom/no-stale-render2-diff` (in `recommendedVirtualDom`) reports a `render2` function that marks the view state
+as rendered with `States.set(uid, newState, newState)` but renders only the diff result passed as its second parameter.
+`diff2` and `render2` are separate RPC calls, so the state can change in between, for example through a focus event. Those
+changes are then marked as rendered without being drawn:
+
+```ts
+// Reported
+export const render2 = (uid: number, diffResult: readonly number[]): readonly RenderCommand[] => {
+  const { newState, oldState } = States.get(uid)
+  States.set(uid, newState, newState)
+  return ApplyRender.applyRender(oldState, newState, diffResult)
+}
+
+// OK: include changes that happened after diff2
+export const render2 = (uid: number, diffResult: readonly number[]): readonly RenderCommand[] => {
+  const pendingDiffs = [...new Set([...diffResult, ...Diff2.diff2(uid)])]
+  const { newState, oldState } = States.get(uid)
+  States.set(uid, newState, newState)
+  return ApplyRender.applyRender(oldState, newState, pendingDiffs)
+}
+```
+
+A call to `diff` or `diff2` in `render2`, or in a helper in the same file that `render2` calls, counts as recomputing the
+diff. A `render2` that doesn't use its second parameter is not reported.
+
 ## RPC calls
 
 These rules are in the default config.
@@ -355,21 +382,22 @@ not reported, and neither are handles passed to an imported module, which may cl
 
 ## GitHub Actions, tsconfig, .nvmrc and virtual-dom rules
 
-| Rule                                               | Preset                  | Enforces                                                                                                                                                     |
-| -------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `github-actions/cache-key-includes-arch`           | `recommendedActions`    | `node_modules` cache keys include `${{ runner.arch }}`, because `runner.os` is the same on x64 and arm runners. Auto-fix.                                    |
-| `github-actions/upload-artifact-if-no-files-found` | `recommendedActions`    | `actions/upload-artifact` sets `if-no-files-found: error`, so a wrong path fails instead of warning. Auto-fix.                                               |
-| `github-actions/no-deprecated-actions`             | `recommendedActions`    | No archived actions such as `actions/upload-release-asset`. Extend the list with the `deprecated` option.                                                    |
-| `tsconfig/no-fallthrough-cases-in-switch`          | `recommendedTsconfig`   | `noFallthroughCasesInSwitch: true`.                                                                                                                          |
-| `tsconfig/lib-replacement`                         | `recommendedTsconfig`   | `libReplacement: false`, so TypeScript doesn't look up `@typescript/lib-*` packages.                                                                         |
-| `tsconfig/consistent-option-casing`                | `recommendedTsconfig`   | Lowercase values for `target`, `module`, `moduleResolution`, `lib` and similar options, as `tsc --init` writes them. Auto-fix.                               |
-| `tsconfig/no-unchecked-indexed-access`             | off, opt in             | `noUncheckedIndexedAccess: true`. Off by default because adopting it usually needs many code changes.                                                        |
-| `nvmrc/format`                                     | `recommendedNvmrc`      | `.nvmrc` contains only the version, such as `26.12.1`, without a `v` prefix. Auto-fix.                                                                       |
-| `nvmrc/engines-match-nvmrc`                        | `recommendedNvmrc`      | The nearest `.nvmrc` version satisfies `package.json` `engines.node`, and the range doesn't allow Node.js older than `minimumVersion` (default `20.0.0`).    |
-| `virtual-dom/no-element-helper` (extended)         | `recommendedVirtualDom` | No tree helpers that take a `VirtualDomElements.*` type: `element(...)`, and local `node(...)` / `Dom.node(...)` helpers. Build flat node arrays instead.    |
-| `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom` | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files. |
-| `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom` | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.   |
-| `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom` | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.           |
+| Rule                                               | Preset                  | Enforces                                                                                                                                                           |
+| -------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `github-actions/cache-key-includes-arch`           | `recommendedActions`    | `node_modules` cache keys include `${{ runner.arch }}`, because `runner.os` is the same on x64 and arm runners. Auto-fix.                                          |
+| `github-actions/upload-artifact-if-no-files-found` | `recommendedActions`    | `actions/upload-artifact` sets `if-no-files-found: error`, so a wrong path fails instead of warning. Auto-fix.                                                     |
+| `github-actions/no-deprecated-actions`             | `recommendedActions`    | No archived actions such as `actions/upload-release-asset`. Extend the list with the `deprecated` option.                                                          |
+| `tsconfig/no-fallthrough-cases-in-switch`          | `recommendedTsconfig`   | `noFallthroughCasesInSwitch: true`.                                                                                                                                |
+| `tsconfig/lib-replacement`                         | `recommendedTsconfig`   | `libReplacement: false`, so TypeScript doesn't look up `@typescript/lib-*` packages.                                                                               |
+| `tsconfig/consistent-option-casing`                | `recommendedTsconfig`   | Lowercase values for `target`, `module`, `moduleResolution`, `lib` and similar options, as `tsc --init` writes them. Auto-fix.                                     |
+| `tsconfig/no-unchecked-indexed-access`             | off, opt in             | `noUncheckedIndexedAccess: true`. Off by default because adopting it usually needs many code changes.                                                              |
+| `nvmrc/format`                                     | `recommendedNvmrc`      | `.nvmrc` contains only the version, such as `26.12.1`, without a `v` prefix. Auto-fix.                                                                             |
+| `nvmrc/engines-match-nvmrc`                        | `recommendedNvmrc`      | The nearest `.nvmrc` version satisfies `package.json` `engines.node`, and the range doesn't allow Node.js older than `minimumVersion` (default `20.0.0`).          |
+| `virtual-dom/no-element-helper` (extended)         | `recommendedVirtualDom` | No tree helpers that take a `VirtualDomElements.*` type: `element(...)`, and local `node(...)` / `Dom.node(...)` helpers. Build flat node arrays instead.          |
+| `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom` | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files.       |
+| `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom` | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.         |
+| `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom` | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.                 |
+| `virtual-dom/no-stale-render2-diff`                | `recommendedVirtualDom` | No `States.set(uid, newState, newState)` in `render2` while rendering only the `diffResult` of the caller. Merge it with `Diff2.diff2(uid)` or recompute the diff. |
 
 To opt in to `noUncheckedIndexedAccess`:
 
