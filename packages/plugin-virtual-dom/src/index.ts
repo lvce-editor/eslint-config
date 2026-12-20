@@ -24,6 +24,7 @@ import * as noTextHelper from './rules/no-text-helper.ts'
 import * as noTreeHelper from './rules/no-tree-helper.ts'
 import * as noUnclearedModuleState from './rules/no-uncleared-module-state.ts'
 import * as noUnclearedTimer from './rules/no-uncleared-timer.ts'
+import * as noUnescapedUidInClassName from './rules/no-unescaped-uid-in-class-name.ts'
 import * as noUnremovedListener from './rules/no-unremoved-listener.ts'
 import * as preferClassNameConstants from './rules/prefer-class-name-constants.ts'
 import * as preferConstants from './rules/prefer-constants.ts'
@@ -73,6 +74,7 @@ const plugin = {
     'no-tree-helper': noTreeHelper,
     'no-uncleared-module-state': noUnclearedModuleState,
     'no-uncleared-timer': noUnclearedTimer,
+    'no-unescaped-uid-in-class-name': noUnescapedUidInClassName,
     'no-unremoved-listener': noUnremovedListener,
     'prefer-class-name-constants': preferClassNameConstants,
     'prefer-constants': preferConstants,
@@ -135,6 +137,7 @@ const recommended: Linter.Config[] = [
       'virtual-dom/no-tree-helper': 'error',
       'virtual-dom/no-uncleared-module-state': 'error',
       'virtual-dom/no-uncleared-timer': 'error',
+      'virtual-dom/no-unescaped-uid-in-class-name': 'error',
       'virtual-dom/prefer-constants': 'error',
       'virtual-dom/prefer-layout-destructuring': 'error',
       'virtual-dom/prefer-lazy-date-time-format': 'error',
