@@ -182,3 +182,12 @@ void test('disallows view state mutation in the recommended preset', () => {
   equal(messages.length, 1)
   equal(messages[0].ruleId, 'virtual-dom/no-state-mutation')
 })
+
+void test('disallows autofocus on virtual-dom nodes in the recommended preset', () => {
+  const code = `export const getInputDom = (name) => ({ autofocus: true, childCount: 0, name, type: VirtualDomElements.Input })`
+  const linter = new Linter()
+  for (const config of [recommended, strict]) {
+    const messages = linter.verify(code, config, { filename: 'src/getInputDom.js' })
+    equal(messages.filter((message: { readonly ruleId: string | null }) => message.ruleId === 'virtual-dom/no-autofocus').length, 1)
+  }
+})
