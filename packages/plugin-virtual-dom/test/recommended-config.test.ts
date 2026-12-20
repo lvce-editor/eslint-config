@@ -182,3 +182,11 @@ void test('disallows view state mutation in the recommended preset', () => {
   equal(messages.length, 1)
   equal(messages[0].ruleId, 'virtual-dom/no-state-mutation')
 })
+
+void test('disallows conditionally spread aria props in the recommended preset', () => {
+  const code = `export const getDom = (disabled) => [{ childCount: 0, type: VirtualDomElements.Button, ...(disabled && { ariaDisabled: true }) }]`
+  const linter = new Linter()
+  const messages = linter.verify(code, recommended, { filename: 'src/getDom.js' })
+  equal(messages.length, 1)
+  equal(messages[0].ruleId, 'virtual-dom/no-conditional-aria-attribute')
+})
