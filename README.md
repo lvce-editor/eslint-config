@@ -312,6 +312,38 @@ Single-argument `X.set(value)` calls replace the whole state and are not reporte
 opened and closed view would otherwise leak its entry. Exported collections and collections passed to a function are not
 reported, because another module may clean them up.
 
+## Tokenizer line state
+
+`tokenizer/no-line-state-mutation` is part of the shared configuration, so `language-basics-*` extensions get it from
+`config.default`; it is also exported as `recommendedTokenizer`. The `lineState` that `tokenizeLine` receives is the saved
+end state of the previous line, and the editor passes it again whenever the line is tokenized again after an edit. Mutating
+it corrupts that saved state, so highlighting depends on how often a line was tokenized.
+
+```js
+export const tokenizeLine = (line, lineState) => {
+  const stack = lineState.stack
+  stack.push(State.InsideSelector)
+  return { stack, state, tokens }
+}
+```
+
+Copy before changing anything:
+
+```js
+export const tokenizeLine = (line, lineState) => {
+  const stack = [...lineState.stack]
+  stack.push(State.InsideSelector)
+  return { stack, state, tokens }
+}
+```
+
+The rule checks functions named `tokenizeLine` and functions whose second parameter is named `lineState`. It reports
+assignments to `lineState.x`, and in-place changes (`push`, `pop`, `splice`, `sort`, `add`, `delete`, `set`..., index
+assignment, `.length = `) to `lineState.x` or to a local variable that holds `lineState.x` without copying it. Such a
+variable is reported once, where it reads the line state. Spreading, `slice()`, `Array.from`, `new Set(...)` and
+`structuredClone` create copies and are not reported, and neither is a line state value that is only read or returned
+unchanged. Values passed to another function are not followed.
+
 ## .nvmrc version defaults
 
 `nvmrc/valid-version` accepts `20.0.0` up to `26.14.0` by default, and `nvmrc/insecure-version` rejects releases affected by
