@@ -172,6 +172,22 @@ These rules are in the default config.
   missing `await` such as `const commands = invoke('Widget.render2', uid)` followed by `{ ...widget, commands }`. Properties
   typed as `Promise<...>` are allowed. It needs type information, so it only checks TypeScript files, and it treats `invoke`
   and `invokeAndTransfer` calls that return `any` as Promises. It suggests adding `await` in async functions.
+- `rpc/no-discarded-viewlet-commands` reports renderer worker calls whose result is a list of render commands when that
+  result is dropped, for example `await RendererWorker.resizeViewlet(uid, dimensions)` as a bare statement. The commands can
+  include `Viewlet.commitPending`; when it is dropped, every later update of that view stays queued. Use the result, for
+  example `await RendererWorker.invoke('Viewlet.applyCommands', commands)`, or return it. It checks
+  `RendererWorker.resizeViewlet(...)` and `RendererWorker.invoke(...)` with `Viewlet.resize`, `Viewlet.hide` or
+  `Viewlet.dispose` with `deferDom` set to `true`. More calls can be added:
+
+  ```js
+  rules: {
+    'rpc/no-discarded-viewlet-commands': ['error', { commands: ['Layout.resizeChild'], methods: ['resizeChild'], functions: ['handleResize'] }],
+  }
+  ```
+
+  `commands` are command ids passed to `RendererWorker.invoke`, `methods` are `RendererWorker` methods and `functions` are
+  names of other functions that return render commands, such as a local wrapper. They are matched by name only, also as a
+  method of any object, so only list names that are unambiguous in the project.
 
 ## Event listeners on long-lived targets
 
