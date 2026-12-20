@@ -182,3 +182,11 @@ void test('disallows view state mutation in the recommended preset', () => {
   equal(messages.length, 1)
   equal(messages[0].ruleId, 'virtual-dom/no-state-mutation')
 })
+
+void test('requires States namespace imports to match their module in the recommended preset', () => {
+  const code = `import * as FindWidgetStates from '../CompletionStates/CompletionStates.js'\nexport const get = (uid) => FindWidgetStates.get(uid)`
+  const linter = new Linter()
+  const messages = linter.verify(code, recommended, { filename: 'src/render2.js' })
+  equal(messages.length, 1)
+  equal(messages[0].ruleId, 'virtual-dom/states-import-matches-module')
+})

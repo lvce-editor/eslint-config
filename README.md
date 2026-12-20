@@ -370,6 +370,7 @@ not reported, and neither are handles passed to an imported module, which may cl
 | `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom` | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files. |
 | `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom` | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.   |
 | `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom` | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.           |
+| `virtual-dom/states-import-matches-module`         | `recommendedVirtualDom` | `import * as FindWidgetStates from '../CompletionStates/CompletionStates.ts'` must use the alias `CompletionStates`. Autofixable. `suffixes` option.         |
 
 To opt in to `noUncheckedIndexedAccess`:
 
