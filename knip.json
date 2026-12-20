@@ -2,7 +2,8 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "project": ["*.js", "scripts/**/*.js"]
+      "project": ["*.js", "scripts/**/*.js"],
+      "ignoreDependencies": ["rollup"]
     },
     "packages/build": {
       "entry": ["src/build.js", "src/updateActionVersions.ts"],
