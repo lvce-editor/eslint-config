@@ -6,6 +6,7 @@ declare const recommendedTsconfig: readonly Linter.Config[]
 declare const recommendedActions: readonly Linter.Config[]
 declare const recommendedNvmrc: readonly Linter.Config[]
 declare const recommendedRegex: readonly Linter.Config[]
+declare const recommendedTokenizer: readonly Linter.Config[]
 declare const recommendedVirtualDom: readonly Linter.Config[]
 declare const recommendedVirtualDomStrict: readonly Linter.Config[]
 declare const recommendedE2e: readonly Linter.Config[]
@@ -21,6 +22,7 @@ export { recommendedTsconfig }
 export { recommendedActions }
 export { recommendedNvmrc }
 export { recommendedRegex }
+export { recommendedTokenizer }
 export { recommendedVirtualDom }
 export { recommendedVirtualDomStrict }
 export { recommendedE2e }
