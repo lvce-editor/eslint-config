@@ -219,7 +219,7 @@ interface ContextMenuApi {
   readonly show2: (uid: number, menuId: number, x: number, y: number, ...args: readonly unknown[]) => Promise<void>
 }
 interface ExplorerApi {
-  readonly focusIndex: (index: number) => Promise<void>
+  readonly focusIndex: (index: number, focus?: boolean) => Promise<void>
   readonly handleClick: (index: number, button: number) => Promise<void>
 }
 interface PanelApi {

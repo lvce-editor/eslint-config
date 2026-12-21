@@ -42,14 +42,14 @@ const acceptsCall = (checker: ts.TypeChecker, signature: ts.Signature, call: ts.
   let requiredCount = 0
   let hasRest = false
   for (const parameter of signature.getParameters()) {
-    const declaration = parameter.valueDeclaration
-    const isOptional = declaration !== undefined && ts.isParameter(declaration) && checker.isOptionalParameter(declaration)
-    if (declaration !== undefined && ts.isParameter(declaration) && declaration.dotDotDotToken) {
+    const { valueDeclaration } = parameter
+    const declaration = valueDeclaration && ts.isParameter(valueDeclaration) ? valueDeclaration : undefined
+    if (declaration?.dotDotDotToken) {
       hasRest = true
       break
     }
     parameterTypes.push(checker.getTypeOfSymbolAtLocation(parameter, call))
-    if (!isOptional) {
+    if (!declaration || !checker.isOptionalParameter(declaration)) {
       requiredCount = parameterTypes.length
     }
   }
