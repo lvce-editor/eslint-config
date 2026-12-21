@@ -1,5 +1,6 @@
 import type { Linter } from 'eslint'
 import * as noDiscardedViewletCommands from './rules/no-discarded-viewlet-commands.ts'
+import * as noInvokeInLoop from './rules/no-invoke-in-loop.ts'
 import * as noLazyRpcTryCatch from './rules/no-lazy-rpc-try-catch.ts'
 import * as noLowLevelRpcPackages from './rules/no-low-level-rpc-packages.ts'
 import * as noManualJsonRpcMessages from './rules/no-manual-json-rpc-messages.ts'
@@ -19,6 +20,7 @@ const plugin = {
   },
   rules: {
     'no-discarded-viewlet-commands': noDiscardedViewletCommands,
+    'no-invoke-in-loop': noInvokeInLoop,
     'no-lazy-rpc-try-catch': noLazyRpcTryCatch,
     'no-low-level-rpc-packages': noLowLevelRpcPackages,
     'no-manual-json-rpc-messages': noManualJsonRpcMessages,
@@ -59,6 +61,17 @@ const recommended: Linter.Config[] = [
     },
     rules: {
       'rpc/no-top-level-await-in-entry': 'error',
+    },
+  },
+  {
+    // Not in tests: unit and e2e tests run their steps one after another on purpose.
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
+    ignores: ['**/*.test.{js,mjs,cjs,ts,mts,cts}', '**/test/**', '**/*e2e*/**'],
+    plugins: {
+      rpc: plugin,
+    },
+    rules: {
+      'rpc/no-invoke-in-loop': 'error',
     },
   },
 ]

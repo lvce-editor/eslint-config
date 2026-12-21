@@ -255,6 +255,34 @@ These rules are in the default config.
   names of other functions that return render commands, such as a local wrapper. They are matched by name only, also as a
   method of any object, so only list names that are unambiguous in the project.
 
+- `rpc/no-invoke-in-loop` reports an awaited RPC call in the body of a `for`, `for...of` or `for...in` loop: `await X.invoke(...)`,
+  `await X.invokeAndTransfer(...)`, `await invoke(...)` and typed methods of `@lvce-editor/rpc-registry` exports such as
+  `await RendererWorker.readFile(uri)`. Each iteration waits for its own round trip to another worker or process. Start the
+  calls together or use one batch command:
+
+  ```ts
+  // Reported
+  for (const uri of uris) {
+    contents.push(await RendererWorker.readFile(uri))
+  }
+
+  // OK
+  const contents = await Promise.all(uris.map((uri) => RendererWorker.readFile(uri)))
+  ```
+
+  It is a performance hint, so it only reports loops whose iterations look independent. It does not report a loop that can
+  end early (`return`, `throw`, `break` or a labeled jump anywhere in its body), a loop that reads a variable from outside the
+  loop that it also assigns (`state = await invoke('Reducer.apply', state, action)`, `offset += chunk.length`, `count++`), a
+  loop that does not use its loop variable (repeating the same call), a loop over `items.reverse()` or `items.toReversed()`, a
+  `for` loop that counts down, `for await`, `while` and `do...while` loops (polling, retrying, paging), calls inside a nested
+  function, and a parameter named `invoke`. The loop is reported once, at its first awaited RPC call. Wrapper functions around
+  `invoke`, such as `FileSystem.readFile(uri)` from a local module, are not recognized. Test files (`**/*.test.*`, `**/test/**`)
+  and e2e folders (`**/*e2e*/**`) are not checked.
+
+  The rule cannot see whether the calls have side effects that must happen in order, for example writes or render commands
+  that depend on each other. Keep such a loop and disable the rule with the reason:
+  `// eslint-disable-next-line rpc/no-invoke-in-loop -- patches must be queued in order`.
+
 - `rpc/no-top-level-await-in-entry` reports top-level `await` (also `for await` and `await using`) in entry files matching
   `**/*Main.{js,mjs,ts,mts}`, such as `extensionMain.ts` or `explorerWorkerMain.ts`. With top-level `await` the entry module
   does not finish evaluating until the awaited promise settles. Move the code into an async `main` function and call it:

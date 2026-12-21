@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "src/parts/ReadFiles/ReadFiles.ts:6",
+    "message": "Awaiting Rpc.invoke(...) in a loop sends one RPC round trip per iteration, one after another. Start the calls together with `await Promise.all(items.map(...))` or use a single batch command. If the calls must run in order, disable this rule for the line and say why."
+  }
+]
