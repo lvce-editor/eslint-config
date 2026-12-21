@@ -548,6 +548,36 @@ is at most two edits away from an existing one, the message names it and a sugge
 Nothing is reported when the package has no command map, or when its keys are not known statically: a spread of an imported
 object, a computed key, or keys added after the declaration. A spread of an object literal of the same file is followed.
 
+`virtual-dom/valid-event-listener-command` is in `recommendedVirtualDom` as well and checks event listeners against the same
+command map. The renderer sends the `params` of a listener as `Viewlet.executeViewletCommand(uid, ...params)`, so the first
+parameter is a command id of the view: a key of the command map without its prefix. A listener whose command is missing
+throws when its event fires:
+
+```ts
+// src/parts/CommandMap/CommandMap.ts
+export const commandMap = {
+  'Problems.handleFilterInput': WrapCommand.wrapCommand(handleFilterInput),
+  'Problems.renderEventListeners': renderEventListeners,
+}
+
+// src/parts/RenderEventListeners/RenderEventListeners.ts
+export const renderEventListeners = () => [
+  { name: DomEventListenerFunctions.HandleFilterInput, params: ['handleFilterInput', EventExpression.TargetValue] },
+  { name: DomEventListenerFunctions.HandleClearFilterClick, params: ['clearFilter'] }, // reported
+]
+```
+
+The rule looks at objects with a `name` and a `params` array that starts with a string. It only checks packages whose command
+map has a `renderEventListeners` command. An editor widget has none: its elements belong to the editor, so its listeners run
+editor commands. For those, the rule checks the command that `executeWidgetCommand` forwards to the widget worker instead:
+
+```ts
+// reported when the command map of the widget worker has no `FindWidget.handleClickReplace`
+{ name: DomEventListenerFunctions.HandleClickReplace, params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleClickReplace', 0, widgetId] }
+```
+
+A first parameter with a prefix (`Editor.handleInput`) is looked up as it is, and only when the command map uses that prefix.
+
 ## Tokenizer line state
 
 `tokenizer/no-line-state-mutation` is part of the shared configuration, so `language-basics-*` extensions get it from
