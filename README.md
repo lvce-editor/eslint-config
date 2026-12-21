@@ -172,6 +172,25 @@ These rules are in the default config.
   missing `await` such as `const commands = invoke('Widget.render2', uid)` followed by `{ ...widget, commands }`. Properties
   typed as `Promise<...>` are allowed. It needs type information, so it only checks TypeScript files, and it treats `invoke`
   and `invokeAndTransfer` calls that return `any` as Promises. It suggests adding `await` in async functions.
+- `rpc/no-top-level-await-in-entry` reports top-level `await` (also `for await` and `await using`) in entry files matching
+  `**/*Main.{js,mjs,ts,mts}`, such as `extensionMain.ts` or `explorerWorkerMain.ts`. With top-level `await` the entry module
+  does not finish evaluating until the awaited promise settles. Move the code into an async `main` function and call it:
+
+  ```ts
+  // Reported
+  await activate()
+
+  // OK
+  const main = async (): Promise<void> => {
+    await activate()
+  }
+
+  main()
+  ```
+
+  `unicorn/prefer-top-level-await` is turned off for the same files, because it would report the `main()` call.
+  To check more files, enable the rule for them and turn the unicorn rule off there:
+  `{ files: ['**/*Process.ts'], rules: { 'rpc/no-top-level-await-in-entry': 'error', 'unicorn/prefer-top-level-await': 'off' } }`.
 
 ## Event listeners on long-lived targets
 

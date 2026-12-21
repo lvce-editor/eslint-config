@@ -3,6 +3,7 @@ import * as noLazyRpcTryCatch from './rules/no-lazy-rpc-try-catch.ts'
 import * as noLowLevelRpcPackages from './rules/no-low-level-rpc-packages.ts'
 import * as noManualJsonRpcMessages from './rules/no-manual-json-rpc-messages.ts'
 import * as noRpcRegistryDestructuring from './rules/no-rpc-registry-destructuring.ts'
+import * as noTopLevelAwaitInEntry from './rules/no-top-level-await-in-entry.ts'
 import * as noUnawaitedPromiseBinding from './rules/no-unawaited-promise-binding.ts'
 import * as preferRegistryMethod from './rules/prefer-registry-method.ts'
 import * as preferUsingMockRpc from './rules/prefer-using-mock-rpc.ts'
@@ -19,6 +20,7 @@ const plugin = {
     'no-manual-json-rpc-messages': noManualJsonRpcMessages,
     'no-renderer-worker-destructuring': noRpcRegistryDestructuring,
     'no-rpc-registry-destructuring': noRpcRegistryDestructuring,
+    'no-top-level-await-in-entry': noTopLevelAwaitInEntry,
     'no-unawaited-promise-binding': noUnawaitedPromiseBinding,
     'prefer-registry-method': preferRegistryMethod,
     'prefer-using-mock-rpc': preferUsingMockRpc,
@@ -39,6 +41,16 @@ const recommended: Linter.Config[] = [
       'rpc/no-unawaited-promise-binding': 'error',
       'rpc/prefer-registry-method': 'error',
       'rpc/prefer-using-mock-rpc': 'error',
+    },
+  },
+  {
+    // Worker, process and extension entry files, for example `explorerWorkerMain.ts` or `extensionMain.ts`.
+    files: ['**/*Main.{js,mjs,ts,mts}'],
+    plugins: {
+      rpc: plugin,
+    },
+    rules: {
+      'rpc/no-top-level-await-in-entry': 'error',
     },
   },
 ]

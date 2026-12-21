@@ -552,6 +552,13 @@ const defaultConfig = tseslint.config(
       '@typescript-eslint/no-floating-promises': 'off',
     },
   },
+  {
+    // Same files as `rpc/no-top-level-await-in-entry`: entry files start through an async `main()` call instead of top-level await.
+    files: ['**/*Main.{js,mjs,ts,mts}'],
+    rules: {
+      'unicorn/prefer-top-level-await': 'off',
+    },
+  },
   ...markdown.configs.recommended,
   // @ts-ignore
   e18e.configs.recommended,
