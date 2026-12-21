@@ -1,5 +1,6 @@
 import type { Linter } from 'eslint'
 import * as hoistRegex from './rules/hoist-regex.ts'
+import * as noLineStateMutation from './rules/no-line-state-mutation.ts'
 
 const plugin = {
   configs: {},
@@ -25,3 +26,27 @@ const recommended: Linter.Config[] = [
 ]
 
 export default recommended
+
+// Rules for syntax highlighting tokenizers, which are regex-based. They have their own `tokenizer` namespace and ship in this package.
+const tokenizerPlugin = {
+  configs: {},
+  meta: {
+    name: 'tokenizer',
+    version: '0.0.1',
+  },
+  rules: {
+    'no-line-state-mutation': noLineStateMutation,
+  },
+}
+
+export const recommendedTokenizer: Linter.Config[] = [
+  {
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
+    plugins: {
+      tokenizer: tokenizerPlugin,
+    },
+    rules: {
+      'tokenizer/no-line-state-mutation': 'error',
+    },
+  },
+]

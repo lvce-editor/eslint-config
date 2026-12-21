@@ -33,9 +33,6 @@
       "path": "./packages/plugin-regex"
     },
     {
-      "path": "./packages/plugin-tokenizer"
-    },
-    {
       "path": "./packages/plugin-virtual-dom"
     },
     {

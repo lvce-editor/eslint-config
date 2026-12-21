@@ -103,10 +103,6 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
       - run: npm publish --access public
-        working-directory: ./.tmp/plugin-tokenizer
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
-      - run: npm publish --access public
         working-directory: ./.tmp/plugin-virtual-dom
         env:
           NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}

@@ -504,9 +504,10 @@ reported, because another module may clean them up.
 ## Tokenizer line state
 
 `tokenizer/no-line-state-mutation` is part of the shared configuration, so `language-basics-*` extensions get it from
-`config.default`; it is also exported as `recommendedTokenizer`. The `lineState` that `tokenizeLine` receives is the saved
-end state of the previous line, and the editor passes it again whenever the line is tokenized again after an edit. Mutating
-it corrupts that saved state, so highlighting depends on how often a line was tokenized.
+`config.default`; it is also exported as `recommendedTokenizer`. The `tokenizer` rules ship in the
+`@lvce-editor/eslint-plugin-regex` package under their own `tokenizer` namespace. The `lineState` that `tokenizeLine`
+receives is the saved end state of the previous line, and the editor passes it again whenever the line is tokenized again
+after an edit. Mutating it corrupts that saved state, so highlighting depends on how often a line was tokenized.
 
 ```js
 export const tokenizeLine = (line, lineState) => {
