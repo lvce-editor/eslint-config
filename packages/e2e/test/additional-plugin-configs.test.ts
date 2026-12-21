@@ -316,15 +316,15 @@ const cases = [
 ] as const
 
 test.each(cases)('$name', async ({ expected, name }) => {
-  expect(await runConfiguredFixture(name)).toEqual(expected)
+  expect(await runConfiguredFixture(name)).toStrictEqual(expected)
 })
 
 test('plugin-github-actions-needs-reference', async () => {
   const { expected, parsed } = await runFixture('invalid-needs-reference')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })
 
 test('plugin-github-actions-working-directory', async () => {
   const { expected, parsed } = await runFixture('invalid-working-directory')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })
