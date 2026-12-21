@@ -1,4 +1,5 @@
 import type { Linter } from 'eslint'
+import * as noDiscardedViewletCommands from './rules/no-discarded-viewlet-commands.ts'
 import * as noLazyRpcTryCatch from './rules/no-lazy-rpc-try-catch.ts'
 import * as noLowLevelRpcPackages from './rules/no-low-level-rpc-packages.ts'
 import * as noManualJsonRpcMessages from './rules/no-manual-json-rpc-messages.ts'
@@ -15,6 +16,7 @@ const plugin = {
     version: '0.0.1',
   },
   rules: {
+    'no-discarded-viewlet-commands': noDiscardedViewletCommands,
     'no-lazy-rpc-try-catch': noLazyRpcTryCatch,
     'no-low-level-rpc-packages': noLowLevelRpcPackages,
     'no-manual-json-rpc-messages': noManualJsonRpcMessages,
@@ -34,6 +36,7 @@ const recommended: Linter.Config[] = [
       rpc: plugin,
     },
     rules: {
+      'rpc/no-discarded-viewlet-commands': 'error',
       'rpc/no-lazy-rpc-try-catch': 'error',
       'rpc/no-low-level-rpc-packages': 'error',
       'rpc/no-manual-json-rpc-messages': 'error',
