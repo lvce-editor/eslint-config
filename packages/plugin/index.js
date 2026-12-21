@@ -590,6 +590,7 @@ const defaultConfig = tseslint.config(
   ...extensionPlugin.recommendedExtensionJson,
   ...extensionPlugin.default,
   ...rpcPlugin.default,
+  ...rpcPlugin.recommendedBestPractices,
   ...tokenizerPlugin.default,
   ...eslintConfigPlugin.default,
 )
@@ -636,6 +637,10 @@ export const recommendedExtension = [...extensionPlugin.default]
 export const recommendedExtensionJson = [...extensionPlugin.recommendedExtensionJson]
 
 export const recommendedRpc = [...rpcPlugin.default]
+
+export const recommendedBestPractices = [...rpcPlugin.recommendedBestPractices]
+
+export const recommendedBestPracticesStrict = [...rpcPlugin.recommendedBestPracticesStrict]
 
 export const recommendedEslintConfig = [...eslintConfigPlugin.default]
 

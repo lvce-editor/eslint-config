@@ -8,6 +8,7 @@ import * as noNonCloneableArgument from './rules/no-non-cloneable-argument.ts'
 import * as noRpcRegistryDestructuring from './rules/no-rpc-registry-destructuring.ts'
 import * as noTopLevelAwaitInEntry from './rules/no-top-level-await-in-entry.ts'
 import * as noUnawaitedPromiseBinding from './rules/no-unawaited-promise-binding.ts'
+import * as noUnexplainedEmptyCatch from './rules/no-unexplained-empty-catch.ts'
 import * as noUntypedInvokeResult from './rules/no-untyped-invoke-result.ts'
 import * as preferRegistryMethod from './rules/prefer-registry-method.ts'
 import * as preferUsingMockRpc from './rules/prefer-using-mock-rpc.ts'
@@ -77,3 +78,36 @@ const recommended: Linter.Config[] = [
 ]
 
 export default recommended
+
+// General-purpose rules that are not specific to RPC. They have their own `best-practices` namespace and ship in this package.
+const bestPracticesPlugin = {
+  configs: {},
+  meta: {
+    name: 'best-practices',
+    version: '0.0.1',
+  },
+  rules: {
+    'no-unexplained-empty-catch': noUnexplainedEmptyCatch,
+  },
+}
+
+// Registers the namespace, so that its rules can be configured. Rules that are only part of the strict config are not enabled.
+export const recommendedBestPractices: Linter.Config[] = [
+  {
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
+    plugins: {
+      'best-practices': bestPracticesPlugin,
+    },
+    rules: {},
+  },
+]
+
+export const recommendedBestPracticesStrict: Linter.Config[] = [
+  ...recommendedBestPractices,
+  {
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
+    rules: {
+      'best-practices/no-unexplained-empty-catch': 'error',
+    },
+  },
+]

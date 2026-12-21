@@ -1,0 +1,10 @@
+[
+  {
+    "filePath": "src/main.js:6",
+    "message": "The comment `ignore` does not say why the error can be ignored. Handle the error, or explain why it is safe to ignore."
+  },
+  {
+    "filePath": "src/main.js:30",
+    "message": "This empty `.catch()` callback discards the error without saying why. Handle the error, or add a comment that explains why it is safe to ignore."
+  }
+]
