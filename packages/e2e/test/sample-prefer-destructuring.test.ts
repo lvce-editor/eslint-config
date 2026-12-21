@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('sample-prefer-destructuring', async () => {
   const { expected, parsed } = await runFixture('sample-prefer-destructuring')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })
