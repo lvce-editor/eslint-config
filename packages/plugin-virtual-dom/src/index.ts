@@ -4,6 +4,8 @@ import * as accessibleControlName from './rules/accessible-control-name.ts'
 import * as clickableDivNeedsRole from './rules/clickable-div-needs-role.ts'
 import * as hoistClassNames from './rules/hoist-class-names.ts'
 import * as hoistStaticNodes from './rules/hoist-static-nodes.ts'
+import * as noAutofocus from './rules/no-autofocus.ts'
+import * as noConditionalAriaAttribute from './rules/no-conditional-aria-attribute.ts'
 import * as noConditionalSpread from './rules/no-conditional-spread.ts'
 import * as noElementHelper from './rules/no-element-helper.ts'
 import * as noEmptyAria from './rules/no-empty-aria.ts'
@@ -25,6 +27,7 @@ import * as noTextHelper from './rules/no-text-helper.ts'
 import * as noTreeHelper from './rules/no-tree-helper.ts'
 import * as noUnclearedModuleState from './rules/no-uncleared-module-state.ts'
 import * as noUnclearedTimer from './rules/no-uncleared-timer.ts'
+import * as noUnescapedUidInClassName from './rules/no-unescaped-uid-in-class-name.ts'
 import * as noUnremovedListener from './rules/no-unremoved-listener.ts'
 import * as preferClassNameConstants from './rules/prefer-class-name-constants.ts'
 import * as preferConstants from './rules/prefer-constants.ts'
@@ -54,6 +57,8 @@ const plugin = {
     'clickable-div-needs-role': clickableDivNeedsRole,
     'hoist-class-names': hoistClassNames,
     'hoist-static-nodes': hoistStaticNodes,
+    'no-autofocus': noAutofocus,
+    'no-conditional-aria-attribute': noConditionalAriaAttribute,
     'no-conditional-spread': noConditionalSpread,
     'no-element-helper': noElementHelper,
     'no-empty-aria': noEmptyAria,
@@ -75,6 +80,7 @@ const plugin = {
     'no-tree-helper': noTreeHelper,
     'no-uncleared-module-state': noUnclearedModuleState,
     'no-uncleared-timer': noUnclearedTimer,
+    'no-unescaped-uid-in-class-name': noUnescapedUidInClassName,
     'no-unremoved-listener': noUnremovedListener,
     'prefer-class-name-constants': preferClassNameConstants,
     'prefer-constants': preferConstants,
@@ -120,6 +126,8 @@ const recommended: Linter.Config[] = [
       'virtual-dom/clickable-div-needs-role': 'error',
       'virtual-dom/hoist-class-names': 'error',
       'virtual-dom/hoist-static-nodes': 'error',
+      'virtual-dom/no-autofocus': 'error',
+      'virtual-dom/no-conditional-aria-attribute': 'error',
       'virtual-dom/no-conditional-spread': 'error',
       'virtual-dom/no-element-helper': 'error',
       'virtual-dom/no-empty-aria': 'error',
@@ -138,6 +146,7 @@ const recommended: Linter.Config[] = [
       'virtual-dom/no-tree-helper': 'error',
       'virtual-dom/no-uncleared-module-state': 'error',
       'virtual-dom/no-uncleared-timer': 'error',
+      'virtual-dom/no-unescaped-uid-in-class-name': 'error',
       'virtual-dom/prefer-constants': 'error',
       'virtual-dom/prefer-layout-destructuring': 'error',
       'virtual-dom/prefer-lazy-date-time-format': 'error',

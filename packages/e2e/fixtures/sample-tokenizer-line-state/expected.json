@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "src/main.js:2",
+    "message": "`stack` is `lineState.stack` itself, not a copy, so mutating it (`stack.push()`) changes the saved state of the previous line. Copy it first, e.g. `[...lineState.stack]`."
+  }
+]
