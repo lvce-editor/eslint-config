@@ -14,4 +14,5 @@ export const commandMap = {
   'SourceControl.focusPrevious': wrapCommand(noop),
   'SourceControl.handleClickAt': wrapCommand(noop),
   'SourceControl.handleWheel': wrapCommand(noop),
+  'SourceControl.renderEventListeners': noop,
 }

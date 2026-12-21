@@ -47,6 +47,7 @@ import * as statesImportMatchesModule from './rules/states-import-matches-module
 import * as validAriaProperties from './rules/valid-aria-properties.ts'
 import * as validAriaValues from './rules/valid-aria-values.ts'
 import * as validChildCount from './rules/valid-child-count.ts'
+import * as validEventListenerCommand from './rules/valid-event-listener-command.ts'
 import * as validEventProperties from './rules/valid-event-properties.ts'
 import * as validKeybindingCommand from './rules/valid-keybinding-command.ts'
 import * as validNodeShape from './rules/valid-node-shape.ts'
@@ -105,6 +106,7 @@ const plugin = {
     'valid-aria-properties': validAriaProperties,
     'valid-aria-values': validAriaValues,
     'valid-child-count': validChildCount,
+    'valid-event-listener-command': validEventListenerCommand,
     'valid-event-properties': validEventProperties,
     'valid-keybinding-command': validKeybindingCommand,
     'valid-node-shape': validNodeShape,
@@ -170,6 +172,7 @@ const recommended: Linter.Config[] = [
       'virtual-dom/secure-links': 'error',
       'virtual-dom/states-import-matches-module': 'error',
       'virtual-dom/valid-child-count': 'error',
+      'virtual-dom/valid-event-listener-command': 'error',
       'virtual-dom/valid-keybinding-command': 'error',
     },
   },

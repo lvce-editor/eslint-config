@@ -449,7 +449,7 @@ The recommended e2e configuration also enables these rules for files under `e2e/
 | `e2e/require-skip-reason`                   | An enabled `export const skip` has a comment directly above it or at the end of its line saying why.                                                                                                                                                                                                                                                                                                                                               |
 | `e2e/prefer-settings-update`                | `Settings.update(settings)` instead of `Command.execute('Preferences.update', settings)`. Auto-fixable when `Settings` is in scope.                                                                                                                                                                                                                                                                                                                |
 | `e2e/prefer-should-have-helper`             | `await FileSystem.shouldHaveFile(uri, expected)` (or `Editor.shouldHaveText`/`shouldHaveSelections`) instead of reading the value once and throwing if it differs, which is flaky while the value settles. Auto-fixable when a single `if (...) throw` directly follows the read.                                                                                                                                                                  |
-| `e2e/prefer-typed-api`                      | Typed test API calls such as `Explorer.clickCurrent()` instead of `Command.execute('Explorer.handleClickCurrent')` when the API method only forwards its parameters to that command. Auto-fixable; see below.                                                                                                                                                                                                                                      |
+| `e2e/prefer-typed-api`                      | Typed test API calls such as `Explorer.clickCurrent()` instead of `Command.execute('Explorer.handleClickCurrent')` when the API method only forwards its parameters to that command and the installed test API version types the call. Auto-fixable; see below.                                                                                                                                                                                    |
 | `e2e/no-text-selector`                      | No `text=` selectors, which match any element on the page. Scope the locator by class or attribute, or pass `{ hasText }`.                                                                                                                                                                                                                                                                                                                         |
 | `e2e/no-nth-css-pseudo`                     | No `:nth-child(...)` or `:nth-of-type(...)` in locator selectors. Use `.nth(index)` assigned to a descriptive variable.                                                                                                                                                                                                                                                                                                                            |
 | `e2e/no-nondeterministic-values`            | No `Date.now()`, `performance.now()`, `Math.random()`, `crypto.randomUUID()` or `new Date()` without arguments as test input. Use fixed values; `FileSystem.getTmpDir()` is already unique. Duration and deadline checks such as `Date.now() - start` are allowed.                                                                                                                                                                                 |
@@ -461,6 +461,24 @@ The recommended e2e configuration also enables these rules for files under `e2e/
 `e2e/prefer-typed-api` auto-fixes when the argument count matches and the namespace is destructured from the test function's
 first parameter, or can be added to it; `Command` is removed from the parameter list once it is no longer used. The method
 table is generated from a published `@lvce-editor/test-worker` version; update it with `npm run update-test-api-methods [version]`.
+
+The method table describes the latest test API, but a project may pin an older `@lvce-editor/test-with-playwright` that does
+not have every method yet. In type-checked files the rule therefore also looks the method up in the installed version: on the
+type of the object that `Command` comes from, which is the destructured parameter of `export const test: Test = async ({ Command }) => {}`
+or `api` in `api.Command.execute(...)`. A call is only reported when that type has the namespace and the method, the method
+accepts the passed arguments, and, if the result of the call is used, the method returns what the call is typed to return.
+
+```ts
+// @lvce-editor/test-with-playwright is pinned to a version whose `Workspace` has no `setUri` yet
+export const test: Test = async ({ Command, Explorer }) => {
+  await Command.execute('Workspace.setUri', tmpDir) // not reported: the installed version does not type Workspace.setUri
+  await Command.execute('Explorer.focusIndex', 0) // reported: use Explorer.focusIndex(0)
+}
+```
+
+The method table alone decides, as it does in files that are linted without type information, when the installed types say
+nothing: the object is typed as `any` (an untyped test function, dependencies that are not installed), the namespace or the
+method is typed as `any`, or `Command` is passed to a helper on its own.
 
 Assertions made through a helper with a different name can be allowed explicitly:
 
@@ -593,6 +611,36 @@ is at most two edits away from an existing one, the message names it and a sugge
 
 Nothing is reported when the package has no command map, or when its keys are not known statically: a spread of an imported
 object, a computed key, or keys added after the declaration. A spread of an object literal of the same file is followed.
+
+`virtual-dom/valid-event-listener-command` is in `recommendedVirtualDom` as well and checks event listeners against the same
+command map. The renderer sends the `params` of a listener as `Viewlet.executeViewletCommand(uid, ...params)`, so the first
+parameter is a command id of the view: a key of the command map without its prefix. A listener whose command is missing
+throws when its event fires:
+
+```ts
+// src/parts/CommandMap/CommandMap.ts
+export const commandMap = {
+  'Problems.handleFilterInput': WrapCommand.wrapCommand(handleFilterInput),
+  'Problems.renderEventListeners': renderEventListeners,
+}
+
+// src/parts/RenderEventListeners/RenderEventListeners.ts
+export const renderEventListeners = () => [
+  { name: DomEventListenerFunctions.HandleFilterInput, params: ['handleFilterInput', EventExpression.TargetValue] },
+  { name: DomEventListenerFunctions.HandleClearFilterClick, params: ['clearFilter'] }, // reported
+]
+```
+
+The rule looks at objects with a `name` and a `params` array that starts with a string. It only checks packages whose command
+map has a `renderEventListeners` command. An editor widget has none: its elements belong to the editor, so its listeners run
+editor commands. For those, the rule checks the command that `executeWidgetCommand` forwards to the widget worker instead:
+
+```ts
+// reported when the command map of the widget worker has no `FindWidget.handleClickReplace`
+{ name: DomEventListenerFunctions.HandleClickReplace, params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleClickReplace', 0, widgetId] }
+```
+
+A first parameter with a prefix (`Editor.handleInput`) is looked up as it is, and only when the command map uses that prefix.
 
 ## Tokenizer line state
 
