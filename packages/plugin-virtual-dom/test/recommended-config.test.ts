@@ -183,6 +183,20 @@ void test('disallows view state mutation in the recommended preset', () => {
   equal(messages[0].ruleId, 'virtual-dom/no-state-mutation')
 })
 
+void test('disallows rendering a stale diff result in the recommended preset', () => {
+  const code = `
+export const render2 = (uid, diffResult) => {
+  const { newState, oldState } = States.get(uid)
+  States.set(uid, newState, newState)
+  return ApplyRender.applyRender(oldState, newState, diffResult)
+}
+`
+  const linter = new Linter()
+  const messages = linter.verify(code, recommended, { filename: 'src/Render2.js' })
+  equal(messages.length, 1)
+  equal(messages[0].ruleId, 'virtual-dom/no-stale-render2-diff')
+})
+
 void test('disallows conditionally spread aria props in the recommended preset', () => {
   const code = `export const getDom = (disabled) => [{ childCount: 0, type: VirtualDomElements.Button, ...(disabled && { ariaDisabled: true }) }]`
   const linter = new Linter()

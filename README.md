@@ -152,6 +152,33 @@ export const handleClick = async (context: AsyncCommandContext<State>): Promise<
 `loadContent` and non-exported helpers in the same module are not checked, because they run before the view is visible.
 Change the list with the `ignoreFunctions` option.
 
+## Diff result in `render2`
+
+`virtual-dom/no-stale-render2-diff` (in `recommendedVirtualDom`) reports a `render2` function that marks the view state
+as rendered with `States.set(uid, newState, newState)` but renders only the diff result passed as its second parameter.
+`diff2` and `render2` are separate RPC calls, so the state can change in between, for example through a focus event. Those
+changes are then marked as rendered without being drawn:
+
+```ts
+// Reported
+export const render2 = (uid: number, diffResult: readonly number[]): readonly RenderCommand[] => {
+  const { newState, oldState } = States.get(uid)
+  States.set(uid, newState, newState)
+  return ApplyRender.applyRender(oldState, newState, diffResult)
+}
+
+// OK: include changes that happened after diff2
+export const render2 = (uid: number, diffResult: readonly number[]): readonly RenderCommand[] => {
+  const pendingDiffs = [...new Set([...diffResult, ...Diff2.diff2(uid)])]
+  const { newState, oldState } = States.get(uid)
+  States.set(uid, newState, newState)
+  return ApplyRender.applyRender(oldState, newState, pendingDiffs)
+}
+```
+
+A call to `diff` or `diff2` in `render2`, or in a helper in the same file that `render2` calls, counts as recomputing the
+diff. A `render2` that doesn't use its second parameter is not reported.
+
 ## RPC calls
 
 These rules are in the default config.
@@ -441,6 +468,7 @@ not reported, and neither are handles passed to an imported module, which may cl
 | `virtual-dom/no-conditional-aria-attribute`        | `recommendedVirtualDom` | No `aria*` props inside conditional spreads (`...(disabled && { ariaDisabled: true })`): the renderer cannot remove them again. Always set the value instead.                                              |
 | `virtual-dom/no-autofocus`                         | `recommendedVirtualDom` | No `autofocus` / `autoFocus` on virtual-dom nodes, also in a conditional spread. Chromium blocks it once an element has focus. Use focus commands.                                                         |
 | `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom` | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.                                                         |
+| `virtual-dom/no-stale-render2-diff`                | `recommendedVirtualDom` | No `States.set(uid, newState, newState)` in `render2` while rendering only the `diffResult` of the caller. Merge it with `Diff2.diff2(uid)` or recompute the diff.                                         |
 | `virtual-dom/no-unescaped-uid-in-class-name`       | `recommendedVirtualDom` | No raw `uid` / `*Uid` in a class selector such as `.Search-${uid}`, or in a `className` variable / `get...ClassName` result. View uids can be fractional, which breaks the selector. Escape the uid first. |
 
 To opt in to `noUncheckedIndexedAccess`:
