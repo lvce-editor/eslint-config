@@ -7,6 +7,7 @@ import * as noNonCloneableArgument from './rules/no-non-cloneable-argument.ts'
 import * as noRpcRegistryDestructuring from './rules/no-rpc-registry-destructuring.ts'
 import * as noTopLevelAwaitInEntry from './rules/no-top-level-await-in-entry.ts'
 import * as noUnawaitedPromiseBinding from './rules/no-unawaited-promise-binding.ts'
+import * as noUntypedInvokeResult from './rules/no-untyped-invoke-result.ts'
 import * as preferRegistryMethod from './rules/prefer-registry-method.ts'
 import * as preferUsingMockRpc from './rules/prefer-using-mock-rpc.ts'
 
@@ -26,6 +27,7 @@ const plugin = {
     'no-rpc-registry-destructuring': noRpcRegistryDestructuring,
     'no-top-level-await-in-entry': noTopLevelAwaitInEntry,
     'no-unawaited-promise-binding': noUnawaitedPromiseBinding,
+    'no-untyped-invoke-result': noUntypedInvokeResult,
     'prefer-registry-method': preferRegistryMethod,
     'prefer-using-mock-rpc': preferUsingMockRpc,
   },
