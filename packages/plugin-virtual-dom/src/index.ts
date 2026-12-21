@@ -40,6 +40,7 @@ import * as requireEventListenerOptions from './rules/require-event-listener-opt
 import * as requireImageAlt from './rules/require-image-alt.ts'
 import * as requireUidGuardInDeferredCallback from './rules/require-uid-guard-in-deferred-callback.ts'
 import * as secureLinks from './rules/secure-links.ts'
+import * as statesImportMatchesModule from './rules/states-import-matches-module.ts'
 import * as validAriaProperties from './rules/valid-aria-properties.ts'
 import * as validAriaValues from './rules/valid-aria-values.ts'
 import * as validChildCount from './rules/valid-child-count.ts'
@@ -93,6 +94,7 @@ const plugin = {
     'require-image-alt': requireImageAlt,
     'require-uid-guard-in-deferred-callback': requireUidGuardInDeferredCallback,
     'secure-links': secureLinks,
+    'states-import-matches-module': statesImportMatchesModule,
     'valid-aria-properties': validAriaProperties,
     'valid-aria-values': validAriaValues,
     'valid-child-count': validChildCount,
@@ -156,6 +158,7 @@ const recommended: Linter.Config[] = [
       'virtual-dom/require-event-listener-options': 'error',
       'virtual-dom/require-uid-guard-in-deferred-callback': 'error',
       'virtual-dom/secure-links': 'error',
+      'virtual-dom/states-import-matches-module': 'error',
       'virtual-dom/valid-child-count': 'error',
     },
   },
