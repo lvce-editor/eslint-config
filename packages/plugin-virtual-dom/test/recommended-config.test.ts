@@ -274,3 +274,15 @@ void test('requires keybinding commands to exist in the command map in the recom
     equal(messages[0].ruleId, 'virtual-dom/valid-keybinding-command')
   }
 })
+
+void test('requires event listener commands to exist in the command map in the recommended preset', () => {
+  const code = `export const renderEventListeners = () => [{ name: 'handleFocus', params: ['handleFocus'] }]`
+  const filename = fileURLToPath(new URL('../fixtures/command-map/view/src/parts/RenderEventListeners/RenderEventListeners.js', import.meta.url))
+  // Config file patterns are matched relative to the working directory of the linter.
+  const linter = new Linter({ cwd: fileURLToPath(new URL('../fixtures/command-map/view/', import.meta.url)) })
+  for (const config of [recommended, strict]) {
+    const messages = linter.verify(code, config, { filename })
+    equal(messages.length, 1)
+    equal(messages[0].ruleId, 'virtual-dom/valid-event-listener-command')
+  }
+})

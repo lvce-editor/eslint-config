@@ -31,7 +31,7 @@ void test('reads commands, methods and normalized prefixes of the command map of
 })
 
 void test('follows spreads of object literals of the same file', () => {
-  deepEqual(getMethods(getFixtureFilename('spread-local')), ['create', 'focusNext', 'handleClick', 'show'])
+  deepEqual(getMethods(getFixtureFilename('spread-local')), ['create', 'focusNext', 'handleClick', 'renderEventListeners', 'show'])
 })
 
 void test('does not resolve command maps with imported spreads, computed keys, re-exports or keys added at runtime', () => {
