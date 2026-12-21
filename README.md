@@ -152,6 +152,37 @@ export const handleClick = async (context: AsyncCommandContext<State>): Promise<
 `loadContent` and non-exported helpers in the same module are not checked, because they run before the view is visible.
 Change the list with the `ignoreFunctions` option.
 
+## Discarded state results
+
+`virtual-dom/no-discarded-state-result` (in `recommendedVirtualDom`) reports a call to a state updater whose result is
+thrown away. View state is immutable: a function such as `refresh(state: ExplorerState): Promise<ExplorerState>` returns
+a new state and leaves its argument unchanged, so the update is lost when the call is used as a statement:
+
+```ts
+// Reported
+export const handleWorkspaceChange = async (state: ExplorerState): Promise<ExplorerState> => {
+  await Refresh.refresh(state)
+  return state
+}
+
+// OK
+export const handleWorkspaceChange = async (state: ExplorerState): Promise<ExplorerState> => {
+  return Refresh.refresh(state)
+}
+```
+
+The rule needs type information, so it only checks TypeScript files. A call statement (also under `await` or `void`) is
+reported when the called function returns, directly or in a Promise, the same type as one of its arguments, that type is
+an interface or type alias whose name ends in `State`, and the argument is a variable. Not reported are:
+
+- functions that always return the state they were given (`return state`, also through another such function). They are
+  called for their side effects, for example `await focus(state)`.
+- functions that save the new state themselves with `*States.set(...)`.
+- functions whose body is not available (callbacks, overloads, declaration files), generic functions, methods called on
+  the state itself, and classes.
+
+It is off in test files, where state updaters are called to check the commands they send.
+
 ## Diff result in `render2`
 
 `virtual-dom/no-stale-render2-diff` (in `recommendedVirtualDom`) reports a `render2` function that marks the view state
@@ -199,6 +230,14 @@ These rules are in the default config.
   missing `await` such as `const commands = invoke('Widget.render2', uid)` followed by `{ ...widget, commands }`. Properties
   typed as `Promise<...>` are allowed. It needs type information, so it only checks TypeScript files, and it treats `invoke`
   and `invokeAndTransfer` calls that return `any` as Promises. It suggests adding `await` in async functions.
+- `rpc/no-non-cloneable-argument` reports an argument of `X.invoke('Method', ...args)`, `X.invokeAndTransfer(...)` or
+  `ApplicationRpc.invoke(applicationId, 'Method', ...args)` whose type can never be sent: a function, a `symbol` or a
+  Promise, for example `invoke('ExtensionDetail.render2', uid, diffResult)` where `diffResult` is a missing-`await` Promise.
+  RPC arguments are sent with structured clone (`postMessage`) or JSON. Object and array literals and object literal types
+  are checked to a bounded depth, so `{ onDone: () => {} }` is reported too. It needs type information, so it only checks
+  TypeScript files. `any`, `unknown`, type parameters, unions with a cloneable member (`callback | undefined`), class
+  instances, values typed as an interface and library types (`Error`, `Map`, `MessagePort`, ...) are not reported. A Promise
+  variable that is only stored in an object literal is left to `rpc/no-unawaited-promise-binding`.
 - `rpc/no-discarded-viewlet-commands` reports renderer worker calls whose result is a list of render commands when that
   result is dropped, for example `await RendererWorker.resizeViewlet(uid, dimensions)` as a bare statement. The commands can
   include `Viewlet.commitPending`; when it is dropped, every later update of that view stays queued. Use the result, for
@@ -235,6 +274,37 @@ These rules are in the default config.
   `unicorn/prefer-top-level-await` is turned off for the same files, because it would report the `main()` call.
   To check more files, enable the rule for them and turn the unicorn rule off there:
   `{ files: ['**/*Process.ts'], rules: { 'rpc/no-top-level-await-in-entry': 'error', 'unicorn/prefer-top-level-await': 'off' } }`.
+
+`rpc/no-untyped-invoke-result` is not in the default config, because existing projects have many untyped results and the
+rule has no auto-fix. `X.invoke(...)` and `X.invokeAndTransfer(...)` return `any`, so the variable that holds the result is
+implicitly `any` and nothing that uses it is type-checked. Enable it for TypeScript files:
+
+```js
+{
+  files: ['**/*.ts'],
+  rules: {
+    'rpc/no-untyped-invoke-result': 'error',
+  },
+}
+```
+
+```ts
+// Reported
+const content = await FileSystemWorker.invoke('FileSystem.readFile', uri)
+return content.length
+
+// OK
+const content: string = await FileSystemWorker.invoke('FileSystem.readFile', uri)
+const content = await FileSystemWorker.readFile(uri)
+```
+
+It reports `const` and `let` declarations without a type annotation whose initializer is an awaited `invoke` or
+`invokeAndTransfer` call of type `any`, including destructuring (`const { canceled } = await X.invoke(...)`). It needs type
+information, so it only checks TypeScript files. A variable is not reported when every use already gives it a type or does
+not depend on its type: it is returned from a function with a return type, passed to a typed or `unknown` parameter, stored
+in a typed object, cast (`content as string`), checked with `typeof`, or only forwarded to another `invoke` call, as in
+`invoke('X.render2', uid, diff)`. Casts on the call (`(await X.invoke(...)) as string`), calls that are not awaited and
+results that are returned or assigned without a declaration are not reported either.
 
 ## Event listeners on long-lived targets
 
@@ -529,6 +599,7 @@ not reported, and neither are handles passed to an imported module, which may cl
 | `virtual-dom/no-conditional-aria-attribute`        | `recommendedVirtualDom` | No `aria*` props inside conditional spreads (`...(disabled && { ariaDisabled: true })`): the renderer cannot remove them again. Always set the value instead.                                              |
 | `virtual-dom/no-autofocus`                         | `recommendedVirtualDom` | No `autofocus` / `autoFocus` on virtual-dom nodes, also in a conditional spread. Chromium blocks it once an element has focus. Use focus commands.                                                         |
 | `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom` | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.                                                         |
+| `virtual-dom/no-discarded-state-result`            | `recommendedVirtualDom` | No `await refresh(state)` as a statement when `refresh` returns a new `*State`: the new state is lost. Needs type information. Off in test files.                                                          |
 | `virtual-dom/states-import-matches-module`         | `recommendedVirtualDom` | `import * as FindWidgetStates from '../CompletionStates/CompletionStates.ts'` must use the alias `CompletionStates`. Autofixable. `suffixes` option.                                                       |
 | `virtual-dom/no-stale-render2-diff`                | `recommendedVirtualDom` | No `States.set(uid, newState, newState)` in `render2` while rendering only the `diffResult` of the caller. Merge it with `Diff2.diff2(uid)` or recompute the diff.                                         |
 | `virtual-dom/no-unescaped-uid-in-class-name`       | `recommendedVirtualDom` | No raw `uid` / `*Uid` in a class selector such as `.Search-${uid}`, or in a `className` variable / `get...ClassName` result. View uids can be fractional, which breaks the selector. Escape the uid first. |

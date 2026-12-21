@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "src/parts/HandleWorkspaceChange/HandleWorkspaceChange.ts:6",
+    "message": "`Refresh.refresh` returns a new `ExplorerState` instead of changing `state`, and the returned state is discarded. Use it, for example `const newState = Refresh.refresh(...)` or `return Refresh.refresh(...)`."
+  }
+]

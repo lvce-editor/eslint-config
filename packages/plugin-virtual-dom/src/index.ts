@@ -7,6 +7,7 @@ import * as hoistStaticNodes from './rules/hoist-static-nodes.ts'
 import * as noAutofocus from './rules/no-autofocus.ts'
 import * as noConditionalAriaAttribute from './rules/no-conditional-aria-attribute.ts'
 import * as noConditionalSpread from './rules/no-conditional-spread.ts'
+import * as noDiscardedStateResult from './rules/no-discarded-state-result.ts'
 import * as noElementHelper from './rules/no-element-helper.ts'
 import * as noEmptyAria from './rules/no-empty-aria.ts'
 import * as noEmptyClassName from './rules/no-empty-class-name.ts'
@@ -61,6 +62,7 @@ const plugin = {
     'no-autofocus': noAutofocus,
     'no-conditional-aria-attribute': noConditionalAriaAttribute,
     'no-conditional-spread': noConditionalSpread,
+    'no-discarded-state-result': noDiscardedStateResult,
     'no-element-helper': noElementHelper,
     'no-empty-aria': noEmptyAria,
     'no-empty-class-name': noEmptyClassName,
@@ -131,6 +133,7 @@ const recommended: Linter.Config[] = [
       'virtual-dom/no-autofocus': 'error',
       'virtual-dom/no-conditional-aria-attribute': 'error',
       'virtual-dom/no-conditional-spread': 'error',
+      'virtual-dom/no-discarded-state-result': 'error',
       'virtual-dom/no-element-helper': 'error',
       'virtual-dom/no-empty-aria': 'error',
       'virtual-dom/no-empty-class-name': 'error',
@@ -167,6 +170,7 @@ const recommended: Linter.Config[] = [
     rules: {
       'virtual-dom/hoist-class-names': 'off',
       'virtual-dom/hoist-static-nodes': 'off',
+      'virtual-dom/no-discarded-state-result': 'off',
       'virtual-dom/no-hardcoded-ui-strings': 'off',
       'virtual-dom/no-nondeterministic-render': 'off',
       'virtual-dom/prefer-merge-class-names': 'off',

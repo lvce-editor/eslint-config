@@ -20,7 +20,11 @@
     "@types/semver": "^7.8.0",
     "eslint": "10.17.0",
     "jest": "^30.5.2",
-    "ts-jest": "^29.4.15"
+    "ts-jest": "^29.4.15",
+    "typescript-eslint": "8.76.0"
+  },
+  "peerDependencies": {
+    "typescript": ">=6.0.0-0 <7.0.0-0"
   },
   "jest": {
     "injectGlobals": false,

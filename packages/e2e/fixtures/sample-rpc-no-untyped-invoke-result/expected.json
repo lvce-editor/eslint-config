@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "src/parts/ReadConfig/ReadConfig.ts:4",
+    "message": "`content` is implicitly `any`, because `invoke` returns `any`. Add a type annotation, for example `const content: string = await ...`, or use a typed method."
+  }
+]
