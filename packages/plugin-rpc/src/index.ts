@@ -3,6 +3,7 @@ import * as noDiscardedViewletCommands from './rules/no-discarded-viewlet-comman
 import * as noLazyRpcTryCatch from './rules/no-lazy-rpc-try-catch.ts'
 import * as noLowLevelRpcPackages from './rules/no-low-level-rpc-packages.ts'
 import * as noManualJsonRpcMessages from './rules/no-manual-json-rpc-messages.ts'
+import * as noNonCloneableArgument from './rules/no-non-cloneable-argument.ts'
 import * as noRpcRegistryDestructuring from './rules/no-rpc-registry-destructuring.ts'
 import * as noTopLevelAwaitInEntry from './rules/no-top-level-await-in-entry.ts'
 import * as noUnawaitedPromiseBinding from './rules/no-unawaited-promise-binding.ts'
@@ -20,6 +21,7 @@ const plugin = {
     'no-lazy-rpc-try-catch': noLazyRpcTryCatch,
     'no-low-level-rpc-packages': noLowLevelRpcPackages,
     'no-manual-json-rpc-messages': noManualJsonRpcMessages,
+    'no-non-cloneable-argument': noNonCloneableArgument,
     'no-renderer-worker-destructuring': noRpcRegistryDestructuring,
     'no-rpc-registry-destructuring': noRpcRegistryDestructuring,
     'no-top-level-await-in-entry': noTopLevelAwaitInEntry,
@@ -40,6 +42,7 @@ const recommended: Linter.Config[] = [
       'rpc/no-lazy-rpc-try-catch': 'error',
       'rpc/no-low-level-rpc-packages': 'error',
       'rpc/no-manual-json-rpc-messages': 'error',
+      'rpc/no-non-cloneable-argument': 'error',
       'rpc/no-rpc-registry-destructuring': 'error',
       'rpc/no-unawaited-promise-binding': 'error',
       'rpc/prefer-registry-method': 'error',
