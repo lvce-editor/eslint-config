@@ -172,6 +172,42 @@ These rules are in the default config.
   missing `await` such as `const commands = invoke('Widget.render2', uid)` followed by `{ ...widget, commands }`. Properties
   typed as `Promise<...>` are allowed. It needs type information, so it only checks TypeScript files, and it treats `invoke`
   and `invokeAndTransfer` calls that return `any` as Promises. It suggests adding `await` in async functions.
+- `rpc/no-discarded-viewlet-commands` reports renderer worker calls whose result is a list of render commands when that
+  result is dropped, for example `await RendererWorker.resizeViewlet(uid, dimensions)` as a bare statement. The commands can
+  include `Viewlet.commitPending`; when it is dropped, every later update of that view stays queued. Use the result, for
+  example `await RendererWorker.invoke('Viewlet.applyCommands', commands)`, or return it. It checks
+  `RendererWorker.resizeViewlet(...)` and `RendererWorker.invoke(...)` with `Viewlet.resize`, `Viewlet.hide` or
+  `Viewlet.dispose` with `deferDom` set to `true`. More calls can be added:
+
+  ```js
+  rules: {
+    'rpc/no-discarded-viewlet-commands': ['error', { commands: ['Layout.resizeChild'], methods: ['resizeChild'], functions: ['handleResize'] }],
+  }
+  ```
+
+  `commands` are command ids passed to `RendererWorker.invoke`, `methods` are `RendererWorker` methods and `functions` are
+  names of other functions that return render commands, such as a local wrapper. They are matched by name only, also as a
+  method of any object, so only list names that are unambiguous in the project.
+
+- `rpc/no-top-level-await-in-entry` reports top-level `await` (also `for await` and `await using`) in entry files matching
+  `**/*Main.{js,mjs,ts,mts}`, such as `extensionMain.ts` or `explorerWorkerMain.ts`. With top-level `await` the entry module
+  does not finish evaluating until the awaited promise settles. Move the code into an async `main` function and call it:
+
+  ```ts
+  // Reported
+  await activate()
+
+  // OK
+  const main = async (): Promise<void> => {
+    await activate()
+  }
+
+  main()
+  ```
+
+  `unicorn/prefer-top-level-await` is turned off for the same files, because it would report the `main()` call.
+  To check more files, enable the rule for them and turn the unicorn rule off there:
+  `{ files: ['**/*Process.ts'], rules: { 'rpc/no-top-level-await-in-entry': 'error', 'unicorn/prefer-top-level-await': 'off' } }`.
 
 ## Event listeners on long-lived targets
 
@@ -203,24 +239,25 @@ export const create = (state) => {
 
 The recommended e2e configuration also enables these rules for files under `e2e/`:
 
-| Rule                                       | Enforces                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `e2e/require-name-matches-filename`        | `export const name` equals the file name without its extension, so failures point at the right file and names stay unique. Auto-fixable.                                                                                                                                                                                                                                                                                                           |
-| `e2e/no-manual-retry`                      | No polling loops (loops that `await` and then `break`, or loop until `Date.now()` reaches a deadline) and no `expect(...)` inside a `try`/`catch` whose `catch` does not rethrow. `expect(...)` already retries on its own.                                                                                                                                                                                                                        |
-| `e2e/no-sleep-command`                     | No `Command.execute('Timeout.sleep', ...)`. Like `e2e/no-timeouts`, wait for an observable condition instead.                                                                                                                                                                                                                                                                                                                                      |
-| `e2e/require-assertion`                    | Each exported `test` function calls `expect(...)`, a `should*` API such as `ClipBoard.shouldHaveText(...)`, an `assert*`/`verify*`/`waitFor*` helper, a helper that receives `expect`, or `throw`s on failure. Empty placeholder tests are reported.                                                                                                                                                                                               |
-| `e2e/require-await`                        | Calls to the test API, such as `Editor.openCompletion()` or `expect(locator).toBeVisible()`, are awaited. Unlike `@typescript-eslint/no-floating-promises`, this works without type information, so calls on API objects that were not destructured or on misspelled methods are reported too. Use `void` to intentionally not await.                                                                                                              |
-| `e2e/require-setup-before-open`            | Fixture files are written before `Workspace.setUri`/`setPath`, extensions are added before the workspace or a file is opened, and settings are updated before `Main.openUri`, so setup does not race with the initial load. Setup followed by an assertion or a refresh, or after another action, is allowed.                                                                                                                                      |
-| `e2e/require-skip-reason`                  | An enabled `export const skip` has a comment directly above it or at the end of its line saying why.                                                                                                                                                                                                                                                                                                                                               |
-| `e2e/prefer-settings-update`               | `Settings.update(settings)` instead of `Command.execute('Preferences.update', settings)`. Auto-fixable when `Settings` is in scope.                                                                                                                                                                                                                                                                                                                |
-| `e2e/prefer-should-have-helper`            | `await FileSystem.shouldHaveFile(uri, expected)` (or `Editor.shouldHaveText`/`shouldHaveSelections`) instead of reading the value once and throwing if it differs, which is flaky while the value settles. Auto-fixable when a single `if (...) throw` directly follows the read.                                                                                                                                                                  |
-| `e2e/prefer-typed-api`                     | Typed test API calls such as `Explorer.clickCurrent()` instead of `Command.execute('Explorer.handleClickCurrent')` when the API method only forwards its parameters to that command. Auto-fixable; see below.                                                                                                                                                                                                                                      |
-| `e2e/no-text-selector`                     | No `text=` selectors, which match any element on the page. Scope the locator by class or attribute, or pass `{ hasText }`.                                                                                                                                                                                                                                                                                                                         |
-| `e2e/no-nth-css-pseudo`                    | No `:nth-child(...)` or `:nth-of-type(...)` in locator selectors. Use `.nth(index)` assigned to a descriptive variable.                                                                                                                                                                                                                                                                                                                            |
-| `e2e/no-nondeterministic-values`           | No `Date.now()`, `performance.now()`, `Math.random()`, `crypto.randomUUID()` or `new Date()` without arguments as test input. Use fixed values; `FileSystem.getTmpDir()` is already unique. Duration and deadline checks such as `Date.now() - start` are allowed.                                                                                                                                                                                 |
-| `e2e/no-first-last`                        | No `.first()` or `.last()` on locators, which hide duplicated elements. Make the selector unique instead.                                                                                                                                                                                                                                                                                                                                          |
-| `e2e/require-count-before-nth-interaction` | Before interacting with `list.nth(index)` (`.click()`, `.hover()`, `.dispatchEvent()`, passing it to a test API action, ...), an earlier statement asserts `toHaveCount(...)` on the list or a positive assertion such as `toBeVisible()` on the item. Otherwise the index targets whatever is rendered there at that moment. Pass `{ checkAssertions: true }` to also require it before content assertions such as `toHaveText(...)` on the item. |
-| `e2e/no-hardcoded-workspace-uri`           | Files that call `FileSystem.getTmpDir()` build URIs from its result instead of hardcoding `memfs://` URIs.                                                                                                                                                                                                                                                                                                                                         |
+| Rule                                        | Enforces                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `e2e/require-name-matches-filename`         | `export const name` equals the file name without its extension, so failures point at the right file and names stay unique. Auto-fixable.                                                                                                                                                                                                                                                                                                           |
+| `e2e/no-manual-retry`                       | No polling loops (loops that `await` and then `break`, or loop until `Date.now()` reaches a deadline) and no `expect(...)` inside a `try`/`catch` whose `catch` does not rethrow. `expect(...)` already retries on its own.                                                                                                                                                                                                                        |
+| `e2e/no-sleep-command`                      | No `Command.execute('Timeout.sleep', ...)`. Like `e2e/no-timeouts`, wait for an observable condition instead.                                                                                                                                                                                                                                                                                                                                      |
+| `e2e/require-assertion`                     | Each exported `test` function calls `expect(...)`, a `should*` API such as `ClipBoard.shouldHaveText(...)`, an `assert*`/`verify*`/`waitFor*` helper, a helper that receives `expect`, or `throw`s on failure. Empty placeholder tests are reported.                                                                                                                                                                                               |
+| `e2e/require-await`                         | Calls to the test API, such as `Editor.openCompletion()` or `expect(locator).toBeVisible()`, are awaited. Unlike `@typescript-eslint/no-floating-promises`, this works without type information, so calls on API objects that were not destructured or on misspelled methods are reported too. Use `void` to intentionally not await.                                                                                                              |
+| `e2e/require-setup-before-open`             | Fixture files are written before `Workspace.setUri`/`setPath`, extensions are added before the workspace or a file is opened, and settings are updated before `Main.openUri`, so setup does not race with the initial load. Setup followed by an assertion or a refresh, or after another action, is allowed.                                                                                                                                      |
+| `e2e/require-skip-reason`                   | An enabled `export const skip` has a comment directly above it or at the end of its line saying why.                                                                                                                                                                                                                                                                                                                                               |
+| `e2e/prefer-settings-update`                | `Settings.update(settings)` instead of `Command.execute('Preferences.update', settings)`. Auto-fixable when `Settings` is in scope.                                                                                                                                                                                                                                                                                                                |
+| `e2e/prefer-should-have-helper`             | `await FileSystem.shouldHaveFile(uri, expected)` (or `Editor.shouldHaveText`/`shouldHaveSelections`) instead of reading the value once and throwing if it differs, which is flaky while the value settles. Auto-fixable when a single `if (...) throw` directly follows the read.                                                                                                                                                                  |
+| `e2e/prefer-typed-api`                      | Typed test API calls such as `Explorer.clickCurrent()` instead of `Command.execute('Explorer.handleClickCurrent')` when the API method only forwards its parameters to that command. Auto-fixable; see below.                                                                                                                                                                                                                                      |
+| `e2e/no-text-selector`                      | No `text=` selectors, which match any element on the page. Scope the locator by class or attribute, or pass `{ hasText }`.                                                                                                                                                                                                                                                                                                                         |
+| `e2e/no-nth-css-pseudo`                     | No `:nth-child(...)` or `:nth-of-type(...)` in locator selectors. Use `.nth(index)` assigned to a descriptive variable.                                                                                                                                                                                                                                                                                                                            |
+| `e2e/no-nondeterministic-values`            | No `Date.now()`, `performance.now()`, `Math.random()`, `crypto.randomUUID()` or `new Date()` without arguments as test input. Use fixed values; `FileSystem.getTmpDir()` is already unique. Duration and deadline checks such as `Date.now() - start` are allowed.                                                                                                                                                                                 |
+| `e2e/no-first-last`                         | No `.first()` or `.last()` on locators, which hide duplicated elements. Make the selector unique instead.                                                                                                                                                                                                                                                                                                                                          |
+| `e2e/require-count-before-nth-interaction`  | Before interacting with `list.nth(index)` (`.click()`, `.hover()`, `.dispatchEvent()`, passing it to a test API action, ...), an earlier statement asserts `toHaveCount(...)` on the list or a positive assertion such as `toBeVisible()` on the item. Otherwise the index targets whatever is rendered there at that moment. Pass `{ checkAssertions: true }` to also require it before content assertions such as `toHaveText(...)` on the item. |
+| `e2e/no-hardcoded-workspace-uri`            | Files that call `FileSystem.getTmpDir()` build URIs from its result instead of hardcoding `memfs://` URIs.                                                                                                                                                                                                                                                                                                                                         |
+| `e2e/prefer-quickpick-select-current-index` | After `QuickPick.setValue(...)`, `QuickPick.open()` or another call that leaves the quick pick open, accept it with `QuickPick.selectCurrentIndex()` instead of `KeyBoard.press('Enter')`. The key press only reaches the quick pick while its input is focused and does not wait for the selection. Assertions between the two calls do not change that.                                                                                          |
 
 `e2e/prefer-typed-api` auto-fixes when the argument count matches and the namespace is destructured from the test function's
 first parameter, or can be added to it; `Command` is removed from the parameter list once it is no longer used. The method
@@ -312,6 +349,38 @@ Single-argument `X.set(value)` calls replace the whole state and are not reporte
 opened and closed view would otherwise leak its entry. Exported collections and collections passed to a function are not
 reported, because another module may clean them up.
 
+## Tokenizer line state
+
+`tokenizer/no-line-state-mutation` is part of the shared configuration, so `language-basics-*` extensions get it from
+`config.default`; it is also exported as `recommendedTokenizer`. The `lineState` that `tokenizeLine` receives is the saved
+end state of the previous line, and the editor passes it again whenever the line is tokenized again after an edit. Mutating
+it corrupts that saved state, so highlighting depends on how often a line was tokenized.
+
+```js
+export const tokenizeLine = (line, lineState) => {
+  const stack = lineState.stack
+  stack.push(State.InsideSelector)
+  return { stack, state, tokens }
+}
+```
+
+Copy before changing anything:
+
+```js
+export const tokenizeLine = (line, lineState) => {
+  const stack = [...lineState.stack]
+  stack.push(State.InsideSelector)
+  return { stack, state, tokens }
+}
+```
+
+The rule checks functions named `tokenizeLine` and functions whose second parameter is named `lineState`. It reports
+assignments to `lineState.x`, and in-place changes (`push`, `pop`, `splice`, `sort`, `add`, `delete`, `set`..., index
+assignment, `.length = `) to `lineState.x` or to a local variable that holds `lineState.x` without copying it. Such a
+variable is reported once, where it reads the line state. Spreading, `slice()`, `Array.from`, `new Set(...)` and
+`structuredClone` create copies and are not reported, and neither is a line state value that is only read or returned
+unchanged. Values passed to another function are not followed.
+
 ## .nvmrc version defaults
 
 `nvmrc/valid-version` accepts `20.0.0` up to `26.14.0` by default, and `nvmrc/insecure-version` rejects releases affected by
@@ -355,22 +424,24 @@ not reported, and neither are handles passed to an imported module, which may cl
 
 ## GitHub Actions, tsconfig, .nvmrc and virtual-dom rules
 
-| Rule                                               | Preset                  | Enforces                                                                                                                                                      |
-| -------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `github-actions/cache-key-includes-arch`           | `recommendedActions`    | `node_modules` cache keys include `${{ runner.arch }}`, because `runner.os` is the same on x64 and arm runners. Auto-fix.                                     |
-| `github-actions/upload-artifact-if-no-files-found` | `recommendedActions`    | `actions/upload-artifact` sets `if-no-files-found: error`, so a wrong path fails instead of warning. Auto-fix.                                                |
-| `github-actions/no-deprecated-actions`             | `recommendedActions`    | No archived actions such as `actions/upload-release-asset`. Extend the list with the `deprecated` option.                                                     |
-| `tsconfig/no-fallthrough-cases-in-switch`          | `recommendedTsconfig`   | `noFallthroughCasesInSwitch: true`.                                                                                                                           |
-| `tsconfig/lib-replacement`                         | `recommendedTsconfig`   | `libReplacement: false`, so TypeScript doesn't look up `@typescript/lib-*` packages.                                                                          |
-| `tsconfig/consistent-option-casing`                | `recommendedTsconfig`   | Lowercase values for `target`, `module`, `moduleResolution`, `lib` and similar options, as `tsc --init` writes them. Auto-fix.                                |
-| `tsconfig/no-unchecked-indexed-access`             | off, opt in             | `noUncheckedIndexedAccess: true`. Off by default because adopting it usually needs many code changes.                                                         |
-| `nvmrc/format`                                     | `recommendedNvmrc`      | `.nvmrc` contains only the version, such as `26.12.1`, without a `v` prefix. Auto-fix.                                                                        |
-| `nvmrc/engines-match-nvmrc`                        | `recommendedNvmrc`      | The nearest `.nvmrc` version satisfies `package.json` `engines.node`, and the range doesn't allow Node.js older than `minimumVersion` (default `20.0.0`).     |
-| `virtual-dom/no-element-helper` (extended)         | `recommendedVirtualDom` | No tree helpers that take a `VirtualDomElements.*` type: `element(...)`, and local `node(...)` / `Dom.node(...)` helpers. Build flat node arrays instead.     |
-| `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom` | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files.  |
-| `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom` | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.    |
-| `virtual-dom/no-conditional-aria-attribute`        | `recommendedVirtualDom` | No `aria*` props inside conditional spreads (`...(disabled && { ariaDisabled: true })`): the renderer cannot remove them again. Always set the value instead. |
-| `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom` | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.            |
+| Rule                                               | Preset                  | Enforces                                                                                                                                                                                                   |
+| -------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `github-actions/cache-key-includes-arch`           | `recommendedActions`    | `node_modules` cache keys include `${{ runner.arch }}`, because `runner.os` is the same on x64 and arm runners. Auto-fix.                                                                                  |
+| `github-actions/upload-artifact-if-no-files-found` | `recommendedActions`    | `actions/upload-artifact` sets `if-no-files-found: error`, so a wrong path fails instead of warning. Auto-fix.                                                                                             |
+| `github-actions/no-deprecated-actions`             | `recommendedActions`    | No archived actions such as `actions/upload-release-asset`. Extend the list with the `deprecated` option.                                                                                                  |
+| `tsconfig/no-fallthrough-cases-in-switch`          | `recommendedTsconfig`   | `noFallthroughCasesInSwitch: true`.                                                                                                                                                                        |
+| `tsconfig/lib-replacement`                         | `recommendedTsconfig`   | `libReplacement: false`, so TypeScript doesn't look up `@typescript/lib-*` packages.                                                                                                                       |
+| `tsconfig/consistent-option-casing`                | `recommendedTsconfig`   | Lowercase values for `target`, `module`, `moduleResolution`, `lib` and similar options, as `tsc --init` writes them. Auto-fix.                                                                             |
+| `tsconfig/no-unchecked-indexed-access`             | off, opt in             | `noUncheckedIndexedAccess: true`. Off by default because adopting it usually needs many code changes.                                                                                                      |
+| `nvmrc/format`                                     | `recommendedNvmrc`      | `.nvmrc` contains only the version, such as `26.12.1`, without a `v` prefix. Auto-fix.                                                                                                                     |
+| `nvmrc/engines-match-nvmrc`                        | `recommendedNvmrc`      | The nearest `.nvmrc` version satisfies `package.json` `engines.node`, and the range doesn't allow Node.js older than `minimumVersion` (default `20.0.0`).                                                  |
+| `virtual-dom/no-element-helper` (extended)         | `recommendedVirtualDom` | No tree helpers that take a `VirtualDomElements.*` type: `element(...)`, and local `node(...)` / `Dom.node(...)` helpers. Build flat node arrays instead.                                                  |
+| `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom` | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files.                                               |
+| `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom` | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.                                                 |
+| `virtual-dom/no-conditional-aria-attribute`        | `recommendedVirtualDom` | No `aria*` props inside conditional spreads (`...(disabled && { ariaDisabled: true })`): the renderer cannot remove them again. Always set the value instead.                                              |
+| `virtual-dom/no-autofocus`                         | `recommendedVirtualDom` | No `autofocus` / `autoFocus` on virtual-dom nodes, also in a conditional spread. Chromium blocks it once an element has focus. Use focus commands.                                                         |
+| `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom` | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.                                                         |
+| `virtual-dom/no-unescaped-uid-in-class-name`       | `recommendedVirtualDom` | No raw `uid` / `*Uid` in a class selector such as `.Search-${uid}`, or in a `className` variable / `get...ClassName` result. View uids can be fractional, which breaks the selector. Escape the uid first. |
 
 To opt in to `noUncheckedIndexedAccess`:
 

@@ -1,0 +1,10 @@
+[
+  {
+    "filePath": "src/sampleExtensionMain.js:3",
+    "message": "Do not use top-level await in an entry file: the module does not finish evaluating until the awaited promise settles. Move the code into an async `main` function and call it."
+  },
+  {
+    "filePath": "src/sampleWorkerMain.ts:3",
+    "message": "Do not use top-level await in an entry file: the module does not finish evaluating until the awaited promise settles. Move the code into an async `main` function and call it."
+  }
+]
