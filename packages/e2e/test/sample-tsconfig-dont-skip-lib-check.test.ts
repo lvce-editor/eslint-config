@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('sample-tsconfig-dont-skip-lib-check', async () => {
   const { expected, parsed } = await runFixture('sample-tsconfig-dont-skip-lib-check')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })

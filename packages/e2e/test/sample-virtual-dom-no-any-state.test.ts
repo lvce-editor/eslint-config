@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('sample-virtual-dom-no-any-state', async () => {
   const { expected, parsed } = await runFixture('sample-virtual-dom-no-any-state')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })

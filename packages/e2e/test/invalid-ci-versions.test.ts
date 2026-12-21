@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('invalid-ci-versions', async () => {
   const { expected, parsed } = await runFixture('invalid-ci-versions')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })

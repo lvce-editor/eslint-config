@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('sample-imports-not-sorted', async () => {
   const { expected, parsed } = await runFixture('sample-imports-not-sorted')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })

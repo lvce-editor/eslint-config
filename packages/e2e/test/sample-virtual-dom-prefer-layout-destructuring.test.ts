@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('sample-virtual-dom-prefer-layout-destructuring', async () => {
   const { expected, parsed } = await runFixture('sample-virtual-dom-prefer-layout-destructuring')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })

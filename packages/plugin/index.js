@@ -58,6 +58,13 @@ const root = process.cwd()
  */
 const defaultConfig = tseslint.config(
   {
+    // An eslint-disable comment that no longer suppresses anything hides the next real problem on that line.
+    // ESLint only warns about these by default, which does not fail `eslint .`; `eslint --fix` removes them.
+    linterOptions: {
+      reportUnusedDisableDirectives: 'error',
+    },
+  },
+  {
     files: ['**/*.ts'],
     plugins: {
       '@cspell': cspellPlugin,
@@ -421,6 +428,8 @@ const defaultConfig = tseslint.config(
       '@typescript-eslint/only-throw-error': 'off',
       'unicorn/no-global-object-property-assignment': 'off',
       '@typescript-eslint/prefer-promise-reject-errors': 'off',
+      // toEqual ignores undefined properties, array sparseness and object types, so a wrong result can still pass.
+      'jest/prefer-strict-equal': 'error',
       // A bare toThrow() also passes when the code throws for an unrelated reason.
       'jest/require-to-throw-message': 'error',
       'jest/no-restricted-jest-methods': [
