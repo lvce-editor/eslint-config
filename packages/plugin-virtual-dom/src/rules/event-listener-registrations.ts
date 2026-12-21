@@ -85,6 +85,16 @@ const scanInterval = 10_000
 // Larger modules are bundles or generated code. They are treated like modules that cannot be resolved statically instead of being parsed.
 const maxParsedLength = 1_000_000
 
+// The options that ESLint itself passes to a parser, without the project options that would make the parser create a type-checked program.
+const parserOptions = {
+  comment: true,
+  ecmaVersion: 'latest',
+  loc: true,
+  range: true,
+  sourceType: 'module',
+  tokens: true,
+}
+
 const sourceExtensions = new Set(['.cjs', '.cts', '.js', '.mjs', '.mts', '.ts'])
 
 const ignoredDirectories = new Set(['dist', 'node_modules'])
@@ -368,7 +378,7 @@ const parseModule = (parser: unknown, text: string, filePath: string): ModuleFac
     if (!parse || text.length > maxParsedLength) {
       return unknownFacts
     }
-    return getModuleFacts(parse(text, { ecmaVersion: 'latest', filePath, sourceType: 'module' }))
+    return getModuleFacts(parse(text, { ...parserOptions, filePath }))
   } catch {
     return unknownFacts
   }

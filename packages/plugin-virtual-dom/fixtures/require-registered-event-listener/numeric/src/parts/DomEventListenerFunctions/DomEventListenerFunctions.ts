@@ -1,0 +1,10 @@
+export const HandleClick = 1
+export const HandleClose = 2
+export const HandlePointerDown = 3
+export const HandlePointerMove = 4
+export const HandlePointerUp = 5
+export const HandleWheel = 6
+export const HandleBlur = 7
+export const HandleBlurInput = 7
+export const HandleFocus = 8
+export const HandleInput = 9 as const
