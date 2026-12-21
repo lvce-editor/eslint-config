@@ -58,6 +58,13 @@ const root = process.cwd()
  */
 const defaultConfig = tseslint.config(
   {
+    // An eslint-disable comment that no longer suppresses anything hides the next real problem on that line.
+    // ESLint only warns about these by default, which does not fail `eslint .`; `eslint --fix` removes them.
+    linterOptions: {
+      reportUnusedDisableDirectives: 'error',
+    },
+  },
+  {
     files: ['**/*.ts'],
     plugins: {
       '@cspell': cspellPlugin,

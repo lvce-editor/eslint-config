@@ -468,6 +468,13 @@ The default configuration enables:
   `@ts-nocheck`. Unlike `@ts-ignore`, TypeScript reports an `@ts-expect-error` that is no longer needed.
 - `@typescript-eslint/no-explicit-any`: use a precise type, a generic, or `unknown` instead of `any`.
 
+## Unused `eslint-disable` comments
+
+The default configuration reports an `eslint-disable`, `eslint-disable-line` or `eslint-disable-next-line` comment as an
+error when the rule it names no longer reports anything there (`linterOptions.reportUnusedDisableDirectives`). ESLint
+only warns about these by default, which does not fail `eslint .`, so comments stay behind after the code or the rule
+changed and then hide the next real problem on that line. `eslint --fix` removes them.
+
 ## Unit tests
 
 The default configuration enables `unit-test/no-real-timers` for `**/*.test.ts` (also available on its own as
