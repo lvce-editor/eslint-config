@@ -594,6 +594,61 @@ A catch block with any statement is never reported, including `return []` and `r
 checked in the form `x.catch(<function with an empty block body>)`: `.catch(() => undefined)`, `.catch(noop)` and
 `.then(undefined, () => {})` are not reported. The rule also applies to test files. There is no autofix.
 
+### Index truthiness
+
+`best-practices/no-index-truthiness` is in the default config. It reports an index that is tested for truthiness. `0` is a
+valid index, so such a check treats the first item like a missing one, and the result of a search is `-1` when nothing is
+found, which is truthy.
+
+```ts
+const index = items.indexOf(item)
+if (index) {
+  // runs when the item was not found, but not for the first item
+}
+if (!state.focusedIndex) {
+  return state
+}
+const selectedIndex = state.selectedIndex || -1
+```
+
+Compare explicitly, and use `??` for a default value:
+
+```ts
+const index = items.indexOf(item)
+if (index !== -1) {
+  // ...
+}
+if (state.focusedIndex === -1) {
+  return state
+}
+const selectedIndex = state.selectedIndex ?? -1
+```
+
+The rule needs type information, so it only checks TypeScript files. A value is an index when its type is `number`,
+`number | undefined` or `number | null` and it is
+
+- a call of `indexOf`, `lastIndexOf`, `findIndex` or `findLastIndex`, or of `search` on a string,
+- a `const` that is initialized with such a call, whatever its name is, or
+- a variable or property with the name `index` or a name that ends in `Index`.
+
+It is reported as the condition of `if`, `while`, `do`, `for` and `? :`, as the operand of `!`, as the argument of
+`Boolean()`, as the left operand of `&&` and `||`, and as the right operand when that expression is itself a condition.
+
+Not reported:
+
+- comparisons (`index === -1`, `index >= 0`, `index !== undefined`) and `??`
+- a default value of `0`, as in `selectedIndex || 0`, which keeps `0`
+- an index of an iteration, which is never missing: `items.map((item, index) => (index ? ', ' : ''))`, the counter of a
+  `for` loop and the keys of `for (const [index, item] of items.entries())`
+- a check next to a comparison that decides what happens for `0`: `index && index > 0` and `index || index === 0`
+- other numbers (`count`, `items.length`, `offset`, `line`, `column`), number literal types such as `0 | 1`, enums, `any` and
+  `unknown`
+- the result of other functions, for example `getFocusedIndex(state) || -1`
+
+The rule does not know whether a check for `0` is intended: `if (!rowIndex)` for "is this the first row" is reported too.
+Write `rowIndex === 0`. There is no autofix, because `!index` can stand for `index === -1`, `index === 0` or
+`index === undefined`.
+
 ## .nvmrc version defaults
 
 `nvmrc/valid-version` accepts `20.0.0` up to `26.14.0` by default, and `nvmrc/insecure-version` rejects releases affected by
