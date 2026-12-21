@@ -15,6 +15,8 @@ declare const recommendedDevcontainer: readonly Linter.Config[]
 declare const recommendedExtension: readonly Linter.Config[]
 declare const recommendedExtensionJson: readonly Linter.Config[]
 declare const recommendedRpc: readonly Linter.Config[]
+declare const recommendedBestPractices: readonly Linter.Config[]
+declare const recommendedBestPracticesStrict: readonly Linter.Config[]
 declare const recommendedEslintConfig: readonly Linter.Config[]
 
 export { recommendedNode }
@@ -31,6 +33,8 @@ export { recommendedDevcontainer }
 export { recommendedExtension }
 export { recommendedExtensionJson }
 export { recommendedRpc }
+export { recommendedBestPractices }
+export { recommendedBestPracticesStrict }
 export { recommendedEslintConfig }
 
 export default config

@@ -408,6 +408,67 @@ variable is reported once, where it reads the line state. Spreading, `slice()`, 
 `structuredClone` create copies and are not reported, and neither is a line state value that is only read or returned
 unchanged. Values passed to another function are not followed.
 
+## Best practices
+
+The `best-practices` rules are general-purpose rules that are not specific to RPC, the virtual DOM or e2e tests. They ship in
+the `@lvce-editor/eslint-plugin-rpc` package under their own `best-practices` namespace. The shared configuration registers
+the namespace (also exported as `recommendedBestPractices`), so a rule can be turned on with one line.
+`recommendedBestPracticesStrict` enables the rules that report too much existing code to be on by default:
+
+```js
+import * as config from '@lvce-editor/eslint-config'
+
+export default [...config.default, ...config.recommendedBestPracticesStrict]
+```
+
+### Empty catch blocks
+
+`best-practices/no-unexplained-empty-catch` is part of `recommendedBestPracticesStrict` only, because most repositories
+have existing empty catch blocks. It reports a `catch` block without statements, and a `.catch(() => {})` callback with an
+empty body, unless a comment inside the block gives a reason. ESLint's `no-empty` accepts any comment; this rule does not
+accept a comment that only says that the error is ignored.
+
+```js
+try {
+  await rm(path)
+} catch {
+  // ignore
+}
+await worker.dispose().catch(() => {})
+```
+
+Handle the error, or say why it is safe to ignore:
+
+```js
+try {
+  await rm(path)
+} catch {
+  // The file may already have been removed.
+}
+await worker.dispose().catch(() => {
+  // The worker may already be shutting down.
+})
+```
+
+A comment gives no reason when it consists only of words such as `ignore`, `ignored`, `noop`, `no-op`, `do nothing`, `empty`,
+`pass`, `swallow`, `suppress`, `skip`, `intentionally`, `error` or `exception`, for example `// ignore errors` or
+`// intentionally empty`. Case and punctuation do not matter. Any other word makes the comment a reason, so
+`// ignore: the file may already be deleted`, `// ignore invalid JSON` and `// already exited` are accepted; the rule does not
+judge whether the reason is a good one. Comments for tools (`eslint-disable`, `istanbul ignore next`, `c8 ignore`, `@ts-...`)
+do not count, and neither does a comment outside of a `catch` block, such as one above the `try` statement.
+
+A one-line `.catch(() => {})` is also explained by the comment lines directly above its statement (no blank line in
+between), or by a comment at the end of its line:
+
+```js
+// Notifications must not delay Git or turn a successful operation into an error.
+void Promise.try(notify).catch(() => {})
+```
+
+A catch block with any statement is never reported, including `return []` and `return undefined`. Promise callbacks are only
+checked in the form `x.catch(<function with an empty block body>)`: `.catch(() => undefined)`, `.catch(noop)` and
+`.then(undefined, () => {})` are not reported. The rule also applies to test files. There is no autofix.
+
 ## .nvmrc version defaults
 
 `nvmrc/valid-version` accepts `20.0.0` up to `26.14.0` by default, and `nvmrc/insecure-version` rejects releases affected by
