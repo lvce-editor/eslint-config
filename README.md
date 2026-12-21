@@ -236,6 +236,37 @@ These rules are in the default config.
   To check more files, enable the rule for them and turn the unicorn rule off there:
   `{ files: ['**/*Process.ts'], rules: { 'rpc/no-top-level-await-in-entry': 'error', 'unicorn/prefer-top-level-await': 'off' } }`.
 
+`rpc/no-untyped-invoke-result` is not in the default config, because existing projects have many untyped results and the
+rule has no auto-fix. `X.invoke(...)` and `X.invokeAndTransfer(...)` return `any`, so the variable that holds the result is
+implicitly `any` and nothing that uses it is type-checked. Enable it for TypeScript files:
+
+```js
+{
+  files: ['**/*.ts'],
+  rules: {
+    'rpc/no-untyped-invoke-result': 'error',
+  },
+}
+```
+
+```ts
+// Reported
+const content = await FileSystemWorker.invoke('FileSystem.readFile', uri)
+return content.length
+
+// OK
+const content: string = await FileSystemWorker.invoke('FileSystem.readFile', uri)
+const content = await FileSystemWorker.readFile(uri)
+```
+
+It reports `const` and `let` declarations without a type annotation whose initializer is an awaited `invoke` or
+`invokeAndTransfer` call of type `any`, including destructuring (`const { canceled } = await X.invoke(...)`). It needs type
+information, so it only checks TypeScript files. A variable is not reported when every use already gives it a type or does
+not depend on its type: it is returned from a function with a return type, passed to a typed or `unknown` parameter, stored
+in a typed object, cast (`content as string`), checked with `typeof`, or only forwarded to another `invoke` call, as in
+`invoke('X.render2', uid, diff)`. Casts on the call (`(await X.invoke(...)) as string`), calls that are not awaited and
+results that are returned or assigned without a declaration are not reported either.
+
 ## Event listeners on long-lived targets
 
 `recommendedVirtualDomStrict` enables `virtual-dom/no-unremoved-listener`. It is not part of `recommendedVirtualDom`, because
