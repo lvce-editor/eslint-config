@@ -501,6 +501,16 @@ afterEach(() => {
 Single-argument `X.set(value)` calls replace the whole state and are not reported. Registries created with
 `ViewletRegistry.create()` already have a `clear` method; re-export it from the registry module to use it in tests.
 
+The default configuration also enables two `eslint-plugin-jest` rules for `**/*.test.ts` that are not part of its
+recommended set:
+
+- `jest/prefer-strict-equal`: use `toStrictEqual` instead of `toEqual`. `toEqual` ignores properties that are
+  `undefined`, treats a sparse array like one with `undefined` entries and does not compare object types, so
+  `expect({ a: 1, b: undefined }).toEqual({ a: 1 })` passes. The rule offers a suggestion but no automatic fix, because
+  a test that only passed thanks to that leniency fails after the change and has to be looked at.
+- `jest/require-to-throw-message`: pass the expected message or error to `toThrow`. A bare `toThrow()` also passes
+  when the code throws for an unrelated reason.
+
 ## View state cleanup
 
 `virtual-dom/no-uncleared-module-state` is in `recommendedVirtualDom`. It reports module-level `new Map()`, `new Set()`,
