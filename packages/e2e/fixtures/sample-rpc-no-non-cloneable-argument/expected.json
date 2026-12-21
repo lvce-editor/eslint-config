@@ -1,0 +1,14 @@
+[
+  {
+    "filePath": "src/parts/ShowContextMenu/ShowContextMenu.ts:21",
+    "message": "`options.onSelect` is a function. RPC arguments are sent with structured clone or JSON, which cannot send functions."
+  },
+  {
+    "filePath": "src/parts/ShowContextMenu/ShowContextMenu.ts:22",
+    "message": "`getEntries(uid)` is a Promise. RPC arguments are sent with structured clone or JSON, which cannot send Promises. Did you forget `await`?"
+  },
+  {
+    "filePath": "src/parts/ShowContextMenu/ShowContextMenu.ts:23",
+    "message": "`handleSelect` is a function. RPC arguments are sent with structured clone or JSON, which cannot send functions."
+  }
+]

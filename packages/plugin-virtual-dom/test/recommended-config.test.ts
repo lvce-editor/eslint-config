@@ -245,3 +245,19 @@ void test('disallows any-typed state parameters only in the strict preset, outsi
   const testMessages = linter.verify(code, [...strict, typescript], { filename: 'test/focusNext.test.ts' })
   deepEqual(testMessages, [])
 })
+
+void test('disallows discarded state results in source files of the recommended preset', () => {
+  const ruleId = 'virtual-dom/no-discarded-state-result'
+  for (const config of [recommended, strict]) {
+    const levels: unknown[] = []
+    for (const item of config) {
+      if (item.rules && ruleId in item.rules) {
+        levels.push([item.files?.[0], item.rules[ruleId]])
+      }
+    }
+    deepEqual(levels, [
+      ['**/*.{js,mjs,cjs,ts,mts,cts}', 'error'],
+      ['**/test/**/*.{js,mjs,cjs,ts,mts,cts}', 'off'],
+    ])
+  }
+})
