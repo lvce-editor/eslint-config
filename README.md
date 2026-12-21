@@ -565,6 +565,35 @@ recommended set:
 opened and closed view would otherwise leak its entry. Exported collections and collections passed to a function are not
 reported, because another module may clean them up.
 
+## Command references
+
+`virtual-dom/valid-keybinding-command` is in `recommendedVirtualDom`. The `command` of a keybinding is a string that nothing
+else checks, so a typo or a removed command leaves a key that does nothing. For every object with a `key` and a string
+`command`, the rule reads the `commandMap` of the package (`src/parts/CommandMap/CommandMap.ts`, looked up from the linted
+file up to the package root) and reports a command that is not in it:
+
+```ts
+// src/parts/CommandMap/CommandMap.ts
+export const commandMap = {
+  'RunAndDebug.focusNext': WrapCommand.wrapCommand(focusNext),
+}
+
+// src/parts/GetKeyBindings/GetKeyBindings.ts
+export const getKeyBindings = () => [
+  { command: 'Run And Debug.focusNext', key: KeyCode.DownArrow },
+  { command: 'Run And Debug.focusFirst', key: KeyCode.Home }, // reported
+]
+```
+
+The prefix of a keybinding is the view id, which can be spelled differently than the command map prefix. Prefixes are
+compared without spaces and case, and a command is accepted when the command map has it under any prefix. Commands with a
+prefix that the command map does not use, such as `Editor.executeWidgetCommand` in a widget worker, belong to another worker
+and are not checked, and neither are `focus` and `hotReload`, which the renderer worker adds to a view itself. When a command
+is at most two edits away from an existing one, the message names it and a suggestion replaces it.
+
+Nothing is reported when the package has no command map, or when its keys are not known statically: a spread of an imported
+object, a computed key, or keys added after the declaration. A spread of an object literal of the same file is followed.
+
 ## Tokenizer line state
 
 `tokenizer/no-line-state-mutation` is part of the shared configuration, so `language-basics-*` extensions get it from
@@ -598,6 +627,52 @@ variable is reported once, where it reads the line state. Spreading, `slice()`, 
 `structuredClone` create copies and are not reported, and neither is a line state value that is only read or returned
 unchanged. Values passed to another function are not followed.
 
+## Tokenizer regexes
+
+`tokenizer/require-anchored-regex` is part of the shared configuration and of `recommendedTokenizer` as well. A tokenizer
+matches its regexes against the rest of the line and expects the token at the start of that text:
+
+```js
+const part = line.slice(index)
+if ((next = part.match(RE_VARIABLE_NAME))) {
+  token = TokenType.VariableName
+} else if ((next = part.match(RE_NUMERIC_OCTAL))) {
+  token = TokenType.Numeric
+}
+const tokenLength = next[0].length
+index += tokenLength
+tokens.push(token, tokenLength)
+```
+
+A regex that does not start with `^` also matches further right. The tokenizer does not notice that: it emits a token of
+`next[0].length` characters at the current position, with the wrong text and the wrong length.
+
+```js
+const RE_NUMERIC_OCTAL = /0(?:o|O)?[0-7][0-7_]*(n)?\b/
+```
+
+With this regex `café = 0o755` becomes the variable name `caf`, the number `é = 0` (the regex found `0o755` four characters
+further right) and the variable name `o755`. Anchor the regex:
+
+```js
+const RE_NUMERIC_OCTAL = /^0(?:o|O)?[0-7][0-7_]*(n)?\b/
+```
+
+The rule checks `text.match(regex)` and `regex.exec(text)` inside a function named `tokenizeLine`, when the regex is a regex
+literal or a `const` that is initialized with one. A regex is anchored when every top-level alternative starts with `^`
+(`/^(?:a|b)/` and `/(?:^a|^b)/` are anchored, `/^a|b/` is not) or when it has the sticky flag `y`. The `m` flag makes no
+difference, because a tokenizer gets a single line. Not checked are regexes with the `g` flag, which are used to find every
+match, other methods such as `test`, `search` and `matchAll`, imported regexes and `new RegExp(...)`, and code outside
+`tokenizeLine`.
+
+Patterns that can only match at the start anyway, such as `/.*/s` or `/.*(?=""")/s`, are reported too. The `^` costs nothing
+there, it makes the rule that every token starts at the current position visible, and whether a pattern is safe without it is
+easy to get wrong: `/./u` skips a line separator (U+2028) and matches the character after it.
+
+Every regex is reported once, where it is defined. There is no automatic fix, because anchoring a regex changes which branch
+of the tokenizer matches, and with it the tokens. The suggestion inserts the `^`, and wraps the pattern in `(?:...)` when it
+has several alternatives.
+
 ## Best practices
 
 The `best-practices` rules are general-purpose rules that are not specific to RPC, the virtual DOM or e2e tests. They ship in
@@ -610,6 +685,53 @@ import * as config from '@lvce-editor/eslint-config'
 
 export default [...config.default, ...config.recommendedBestPracticesStrict]
 ```
+
+### Duplicate values of enum-like constants
+
+`best-practices/no-duplicate-const-enum-values` is in the default config. Enum-like values are modules of numeric constants
+that are imported as a namespace (`DiffType.RenderFocus`). `@typescript-eslint/no-duplicate-enum-values` does not apply to
+them, so nothing else reports two members with the same number:
+
+```ts
+// DiffType.ts
+export const RenderItems = 1
+export const RenderCss = 2
+export const RenderFocusContext = 4
+export const RenderFocus = 5
+export const RenderEditingIndex = 5
+```
+
+Code that compares a value with `DiffType.RenderFocus` also matches `DiffType.RenderEditingIndex`. Give every member a
+value of its own. When a second name for the same member is intended, refer to that member instead of repeating the number:
+
+```ts
+export const FocusEditor = 12
+export const FocusEditorText = FocusEditor
+```
+
+The later declaration is reported, and the message names the first member with that value. There is no autofix, because the
+rule cannot know which value is free, or whether a second name is intended.
+
+A module is checked when
+
+- every top-level statement is `export const Name = <integer>` (also `-1`, `0x10`, `1 as const` and `Name: number = 1`),
+  another name for an earlier member (`export const Name = OtherName`), or a type alias such as
+  `export type LoadingState = typeof Idle | typeof Loading`,
+- every name starts with an uppercase letter and more than half of the names have a lowercase letter, so `F16` and `ABNT_C1`
+  are members next to PascalCase names, and
+- at most a quarter of the constants repeat a value, which takes at least four constants.
+
+Not checked, because equal values are normal there:
+
+- string values, such as `IndexModified = 'M'` and `Modified = 'M'`
+- modules with any other statement, such as an import, a function or a computed value (`File + DELTA_EDITING`)
+- measurements and settings: camelCase names (`tableRowHeight = 24`), SCREAMING_SNAKE_CASE names (`MAX_WIDTH = 100`) and
+  numbers that are not integers
+- modules in which at least half of the names are names of measurements. Such a name ends in `Count`, `Delay`, `Duration`,
+  `Gap`, `Height`, `Indent`, `Interval`, `Length`, `Limit`, `Margin`, `Padding`, `Radius`, `Size`, `Threshold`, `Timeout` or
+  `Width` (`ScrollBarWidth`, `RetryDelay`), or starts with `Default`, `Max`, `Maximum`, `Min` or `Minimum` (`MaxItems`)
+- modules whose file name is such a name (`Height.ts`, `FontSizes.ts`) or ends in `Config`, `Constants`, `Defaults`,
+  `Dimensions`, `Metrics` or `Settings` (`ScrollBarConstants.ts`)
 
 ### Empty catch blocks
 
