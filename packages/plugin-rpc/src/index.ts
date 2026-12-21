@@ -1,5 +1,6 @@
 import type { Linter } from 'eslint'
 import * as noDiscardedViewletCommands from './rules/no-discarded-viewlet-commands.ts'
+import * as noIndexTruthiness from './rules/no-index-truthiness.ts'
 import * as noInvokeInLoop from './rules/no-invoke-in-loop.ts'
 import * as noLazyRpcTryCatch from './rules/no-lazy-rpc-try-catch.ts'
 import * as noLowLevelRpcPackages from './rules/no-low-level-rpc-packages.ts'
@@ -87,6 +88,7 @@ const bestPracticesPlugin = {
     version: '0.0.1',
   },
   rules: {
+    'no-index-truthiness': noIndexTruthiness,
     'no-unexplained-empty-catch': noUnexplainedEmptyCatch,
   },
 }
@@ -98,7 +100,9 @@ export const recommendedBestPractices: Linter.Config[] = [
     plugins: {
       'best-practices': bestPracticesPlugin,
     },
-    rules: {},
+    rules: {
+      'best-practices/no-index-truthiness': 'error',
+    },
   },
 ]
 

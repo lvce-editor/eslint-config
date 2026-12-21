@@ -1,0 +1,14 @@
+[
+  {
+    "filePath": "src/parts/FocusedItem/FocusedItem.ts:5",
+    "message": "`focusedIndex` is an index, and 0 is a valid index: this check treats index 0 like a missing index. Compare explicitly instead, for example `focusedIndex === -1`, `focusedIndex >= 0` or `focusedIndex > 0`."
+  },
+  {
+    "filePath": "src/parts/RemoveItem/RemoveItem.ts:5",
+    "message": "`indexOf()` returns -1 when nothing is found, and 0 is a valid index: the result is truthy for \"not found\" and falsy for index 0. Compare it with -1 instead, for example `!== -1` or `=== -1`."
+  },
+  {
+    "filePath": "src/parts/SelectedIndex/SelectedIndex.ts:4",
+    "message": "`state.selectedIndex` is an optional index, and 0 is a valid index: this check treats index 0 like a missing index. Compare explicitly instead, for example `state.selectedIndex === undefined`, or use `??` for a default value."
+  }
+]
