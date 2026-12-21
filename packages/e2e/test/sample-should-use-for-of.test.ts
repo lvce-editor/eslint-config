@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('sample-should-use-for-of', async () => {
   const { expected, parsed } = await runFixture('sample-should-use-for-of')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })

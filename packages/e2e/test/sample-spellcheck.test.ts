@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('sample-spellcheck', async () => {
   const { expected, parsed } = await runFixture('sample-spellcheck')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })
