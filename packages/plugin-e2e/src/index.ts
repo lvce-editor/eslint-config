@@ -21,6 +21,7 @@ import * as preferDirectApiDestructuring from './rules/prefer-direct-api-destruc
 import * as preferExecuteExtensionCommand from './rules/prefer-execute-extension-command.ts'
 import * as preferFileSystemSetFiles from './rules/prefer-filesystem-set-files.ts'
 import * as preferImportMetaResolve from './rules/prefer-import-meta-resolve.ts'
+import * as preferQuickPickSelectCurrentIndex from './rules/prefer-quickpick-select-current-index.ts'
 import * as preferSettingsUpdate from './rules/prefer-settings-update.ts'
 import * as preferShouldHaveHelper from './rules/prefer-should-have-helper.ts'
 import * as preferToBeHidden from './rules/prefer-to-be-hidden.ts'
@@ -64,6 +65,7 @@ const plugin = {
     'prefer-execute-extension-command': preferExecuteExtensionCommand,
     'prefer-filesystem-set-files': preferFileSystemSetFiles,
     'prefer-import-meta-resolve': preferImportMetaResolve,
+    'prefer-quickpick-select-current-index': preferQuickPickSelectCurrentIndex,
     'prefer-settings-update': preferSettingsUpdate,
     'prefer-should-have-helper': preferShouldHaveHelper,
     'prefer-to-be-hidden': preferToBeHidden,
@@ -108,6 +110,7 @@ const recommended: Linter.Config[] = [
       'e2e/prefer-execute-extension-command': 'error',
       'e2e/prefer-filesystem-set-files': 'error',
       'e2e/prefer-import-meta-resolve': 'error',
+      'e2e/prefer-quickpick-select-current-index': 'error',
       'e2e/prefer-settings-update': 'error',
       'e2e/prefer-should-have-helper': 'error',
       'e2e/prefer-to-be-hidden': 'error',

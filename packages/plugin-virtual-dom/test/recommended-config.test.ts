@@ -190,3 +190,42 @@ void test('requires States namespace imports to match their module in the recomm
   equal(messages.length, 1)
   equal(messages[0].ruleId, 'virtual-dom/states-import-matches-module')
 })
+
+void test('disallows rendering a stale diff result in the recommended preset', () => {
+  const code = `
+export const render2 = (uid, diffResult) => {
+  const { newState, oldState } = States.get(uid)
+  States.set(uid, newState, newState)
+  return ApplyRender.applyRender(oldState, newState, diffResult)
+}
+`
+  const linter = new Linter()
+  const messages = linter.verify(code, recommended, { filename: 'src/Render2.js' })
+  equal(messages.length, 1)
+  equal(messages[0].ruleId, 'virtual-dom/no-stale-render2-diff')
+})
+
+void test('disallows conditionally spread aria props in the recommended preset', () => {
+  const code = `export const getDom = (disabled) => [{ childCount: 0, type: VirtualDomElements.Button, ...(disabled && { ariaDisabled: true }) }]`
+  const linter = new Linter()
+  const messages = linter.verify(code, recommended, { filename: 'src/getDom.js' })
+  equal(messages.length, 1)
+  equal(messages[0].ruleId, 'virtual-dom/no-conditional-aria-attribute')
+})
+
+void test('disallows autofocus on virtual-dom nodes in the recommended preset', () => {
+  const code = `export const getInputDom = (name) => ({ autofocus: true, childCount: 0, name, type: VirtualDomElements.Input })`
+  const linter = new Linter()
+  for (const config of [recommended, strict]) {
+    const messages = linter.verify(code, config, { filename: 'src/getInputDom.js' })
+    equal(messages.filter((message: { readonly ruleId: string | null }) => message.ruleId === 'virtual-dom/no-autofocus').length, 1)
+  }
+})
+
+void test('disallows raw view uids in class selectors in the recommended preset', () => {
+  const code = 'export const getCss = (uid, height) => `.Search-${uid} .SearchHeader { height: ${height}px; }`'
+  const linter = new Linter()
+  const messages = linter.verify(code, recommended, { filename: 'src/getCss.js' })
+  equal(messages.length, 1)
+  equal(messages[0].ruleId, 'virtual-dom/no-unescaped-uid-in-class-name')
+})

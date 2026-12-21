@@ -1,8 +1,10 @@
 import type { Linter } from 'eslint'
+import * as noDiscardedViewletCommands from './rules/no-discarded-viewlet-commands.ts'
 import * as noLazyRpcTryCatch from './rules/no-lazy-rpc-try-catch.ts'
 import * as noLowLevelRpcPackages from './rules/no-low-level-rpc-packages.ts'
 import * as noManualJsonRpcMessages from './rules/no-manual-json-rpc-messages.ts'
 import * as noRpcRegistryDestructuring from './rules/no-rpc-registry-destructuring.ts'
+import * as noTopLevelAwaitInEntry from './rules/no-top-level-await-in-entry.ts'
 import * as noUnawaitedPromiseBinding from './rules/no-unawaited-promise-binding.ts'
 import * as preferRegistryMethod from './rules/prefer-registry-method.ts'
 import * as preferUsingMockRpc from './rules/prefer-using-mock-rpc.ts'
@@ -14,11 +16,13 @@ const plugin = {
     version: '0.0.1',
   },
   rules: {
+    'no-discarded-viewlet-commands': noDiscardedViewletCommands,
     'no-lazy-rpc-try-catch': noLazyRpcTryCatch,
     'no-low-level-rpc-packages': noLowLevelRpcPackages,
     'no-manual-json-rpc-messages': noManualJsonRpcMessages,
     'no-renderer-worker-destructuring': noRpcRegistryDestructuring,
     'no-rpc-registry-destructuring': noRpcRegistryDestructuring,
+    'no-top-level-await-in-entry': noTopLevelAwaitInEntry,
     'no-unawaited-promise-binding': noUnawaitedPromiseBinding,
     'prefer-registry-method': preferRegistryMethod,
     'prefer-using-mock-rpc': preferUsingMockRpc,
@@ -32,6 +36,7 @@ const recommended: Linter.Config[] = [
       rpc: plugin,
     },
     rules: {
+      'rpc/no-discarded-viewlet-commands': 'error',
       'rpc/no-lazy-rpc-try-catch': 'error',
       'rpc/no-low-level-rpc-packages': 'error',
       'rpc/no-manual-json-rpc-messages': 'error',
@@ -39,6 +44,16 @@ const recommended: Linter.Config[] = [
       'rpc/no-unawaited-promise-binding': 'error',
       'rpc/prefer-registry-method': 'error',
       'rpc/prefer-using-mock-rpc': 'error',
+    },
+  },
+  {
+    // Worker, process and extension entry files, for example `explorerWorkerMain.ts` or `extensionMain.ts`.
+    files: ['**/*Main.{js,mjs,ts,mts}'],
+    plugins: {
+      rpc: plugin,
+    },
+    rules: {
+      'rpc/no-top-level-await-in-entry': 'error',
     },
   },
 ]

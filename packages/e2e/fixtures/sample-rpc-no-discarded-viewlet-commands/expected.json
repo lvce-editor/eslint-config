@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "src/parts/Resize/Resize.ts:15",
+    "message": "RendererWorker.resizeViewlet returns render commands that must be applied. They can include Viewlet.commitPending, and dropping it leaves every later update of that view queued. Use the result, for example `await RendererWorker.invoke('Viewlet.applyCommands', commands)`, or return it."
+  }
+]
