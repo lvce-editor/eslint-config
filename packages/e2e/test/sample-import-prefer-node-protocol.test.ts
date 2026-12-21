@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('sample-import-prefer-node-protocol', async () => {
   const { expected, parsed } = await runFixture('sample-import-prefer-node-protocol')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })

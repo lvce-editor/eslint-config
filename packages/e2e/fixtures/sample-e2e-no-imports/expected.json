@@ -1,6 +1,6 @@
 [
   {
-    "filePath": "e2e/main.ts:2",
-    "message": "E2E tests must be self-contained. Only type imports from @lvce-editor/test-with-playwright are allowed."
+    "filePath": "e2e/main.ts:3",
+    "message": "E2E tests must be self-contained. Only helper files next to the test whose name starts with an underscore, such as './_shared.ts', and type imports from @lvce-editor/test-with-playwright can be imported. The test runner does not run files that start with an underscore as tests."
   }
 ]

@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('sample-tsconfig-module-resolution', async () => {
   const { expected, parsed } = await runFixture('sample-tsconfig-module-resolution')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })
