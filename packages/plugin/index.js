@@ -32,10 +32,6 @@ const regexUri = '../plugin-regex/src/index.ts'
 const regexPlugin = await import(regexUri)
 
 // @ts-ignore
-const tokenizerUri = '../plugin-tokenizer/src/index.ts'
-const tokenizerPlugin = await import(tokenizerUri)
-
-// @ts-ignore
 const virtualDomUri = '../plugin-virtual-dom/src/index.ts'
 const virtualDomPlugin = await import(virtualDomUri)
 
@@ -591,7 +587,7 @@ const defaultConfig = tseslint.config(
   ...extensionPlugin.default,
   ...rpcPlugin.default,
   ...rpcPlugin.recommendedBestPractices,
-  ...tokenizerPlugin.default,
+  ...regexPlugin.recommendedTokenizer,
   ...eslintConfigPlugin.default,
 )
 
@@ -620,7 +616,7 @@ export const recommendedNvmrc = [...nvmrcPlugin.default]
 
 export const recommendedRegex = [...regexPlugin.default]
 
-export const recommendedTokenizer = [...tokenizerPlugin.default]
+export const recommendedTokenizer = [...regexPlugin.recommendedTokenizer]
 
 export const recommendedVirtualDom = [...virtualDomPlugin.default]
 

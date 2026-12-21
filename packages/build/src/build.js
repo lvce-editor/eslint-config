@@ -45,12 +45,6 @@ const bundledPlugins = [
     variable: 'regexPlugin',
   },
   {
-    dependency: '@lvce-editor/eslint-plugin-tokenizer',
-    packageName: 'plugin-tokenizer',
-    uri: 'tokenizerUri',
-    variable: 'tokenizerPlugin',
-  },
-  {
     dependency: '@lvce-editor/eslint-plugin-virtual-dom',
     packageName: 'plugin-virtual-dom',
     uri: 'virtualDomUri',
