@@ -5,6 +5,7 @@ import * as clickableDivNeedsRole from './rules/clickable-div-needs-role.ts'
 import * as hoistClassNames from './rules/hoist-class-names.ts'
 import * as hoistStaticNodes from './rules/hoist-static-nodes.ts'
 import * as noAutofocus from './rules/no-autofocus.ts'
+import * as noConditionalAriaAttribute from './rules/no-conditional-aria-attribute.ts'
 import * as noConditionalSpread from './rules/no-conditional-spread.ts'
 import * as noElementHelper from './rules/no-element-helper.ts'
 import * as noEmptyAria from './rules/no-empty-aria.ts'
@@ -56,6 +57,7 @@ const plugin = {
     'hoist-class-names': hoistClassNames,
     'hoist-static-nodes': hoistStaticNodes,
     'no-autofocus': noAutofocus,
+    'no-conditional-aria-attribute': noConditionalAriaAttribute,
     'no-conditional-spread': noConditionalSpread,
     'no-element-helper': noElementHelper,
     'no-empty-aria': noEmptyAria,
@@ -123,6 +125,7 @@ const recommended: Linter.Config[] = [
       'virtual-dom/hoist-class-names': 'error',
       'virtual-dom/hoist-static-nodes': 'error',
       'virtual-dom/no-autofocus': 'error',
+      'virtual-dom/no-conditional-aria-attribute': 'error',
       'virtual-dom/no-conditional-spread': 'error',
       'virtual-dom/no-element-helper': 'error',
       'virtual-dom/no-empty-aria': 'error',
