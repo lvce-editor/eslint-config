@@ -387,6 +387,52 @@ export const create = (state) => {
 }
 ```
 
+## Registered event listeners
+
+`virtual-dom/require-registered-event-listener` (in `recommendedVirtualDom`) reports an event listener id that is attached
+through an `on*` property but has no `{ name, params }` entry in the event listeners of the package. The renderer looks the
+id up in the listeners that the view registered. When there is none, it logs `listener not found` and attaches nothing, so
+the event is ignored.
+
+```ts
+// DomEventListenerFunctions.ts
+export const HandleClick = 1
+export const HandleClose = 2
+
+// RenderEventListeners.ts
+export const renderEventListeners = (): readonly DomEventListener[] => {
+  return [{ name: DomEventListenerFunctions.HandleClick, params: ['handleClick'] }]
+}
+
+// GetButtonsVirtualDom.ts
+export const getButtonsVirtualDom = (): readonly VirtualDomNode[] => {
+  return [
+    // OK
+    { childCount: 0, onClick: DomEventListenerFunctions.HandleClick, type: VirtualDomElements.Button },
+    // Reported: no event listener is named DomEventListenerFunctions.HandleClose
+    { childCount: 0, onClick: DomEventListenerFunctions.HandleClose, type: VirtualDomElements.Button },
+  ]
+}
+```
+
+The registrations are every `{ name, params }` object in the `src` directory of the package: the nearest `src` directory
+above the linted file, or the one next to the nearest `package.json`. Listeners are compared by value, as the renderer does,
+so a second constant with the value of a registered listener counts as registered. A listener that is only listed in the
+`trackPointerEvents` of another listener is not registered.
+
+Only numeric ids are checked, and only constants of a module that at least one registration takes its `name` from. String
+ids such as `'handleSashPointerDown'` are not reported, because the renderer can also resolve them through the `Events` of
+the viewlet in the renderer process. The id can be a namespace member, a named import or either side of a conditional, in a
+node or in an object that describes one, such as `{ label, onClick: DomEventListenerFunctions.HandleClose }`.
+
+Nothing is reported when the registrations cannot be resolved from the source: a package without registrations, a computed
+`name` such as `names.map((name) => ({ name, params: [name] }))`, a list that spreads listeners imported from another
+package, or a file that the configured parser cannot read.
+
+The other files of the package are parsed with the configured parser and cached. Edits to them are noticed through their
+modification time, and new files within ten seconds, so the rule stays correct in an editor. With `eslint --cache`, a file is
+not linted again when only the registrations changed.
+
 ## E2E test best practices
 
 The recommended e2e configuration also enables these rules for files under `e2e/`:

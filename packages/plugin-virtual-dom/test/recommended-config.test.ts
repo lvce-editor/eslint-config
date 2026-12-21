@@ -286,3 +286,18 @@ void test('requires event listener commands to exist in the command map in the r
     equal(messages[0].ruleId, 'virtual-dom/valid-event-listener-command')
   }
 })
+
+void test('requires attached event listeners to be registered in the recommended preset', () => {
+  const cwd = fileURLToPath(new URL('../fixtures/require-registered-event-listener/javascript', import.meta.url))
+  const filename = fileURLToPath(new URL('../fixtures/require-registered-event-listener/javascript/src/parts/GetDom/GetDom.js', import.meta.url))
+  const code = `import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.js'
+export const getCloseButtonDom = (label) => ({ childCount: 0, name: label, onClick: DomEventListenerFunctions.HandleClose, type: VirtualDomElements.Button })`
+  const linter = new Linter({ cwd })
+  for (const config of [recommended, strict]) {
+    const messages = linter.verify(code, config, { filename })
+    equal(
+      messages.filter((message: { readonly ruleId: string | null }) => message.ruleId === 'virtual-dom/require-registered-event-listener').length,
+      1,
+    )
+  }
+})

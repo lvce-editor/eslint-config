@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "src/parts/GetButtonsVirtualDom/GetButtonsVirtualDom.ts:32",
+    "message": "`DomEventListenerFunctions.HandleClose` is attached to this node, but no `{ name: DomEventListenerFunctions.HandleClose, params: [...] }` event listener is registered in this package, so the event is ignored."
+  }
+]
