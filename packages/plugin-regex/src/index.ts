@@ -1,6 +1,7 @@
 import type { Linter } from 'eslint'
 import * as hoistRegex from './rules/hoist-regex.ts'
 import * as noLineStateMutation from './rules/no-line-state-mutation.ts'
+import * as requireAnchoredRegex from './rules/require-anchored-regex.ts'
 
 const plugin = {
   configs: {},
@@ -36,6 +37,7 @@ const tokenizerPlugin = {
   },
   rules: {
     'no-line-state-mutation': noLineStateMutation,
+    'require-anchored-regex': requireAnchoredRegex,
   },
 }
 
@@ -47,6 +49,7 @@ export const recommendedTokenizer: Linter.Config[] = [
     },
     rules: {
       'tokenizer/no-line-state-mutation': 'error',
+      'tokenizer/require-anchored-regex': 'error',
     },
   },
 ]

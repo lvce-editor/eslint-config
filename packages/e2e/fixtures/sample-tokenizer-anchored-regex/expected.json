@@ -1,0 +1,10 @@
+[
+  {
+    "filePath": "src/main.js:2",
+    "message": "`tokenizeLine` matches this regex against `part` and takes the token from the start of that text, but the regex is not anchored: it can match further right, and the token then gets the wrong text and length. Start the regex with `^` (or give it the sticky flag `y`)."
+  },
+  {
+    "filePath": "src/main.js:3",
+    "message": "`tokenizeLine` matches this regex against `part` and takes the token from the start of that text, but the regex is not anchored: it can match further right, and the token then gets the wrong text and length. Start the regex with `^` (or give it the sticky flag `y`)."
+  }
+]
