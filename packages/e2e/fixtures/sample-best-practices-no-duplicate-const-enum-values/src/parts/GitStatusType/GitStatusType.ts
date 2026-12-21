@@ -1,0 +1,5 @@
+export const IndexModified = 'M'
+export const Modified = 'M'
+export const IndexAdded = 'A'
+export const IndexDeleted = 'D'
+export const Deleted = 'D'

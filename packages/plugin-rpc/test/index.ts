@@ -1,4 +1,5 @@
 import './no-discarded-viewlet-commands.test.ts'
+import './no-duplicate-const-enum-values.test.ts'
 import './no-index-truthiness.test.ts'
 import './no-invoke-in-loop.test.ts'
 import './no-lazy-rpc-try-catch.test.ts'
