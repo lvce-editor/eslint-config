@@ -230,6 +230,14 @@ These rules are in the default config.
   missing `await` such as `const commands = invoke('Widget.render2', uid)` followed by `{ ...widget, commands }`. Properties
   typed as `Promise<...>` are allowed. It needs type information, so it only checks TypeScript files, and it treats `invoke`
   and `invokeAndTransfer` calls that return `any` as Promises. It suggests adding `await` in async functions.
+- `rpc/no-non-cloneable-argument` reports an argument of `X.invoke('Method', ...args)`, `X.invokeAndTransfer(...)` or
+  `ApplicationRpc.invoke(applicationId, 'Method', ...args)` whose type can never be sent: a function, a `symbol` or a
+  Promise, for example `invoke('ExtensionDetail.render2', uid, diffResult)` where `diffResult` is a missing-`await` Promise.
+  RPC arguments are sent with structured clone (`postMessage`) or JSON. Object and array literals and object literal types
+  are checked to a bounded depth, so `{ onDone: () => {} }` is reported too. It needs type information, so it only checks
+  TypeScript files. `any`, `unknown`, type parameters, unions with a cloneable member (`callback | undefined`), class
+  instances, values typed as an interface and library types (`Error`, `Map`, `MessagePort`, ...) are not reported. A Promise
+  variable that is only stored in an object literal is left to `rpc/no-unawaited-promise-binding`.
 - `rpc/no-discarded-viewlet-commands` reports renderer worker calls whose result is a list of render commands when that
   result is dropped, for example `await RendererWorker.resizeViewlet(uid, dimensions)` as a bare statement. The commands can
   include `Viewlet.commitPending`; when it is dropped, every later update of that view stays queued. Use the result, for
