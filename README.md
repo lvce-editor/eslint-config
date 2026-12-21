@@ -594,6 +594,53 @@ import * as config from '@lvce-editor/eslint-config'
 export default [...config.default, ...config.recommendedBestPracticesStrict]
 ```
 
+### Duplicate values of enum-like constants
+
+`best-practices/no-duplicate-const-enum-values` is in the default config. Enum-like values are modules of numeric constants
+that are imported as a namespace (`DiffType.RenderFocus`). `@typescript-eslint/no-duplicate-enum-values` does not apply to
+them, so nothing else reports two members with the same number:
+
+```ts
+// DiffType.ts
+export const RenderItems = 1
+export const RenderCss = 2
+export const RenderFocusContext = 4
+export const RenderFocus = 5
+export const RenderEditingIndex = 5
+```
+
+Code that compares a value with `DiffType.RenderFocus` also matches `DiffType.RenderEditingIndex`. Give every member a
+value of its own. When a second name for the same member is intended, refer to that member instead of repeating the number:
+
+```ts
+export const FocusEditor = 12
+export const FocusEditorText = FocusEditor
+```
+
+The later declaration is reported, and the message names the first member with that value. There is no autofix, because the
+rule cannot know which value is free, or whether a second name is intended.
+
+A module is checked when
+
+- every top-level statement is `export const Name = <integer>` (also `-1`, `0x10`, `1 as const` and `Name: number = 1`),
+  another name for an earlier member (`export const Name = OtherName`), or a type alias such as
+  `export type LoadingState = typeof Idle | typeof Loading`,
+- every name starts with an uppercase letter and more than half of the names have a lowercase letter, so `F16` and `ABNT_C1`
+  are members next to PascalCase names, and
+- at most a quarter of the constants repeat a value, which takes at least four constants.
+
+Not checked, because equal values are normal there:
+
+- string values, such as `IndexModified = 'M'` and `Modified = 'M'`
+- modules with any other statement, such as an import, a function or a computed value (`File + DELTA_EDITING`)
+- measurements and settings: camelCase names (`tableRowHeight = 24`), SCREAMING_SNAKE_CASE names (`MAX_WIDTH = 100`) and
+  numbers that are not integers
+- modules in which at least half of the names are names of measurements. Such a name ends in `Count`, `Delay`, `Duration`,
+  `Gap`, `Height`, `Indent`, `Interval`, `Length`, `Limit`, `Margin`, `Padding`, `Radius`, `Size`, `Threshold`, `Timeout` or
+  `Width` (`ScrollBarWidth`, `RetryDelay`), or starts with `Default`, `Max`, `Maximum`, `Min` or `Minimum` (`MaxItems`)
+- modules whose file name is such a name (`Height.ts`, `FontSizes.ts`) or ends in `Config`, `Constants`, `Defaults`,
+  `Dimensions`, `Metrics` or `Settings` (`ScrollBarConstants.ts`)
+
 ### Empty catch blocks
 
 `best-practices/no-unexplained-empty-catch` is part of `recommendedBestPracticesStrict` only, because most repositories

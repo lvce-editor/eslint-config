@@ -1,0 +1,10 @@
+[
+  {
+    "filePath": "src/parts/DiffType/DiffType.ts:6",
+    "message": "`RenderEditingIndex` has the same value as `RenderFocus` (5), so the two cannot be told apart. Give `RenderEditingIndex` a value of its own, or write `export const RenderEditingIndex = RenderFocus` when it is meant to be another name for `RenderFocus`."
+  },
+  {
+    "filePath": "src/parts/UpdateStateType/UpdateStateType.ts:4",
+    "message": "`CheckingForUpdates` has the same value as `Disabled` (3), so the two cannot be told apart. Give `CheckingForUpdates` a value of its own, or write `export const CheckingForUpdates = Disabled` when it is meant to be another name for `Disabled`."
+  }
+]

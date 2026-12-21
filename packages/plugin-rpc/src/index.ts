@@ -1,5 +1,6 @@
 import type { Linter } from 'eslint'
 import * as noDiscardedViewletCommands from './rules/no-discarded-viewlet-commands.ts'
+import * as noDuplicateConstEnumValues from './rules/no-duplicate-const-enum-values.ts'
 import * as noIndexTruthiness from './rules/no-index-truthiness.ts'
 import * as noInvokeInLoop from './rules/no-invoke-in-loop.ts'
 import * as noLazyRpcTryCatch from './rules/no-lazy-rpc-try-catch.ts'
@@ -88,6 +89,7 @@ const bestPracticesPlugin = {
     version: '0.0.1',
   },
   rules: {
+    'no-duplicate-const-enum-values': noDuplicateConstEnumValues,
     'no-index-truthiness': noIndexTruthiness,
     'no-unexplained-empty-catch': noUnexplainedEmptyCatch,
   },
@@ -101,6 +103,7 @@ export const recommendedBestPractices: Linter.Config[] = [
       'best-practices': bestPracticesPlugin,
     },
     rules: {
+      'best-practices/no-duplicate-const-enum-values': 'error',
       'best-practices/no-index-truthiness': 'error',
     },
   },
