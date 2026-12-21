@@ -123,7 +123,7 @@ const unknownFacts: ModuleFacts = {
 
 const caches = new WeakMap<object, Cache>()
 
-const sourceRoots = new Map<string, string | undefined>()
+const sourceRoots = new Map<string, string>()
 
 const isAstNode = (value: unknown): value is AstNode => {
   return typeof value === 'object' && value !== null && 'type' in value && typeof value.type === 'string'
@@ -467,29 +467,30 @@ const isFile = (path: string): boolean => {
 // Registrations are looked up in the `src` directory of the package: the nearest `src` ancestor, or else the `src` directory next to the nearest package.json.
 const findSourceRoot = (filename: string): string | undefined => {
   const start = dirname(filename)
-  if (sourceRoots.has(start)) {
-    return sourceRoots.get(start)
+  const known = sourceRoots.get(start)
+  if (known !== undefined) {
+    return known
   }
-  let root: string | undefined
   let directory = start
   for (;;) {
     if (basename(directory) === 'src') {
-      root = directory
       break
     }
     if (isFile(join(directory, 'package.json'))) {
-      const source = join(directory, 'src')
-      root = isDirectory(source) ? source : undefined
+      directory = join(directory, 'src')
       break
     }
     const parent = dirname(directory)
     if (parent === directory) {
-      break
+      return undefined
     }
     directory = parent
   }
-  sourceRoots.set(start, root)
-  return root
+  if (!isDirectory(directory)) {
+    return undefined
+  }
+  sourceRoots.set(start, directory)
+  return directory
 }
 
 const readDirectory = (directory: string): readonly Dirent[] => {
