@@ -152,6 +152,33 @@ export const handleClick = async (context: AsyncCommandContext<State>): Promise<
 `loadContent` and non-exported helpers in the same module are not checked, because they run before the view is visible.
 Change the list with the `ignoreFunctions` option.
 
+## View state typed as `any`
+
+`virtual-dom/no-any-state` is in `recommendedVirtualDomStrict`. It reports function parameters named `state`, `oldState`,
+`newState`, `prevState`, `editor`, `oldEditor`, `newEditor` or `savedState` whose type annotation is `any` (also
+`Readonly<any>` and unions with `any`). With `state: any`, neither the compiler nor the other view state rules can check
+anything the function does with the state. It also applies when `@typescript-eslint/no-explicit-any` is turned off.
+
+```ts
+// Reported
+export const focusNext = (state: any): any => {
+  return { ...state, focusedIndex: state.focusedIndex + 1 }
+}
+
+// OK
+export const focusNext = (state: ExplorerState): ExplorerState => {
+  return { ...state, focusedIndex: state.focusedIndex + 1 }
+}
+```
+
+`savedState` is persisted data that an older version or a different view may have written, so the rule asks for `unknown`
+plus narrowing instead and offers that change as an editor suggestion. There is no auto-fix.
+
+Only parameters of functions with a body are checked: variables, properties, function types and interface methods are not
+reported, and neither are inline callbacks such as `editors.map((editor: any) => ...)`, where the name refers to a list
+item. The rule is off in test files. It is not part of `recommendedVirtualDom`, because a codebase that already uses
+`editor: any` throughout would get hundreds of reports.
+
 ## Diff result in `render2`
 
 `virtual-dom/no-stale-render2-diff` (in `recommendedVirtualDom`) reports a `render2` function that marks the view state
@@ -451,26 +478,27 @@ not reported, and neither are handles passed to an imported module, which may cl
 
 ## GitHub Actions, tsconfig, .nvmrc and virtual-dom rules
 
-| Rule                                               | Preset                  | Enforces                                                                                                                                                                                                   |
-| -------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `github-actions/cache-key-includes-arch`           | `recommendedActions`    | `node_modules` cache keys include `${{ runner.arch }}`, because `runner.os` is the same on x64 and arm runners. Auto-fix.                                                                                  |
-| `github-actions/upload-artifact-if-no-files-found` | `recommendedActions`    | `actions/upload-artifact` sets `if-no-files-found: error`, so a wrong path fails instead of warning. Auto-fix.                                                                                             |
-| `github-actions/no-deprecated-actions`             | `recommendedActions`    | No archived actions such as `actions/upload-release-asset`. Extend the list with the `deprecated` option.                                                                                                  |
-| `tsconfig/no-fallthrough-cases-in-switch`          | `recommendedTsconfig`   | `noFallthroughCasesInSwitch: true`.                                                                                                                                                                        |
-| `tsconfig/lib-replacement`                         | `recommendedTsconfig`   | `libReplacement: false`, so TypeScript doesn't look up `@typescript/lib-*` packages.                                                                                                                       |
-| `tsconfig/consistent-option-casing`                | `recommendedTsconfig`   | Lowercase values for `target`, `module`, `moduleResolution`, `lib` and similar options, as `tsc --init` writes them. Auto-fix.                                                                             |
-| `tsconfig/no-unchecked-indexed-access`             | off, opt in             | `noUncheckedIndexedAccess: true`. Off by default because adopting it usually needs many code changes.                                                                                                      |
-| `nvmrc/format`                                     | `recommendedNvmrc`      | `.nvmrc` contains only the version, such as `26.12.1`, without a `v` prefix. Auto-fix.                                                                                                                     |
-| `nvmrc/engines-match-nvmrc`                        | `recommendedNvmrc`      | The nearest `.nvmrc` version satisfies `package.json` `engines.node`, and the range doesn't allow Node.js older than `minimumVersion` (default `20.0.0`).                                                  |
-| `virtual-dom/no-element-helper` (extended)         | `recommendedVirtualDom` | No tree helpers that take a `VirtualDomElements.*` type: `element(...)`, and local `node(...)` / `Dom.node(...)` helpers. Build flat node arrays instead.                                                  |
-| `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom` | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files.                                               |
-| `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom` | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.                                                 |
-| `virtual-dom/no-conditional-aria-attribute`        | `recommendedVirtualDom` | No `aria*` props inside conditional spreads (`...(disabled && { ariaDisabled: true })`): the renderer cannot remove them again. Always set the value instead.                                              |
-| `virtual-dom/no-autofocus`                         | `recommendedVirtualDom` | No `autofocus` / `autoFocus` on virtual-dom nodes, also in a conditional spread. Chromium blocks it once an element has focus. Use focus commands.                                                         |
-| `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom` | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.                                                         |
-| `virtual-dom/states-import-matches-module`         | `recommendedVirtualDom` | `import * as FindWidgetStates from '../CompletionStates/CompletionStates.ts'` must use the alias `CompletionStates`. Autofixable. `suffixes` option.                                                       |
-| `virtual-dom/no-stale-render2-diff`                | `recommendedVirtualDom` | No `States.set(uid, newState, newState)` in `render2` while rendering only the `diffResult` of the caller. Merge it with `Diff2.diff2(uid)` or recompute the diff.                                         |
-| `virtual-dom/no-unescaped-uid-in-class-name`       | `recommendedVirtualDom` | No raw `uid` / `*Uid` in a class selector such as `.Search-${uid}`, or in a `className` variable / `get...ClassName` result. View uids can be fractional, which breaks the selector. Escape the uid first. |
+| Rule                                               | Preset                        | Enforces                                                                                                                                                                                                            |
+| -------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `github-actions/cache-key-includes-arch`           | `recommendedActions`          | `node_modules` cache keys include `${{ runner.arch }}`, because `runner.os` is the same on x64 and arm runners. Auto-fix.                                                                                           |
+| `github-actions/upload-artifact-if-no-files-found` | `recommendedActions`          | `actions/upload-artifact` sets `if-no-files-found: error`, so a wrong path fails instead of warning. Auto-fix.                                                                                                      |
+| `github-actions/no-deprecated-actions`             | `recommendedActions`          | No archived actions such as `actions/upload-release-asset`. Extend the list with the `deprecated` option.                                                                                                           |
+| `tsconfig/no-fallthrough-cases-in-switch`          | `recommendedTsconfig`         | `noFallthroughCasesInSwitch: true`.                                                                                                                                                                                 |
+| `tsconfig/lib-replacement`                         | `recommendedTsconfig`         | `libReplacement: false`, so TypeScript doesn't look up `@typescript/lib-*` packages.                                                                                                                                |
+| `tsconfig/consistent-option-casing`                | `recommendedTsconfig`         | Lowercase values for `target`, `module`, `moduleResolution`, `lib` and similar options, as `tsc --init` writes them. Auto-fix.                                                                                      |
+| `tsconfig/no-unchecked-indexed-access`             | off, opt in                   | `noUncheckedIndexedAccess: true`. Off by default because adopting it usually needs many code changes.                                                                                                               |
+| `nvmrc/format`                                     | `recommendedNvmrc`            | `.nvmrc` contains only the version, such as `26.12.1`, without a `v` prefix. Auto-fix.                                                                                                                              |
+| `nvmrc/engines-match-nvmrc`                        | `recommendedNvmrc`            | The nearest `.nvmrc` version satisfies `package.json` `engines.node`, and the range doesn't allow Node.js older than `minimumVersion` (default `20.0.0`).                                                           |
+| `virtual-dom/no-element-helper` (extended)         | `recommendedVirtualDom`       | No tree helpers that take a `VirtualDomElements.*` type: `element(...)`, and local `node(...)` / `Dom.node(...)` helpers. Build flat node arrays instead.                                                           |
+| `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom`       | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files.                                                        |
+| `virtual-dom/no-nondeterministic-render`           | `recommendedVirtualDom`       | No `Date.now()`, `new Date()`, `Math.random()`, `performance.now()` or `crypto.randomUUID()` in functions that build virtual-dom nodes. Off in test files.                                                          |
+| `virtual-dom/no-conditional-aria-attribute`        | `recommendedVirtualDom`       | No `aria*` props inside conditional spreads (`...(disabled && { ariaDisabled: true })`): the renderer cannot remove them again. Always set the value instead.                                                       |
+| `virtual-dom/no-autofocus`                         | `recommendedVirtualDom`       | No `autofocus` / `autoFocus` on virtual-dom nodes, also in a conditional spread. Chromium blocks it once an element has focus. Use focus commands.                                                                  |
+| `virtual-dom/no-state-mutation`                    | `recommendedVirtualDom`       | No assignment, `++`/`--`, `delete`, `push`/`sort`/`splice`... or `Object.assign` on view state params. Old and new state must differ to re-render.                                                                  |
+| `virtual-dom/states-import-matches-module`         | `recommendedVirtualDom`       | `import * as FindWidgetStates from '../CompletionStates/CompletionStates.ts'` must use the alias `CompletionStates`. Autofixable. `suffixes` option.                                                                |
+| `virtual-dom/no-stale-render2-diff`                | `recommendedVirtualDom`       | No `States.set(uid, newState, newState)` in `render2` while rendering only the `diffResult` of the caller. Merge it with `Diff2.diff2(uid)` or recompute the diff.                                                  |
+| `virtual-dom/no-any-state`                         | `recommendedVirtualDomStrict` | No `any` type on `state`, `oldState`, `newState`, `prevState`, `editor`, `oldEditor`, `newEditor` or `savedState` function parameters. Use the view's state type, or `unknown` for `savedState`. Off in test files. |
+| `virtual-dom/no-unescaped-uid-in-class-name`       | `recommendedVirtualDom`       | No raw `uid` / `*Uid` in a class selector such as `.Search-${uid}`, or in a `className` variable / `get...ClassName` result. View uids can be fractional, which breaks the selector. Escape the uid first.          |
 
 To opt in to `noUncheckedIndexedAccess`:
 
