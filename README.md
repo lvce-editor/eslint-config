@@ -581,6 +581,52 @@ variable is reported once, where it reads the line state. Spreading, `slice()`, 
 `structuredClone` create copies and are not reported, and neither is a line state value that is only read or returned
 unchanged. Values passed to another function are not followed.
 
+## Tokenizer regexes
+
+`tokenizer/require-anchored-regex` is part of the shared configuration and of `recommendedTokenizer` as well. A tokenizer
+matches its regexes against the rest of the line and expects the token at the start of that text:
+
+```js
+const part = line.slice(index)
+if ((next = part.match(RE_VARIABLE_NAME))) {
+  token = TokenType.VariableName
+} else if ((next = part.match(RE_NUMERIC_OCTAL))) {
+  token = TokenType.Numeric
+}
+const tokenLength = next[0].length
+index += tokenLength
+tokens.push(token, tokenLength)
+```
+
+A regex that does not start with `^` also matches further right. The tokenizer does not notice that: it emits a token of
+`next[0].length` characters at the current position, with the wrong text and the wrong length.
+
+```js
+const RE_NUMERIC_OCTAL = /0(?:o|O)?[0-7][0-7_]*(n)?\b/
+```
+
+With this regex `café = 0o755` becomes the variable name `caf`, the number `é = 0` (the regex found `0o755` four characters
+further right) and the variable name `o755`. Anchor the regex:
+
+```js
+const RE_NUMERIC_OCTAL = /^0(?:o|O)?[0-7][0-7_]*(n)?\b/
+```
+
+The rule checks `text.match(regex)` and `regex.exec(text)` inside a function named `tokenizeLine`, when the regex is a regex
+literal or a `const` that is initialized with one. A regex is anchored when every top-level alternative starts with `^`
+(`/^(?:a|b)/` and `/(?:^a|^b)/` are anchored, `/^a|b/` is not) or when it has the sticky flag `y`. The `m` flag makes no
+difference, because a tokenizer gets a single line. Not checked are regexes with the `g` flag, which are used to find every
+match, other methods such as `test`, `search` and `matchAll`, imported regexes and `new RegExp(...)`, and code outside
+`tokenizeLine`.
+
+Patterns that can only match at the start anyway, such as `/.*/s` or `/.*(?=""")/s`, are reported too. The `^` costs nothing
+there, it makes the rule that every token starts at the current position visible, and whether a pattern is safe without it is
+easy to get wrong: `/./u` skips a line separator (U+2028) and matches the character after it.
+
+Every regex is reported once, where it is defined. There is no automatic fix, because anchoring a regex changes which branch
+of the tokenizer matches, and with it the tokens. The suggestion inserts the `^`, and wraps the pattern in `(?:...)` when it
+has several alternatives.
+
 ## Best practices
 
 The `best-practices` rules are general-purpose rules that are not specific to RPC, the virtual DOM or e2e tests. They ship in
