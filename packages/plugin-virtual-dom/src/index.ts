@@ -4,6 +4,7 @@ import * as accessibleControlName from './rules/accessible-control-name.ts'
 import * as clickableDivNeedsRole from './rules/clickable-div-needs-role.ts'
 import * as hoistClassNames from './rules/hoist-class-names.ts'
 import * as hoistStaticNodes from './rules/hoist-static-nodes.ts'
+import * as noAnyState from './rules/no-any-state.ts'
 import * as noAutofocus from './rules/no-autofocus.ts'
 import * as noConditionalAriaAttribute from './rules/no-conditional-aria-attribute.ts'
 import * as noConditionalSpread from './rules/no-conditional-spread.ts'
@@ -59,6 +60,7 @@ const plugin = {
     'clickable-div-needs-role': clickableDivNeedsRole,
     'hoist-class-names': hoistClassNames,
     'hoist-static-nodes': hoistStaticNodes,
+    'no-any-state': noAnyState,
     'no-autofocus': noAutofocus,
     'no-conditional-aria-attribute': noConditionalAriaAttribute,
     'no-conditional-spread': noConditionalSpread,
@@ -184,6 +186,7 @@ export const strict: Linter.Config[] = [
     files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
     rules: {
       'virtual-dom/accessible-control-name': 'error',
+      'virtual-dom/no-any-state': 'error',
       'virtual-dom/no-nullish-attribute-values': 'error',
       'virtual-dom/no-positive-tab-index': 'error',
       'virtual-dom/no-unremoved-listener': 'error',
@@ -198,6 +201,7 @@ export const strict: Linter.Config[] = [
   {
     files: ['**/test/**/*.{js,mjs,cjs,ts,mts,cts}', '**/tests/**/*.{js,mjs,cjs,ts,mts,cts}', '**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts}'],
     rules: {
+      'virtual-dom/no-any-state': 'off',
       'virtual-dom/prefer-class-name-constants': 'off',
     },
   },

@@ -1,6 +1,7 @@
 import { Linter } from 'eslint'
 import { deepEqual, equal } from 'node:assert/strict'
 import { test } from 'node:test'
+import tseslint from 'typescript-eslint'
 import recommended, { strict } from '../src/index.ts'
 
 void test('disables static node hoisting in test files', () => {
@@ -228,6 +229,21 @@ void test('disallows raw view uids in class selectors in the recommended preset'
   const messages = linter.verify(code, recommended, { filename: 'src/getCss.js' })
   equal(messages.length, 1)
   equal(messages[0].ruleId, 'virtual-dom/no-unescaped-uid-in-class-name')
+})
+
+void test('disallows any-typed state parameters only in the strict preset, outside of test files', () => {
+  const code = `export const focusNext = (state: any) => ({ ...state, focused: true })`
+  const typescript = { files: ['**/*.ts'], languageOptions: { parser: tseslint.parser } }
+  const linter = new Linter()
+  const recommendedMessages = linter.verify(code, [...recommended, typescript], { filename: 'src/focusNext.ts' })
+  deepEqual(recommendedMessages, [])
+
+  const strictMessages = linter.verify(code, [...strict, typescript], { filename: 'src/focusNext.ts' })
+  equal(strictMessages.length, 1)
+  equal(strictMessages[0].ruleId, 'virtual-dom/no-any-state')
+
+  const testMessages = linter.verify(code, [...strict, typescript], { filename: 'test/focusNext.test.ts' })
+  deepEqual(testMessages, [])
 })
 
 void test('disallows discarded state results in source files of the recommended preset', () => {

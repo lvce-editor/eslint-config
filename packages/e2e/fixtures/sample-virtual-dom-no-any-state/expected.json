@@ -1,0 +1,18 @@
+[
+  {
+    "filePath": "src/main.ts:10",
+    "message": "`state: any` turns off type checking for every use of the view state in this function. Use the view's state type instead."
+  },
+  {
+    "filePath": "src/main.ts:18",
+    "message": "`oldState: any` turns off type checking for every use of the view state in this function. Use the view's state type instead."
+  },
+  {
+    "filePath": "src/main.ts:18",
+    "message": "`newState: any` turns off type checking for every use of the view state in this function. Use the view's state type instead."
+  },
+  {
+    "filePath": "src/main.ts:22",
+    "message": "`savedState: any` turns off type checking for persisted data, which is untrusted. Type it as `unknown` and narrow it before reading from it."
+  }
+]
