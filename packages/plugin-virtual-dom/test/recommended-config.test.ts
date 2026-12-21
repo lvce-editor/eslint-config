@@ -1,6 +1,7 @@
 import { Linter } from 'eslint'
 import { deepEqual, equal } from 'node:assert/strict'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import tseslint from 'typescript-eslint'
 import recommended, { strict } from '../src/index.ts'
 
@@ -259,5 +260,17 @@ void test('disallows discarded state results in source files of the recommended 
       ['**/*.{js,mjs,cjs,ts,mts,cts}', 'error'],
       ['**/test/**/*.{js,mjs,cjs,ts,mts,cts}', 'off'],
     ])
+  }
+})
+
+void test('requires keybinding commands to exist in the command map in the recommended preset', () => {
+  const code = `export const getKeyBindings = () => [{ command: 'Source Control.focusFirst', key: KeyCode.Home }]`
+  const filename = fileURLToPath(new URL('../fixtures/command-map/view/src/parts/GetKeyBindings/GetKeyBindings.js', import.meta.url))
+  // Config file patterns are matched relative to the working directory of the linter.
+  const linter = new Linter({ cwd: fileURLToPath(new URL('../fixtures/command-map/view/', import.meta.url)) })
+  for (const config of [recommended, strict]) {
+    const messages = linter.verify(code, config, { filename })
+    equal(messages.length, 1)
+    equal(messages[0].ruleId, 'virtual-dom/valid-keybinding-command')
   }
 })

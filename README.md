@@ -519,6 +519,35 @@ recommended set:
 opened and closed view would otherwise leak its entry. Exported collections and collections passed to a function are not
 reported, because another module may clean them up.
 
+## Command references
+
+`virtual-dom/valid-keybinding-command` is in `recommendedVirtualDom`. The `command` of a keybinding is a string that nothing
+else checks, so a typo or a removed command leaves a key that does nothing. For every object with a `key` and a string
+`command`, the rule reads the `commandMap` of the package (`src/parts/CommandMap/CommandMap.ts`, looked up from the linted
+file up to the package root) and reports a command that is not in it:
+
+```ts
+// src/parts/CommandMap/CommandMap.ts
+export const commandMap = {
+  'RunAndDebug.focusNext': WrapCommand.wrapCommand(focusNext),
+}
+
+// src/parts/GetKeyBindings/GetKeyBindings.ts
+export const getKeyBindings = () => [
+  { command: 'Run And Debug.focusNext', key: KeyCode.DownArrow },
+  { command: 'Run And Debug.focusFirst', key: KeyCode.Home }, // reported
+]
+```
+
+The prefix of a keybinding is the view id, which can be spelled differently than the command map prefix. Prefixes are
+compared without spaces and case, and a command is accepted when the command map has it under any prefix. Commands with a
+prefix that the command map does not use, such as `Editor.executeWidgetCommand` in a widget worker, belong to another worker
+and are not checked, and neither are `focus` and `hotReload`, which the renderer worker adds to a view itself. When a command
+is at most two edits away from an existing one, the message names it and a suggestion replaces it.
+
+Nothing is reported when the package has no command map, or when its keys are not known statically: a spread of an imported
+object, a computed key, or keys added after the declaration. A spread of an object literal of the same file is followed.
+
 ## Tokenizer line state
 
 `tokenizer/no-line-state-mutation` is part of the shared configuration, so `language-basics-*` extensions get it from
