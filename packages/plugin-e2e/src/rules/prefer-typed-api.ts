@@ -1,6 +1,7 @@
 import type { Rule, Scope, SourceCode } from 'eslint'
 import type * as ESTree from 'estree'
 import { getStaticString, isFunctionNode, type FunctionNode } from './ast.ts'
+import { isMissingFromInstalledApi, type TypeServices } from './installed-test-api.ts'
 import { testApiMethods, type TestApiMethod } from './test-api-methods.ts'
 
 export const meta: Rule.RuleMetaData = {
@@ -174,6 +175,7 @@ interface Plan {
 
 export const create = (context: Rule.RuleContext): Rule.RuleListener => {
   const { sourceCode } = context
+  const services: TypeServices | undefined = sourceCode.parserServices
   const candidates: Candidate[] = []
 
   const report = (candidate: Candidate, fixable: boolean, patternChange?: PatternReplacement): void => {
@@ -266,9 +268,18 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
       const commandId = getStaticString(node.arguments[0])
       const method = getTestApiMethod(commandId)
       const args = node.arguments.slice(1)
-      if (method && commandId !== undefined && isArgumentCountCompatible(args, method) && (method.returnsResult || !isResultUsed(node))) {
-        candidates.push({ args, commandId, method, node })
+      if (!method || commandId === undefined || !isArgumentCountCompatible(args, method)) {
+        return
       }
+      const resultUsed = isResultUsed(node)
+      if (resultUsed && !method.returnsResult) {
+        return
+      }
+      // A project that pins an older test API version may not have the method that the table lists.
+      if (isMissingFromInstalledApi(services, { command: node.callee.object, method, node, resultUsed })) {
+        return
+      }
+      candidates.push({ args, commandId, method, node })
     },
     'Program:exit'(): void {
       const plansByPattern = new Map<ESTree.ObjectPattern, Plan[]>()

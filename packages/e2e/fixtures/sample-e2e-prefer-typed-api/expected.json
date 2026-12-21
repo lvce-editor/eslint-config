@@ -1,0 +1,6 @@
+[
+  {
+    "filePath": "e2e/main.ts:5",
+    "message": "Use `Explorer.focusIndex(...)` instead of `Command.execute('Explorer.focusIndex')`."
+  }
+]
