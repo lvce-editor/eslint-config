@@ -182,3 +182,11 @@ void test('disallows view state mutation in the recommended preset', () => {
   equal(messages.length, 1)
   equal(messages[0].ruleId, 'virtual-dom/no-state-mutation')
 })
+
+void test('disallows raw view uids in class selectors in the recommended preset', () => {
+  const code = 'export const getCss = (uid, height) => `.Search-${uid} .SearchHeader { height: ${height}px; }`'
+  const linter = new Linter()
+  const messages = linter.verify(code, recommended, { filename: 'src/getCss.js' })
+  equal(messages.length, 1)
+  equal(messages[0].ruleId, 'virtual-dom/no-unescaped-uid-in-class-name')
+})
