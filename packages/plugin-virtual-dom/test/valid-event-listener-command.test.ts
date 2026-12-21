@@ -8,6 +8,8 @@ const getFilename = (fixture: string, path = 'src/parts/RenderEventListeners/Ren
 
 const filename = getFilename('view')
 
+const widgetFilename = getFilename('widget', 'src/parts/GetEventListeners/GetEventListeners.ts')
+
 const ruleTester = new RuleTester({
   languageOptions: {
     ecmaVersion: 'latest',
@@ -94,10 +96,10 @@ export const renderEventListeners = () => {
       filename,
     },
     {
-      code: `export const listeners = [{ name: 'handleInput', params: ['Editor.handleInput'] }]`,
+      code: `export const listeners = [{ name: 'handleInput', params: ['SourceControl.handleInput'] }]`,
       errors: [
         {
-          data: { command: 'Editor.handleInput' },
+          data: { command: 'SourceControl.handleInput' },
           messageId: 'unknownCommand',
         },
       ],
@@ -121,6 +123,60 @@ export const renderEventListeners = () => {
         },
       ],
       filename: getFilename('spread-local'),
+    },
+    {
+      // the editor forwards the third parameter to the worker of the widget
+      code: `
+export const getEventListeners = (uid, widgetId) => {
+  return [
+    {
+      name: DomEventListenerFunctions.HandleInput,
+      params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleInput', 0, widgetId, EventExpression.TargetValue],
+    },
+    {
+      name: DomEventListenerFunctions.HandleClickReplace,
+      params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleClickReplace', 0, widgetId],
+    },
+  ]
+}
+`,
+      errors: [
+        {
+          column: 54,
+          data: { command: 'FindWidget.handleClickReplace' },
+          endColumn: 85,
+          line: 10,
+          messageId: 'unknownCommand',
+        },
+      ],
+      filename: widgetFilename,
+    },
+    {
+      code: `export const listeners = [{ name: 'handleFocus', params: ["executeWidgetCommand", "FindWidget", "FindWidget.handleFocused", 0, widgetId] }]`,
+      errors: [
+        {
+          data: { command: 'FindWidget.handleFocused', suggestion: 'FindWidget.handleFocus' },
+          messageId: 'unknownCommandWithSuggestion',
+          suggestions: [
+            {
+              data: { suggestion: 'FindWidget.handleFocus' },
+              messageId: 'replaceCommand',
+              output: `export const listeners = [{ name: 'handleFocus', params: ["executeWidgetCommand", "FindWidget", "FindWidget.handleFocus", 0, widgetId] }]`,
+            },
+          ],
+        },
+      ],
+      filename: widgetFilename,
+    },
+    {
+      code: `export const listeners = [{ name: 'handleBlur', params: ['executeWidgetCommand', 'SourceControl', 'SourceControl.handleBlur', 0, widgetId] }]`,
+      errors: [
+        {
+          data: { command: 'SourceControl.handleBlur' },
+          messageId: 'unknownCommand',
+        },
+      ],
+      filename,
     },
   ],
   valid: [
@@ -154,6 +210,36 @@ export const renderEventListeners = () => {
     {
       code: `export const listeners = [{ name: 'handleClick', params: ['event.clientX'] }, { name: 'handleBlur', params: [''] }]`,
       filename,
+    },
+    {
+      // commands of another view
+      code: `export const listeners = [{ name: 'handleInput', params: ['Editor.handleInput'] }, { name: 'handleBlur', params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleBlur', 0, widgetId] }]`,
+      filename,
+    },
+    {
+      code: `
+export const getEventListeners = (uid, widgetId) => {
+  return [
+    { name: DomEventListenerFunctions.HandleInput, params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleInput', 0, widgetId, 'event.target.value'] },
+    { name: DomEventListenerFunctions.HandleFocus, params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleFocus', 0, widgetId] },
+  ]
+}
+`,
+      filename: widgetFilename,
+    },
+    {
+      // a widget is part of the editor, so its other listeners run editor commands
+      code: `export const listeners = [{ name: 'handleClick', params: ['handleSourceActionClick', 'event.target.dataset.name'] }, { name: 'handleWheel', params: ['EditorCompletion.handleWheel'] }]`,
+      filename: widgetFilename,
+    },
+    {
+      // a widget of another worker
+      code: `export const listeners = [{ name: 'handlePointerDown', params: ['executeWidgetCommand', 'ColorPicker', 'ColorPicker.handleSliderPointerDown', uid, widgetId] }]`,
+      filename: widgetFilename,
+    },
+    {
+      code: `export const listeners = [{ name: 'handleInput', params: ['executeWidgetCommand', name, method, 0, widgetId] }, { name: 'handleBlur', params: ['executeWidgetCommand'] }]`,
+      filename: widgetFilename,
     },
     {
       code: `export const listeners = [{ name: 'handleClick', params: [commandId, 'handleFocus'] }, { name: 'handleBlur', params }]`,

@@ -1,7 +1,7 @@
 import type { Rule } from 'eslint'
 import type * as ESTree from 'estree'
-import { getProperty, isArrayExpressionNode, isObjectExpressionNode, isStringLiteral } from './ast.ts'
-import { type CommandMap, getClosestMatch, getCommandMap, hasMethod } from './command-map.ts'
+import { getProperty, isArrayExpressionNode, isObjectExpressionNode, isStringLiteral, type LiteralNode } from './ast.ts'
+import { type CommandMap, getClosestMatch, getCommandMap, hasMethod, normalizePrefix, splitCommand } from './command-map.ts'
 
 export const meta: Rule.RuleMetaData = {
   docs: {
@@ -20,7 +20,17 @@ export const meta: Rule.RuleMetaData = {
 // Parameters such as `event.clientX` are read from the event, they are not commands.
 const eventExpressionPrefix = 'event.'
 
+// A view returns its event listeners from this command. The renderer then sends the events of the view back to it.
+const renderEventListenersMethod = 'renderEventListeners'
+
+// Editor command that forwards an event to the worker of an editor widget:
+// `['executeWidgetCommand', 'FindWidget', 'FindWidget.handleInput', ...]`
+const widgetCommand = 'executeWidgetCommand'
+
+const widgetCommandIndex = 2
+
 export const create = (context: Rule.RuleContext): Rule.RuleListener => {
+  type StringLiteralNode = LiteralNode & { value: string }
   let commandMap: CommandMap | undefined
   let commandMapLoaded = false
   // The command map is only read from disk once the file turns out to contain an event listener.
@@ -30,6 +40,60 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
       commandMapLoaded = true
     }
     return commandMap
+  }
+  const report = (node: StringLiteralNode, candidates: ReadonlySet<string>): void => {
+    const command = node.value
+    const suggestion = getClosestMatch(command, candidates)
+    if (suggestion === undefined) {
+      context.report({
+        data: { command },
+        messageId: 'unknownCommand',
+        node,
+      })
+      return
+    }
+    const raw = context.sourceCode.getText(node)
+    // Only the text between the quotes is replaced, so the quotes stay as written.
+    const canReplace = raw.slice(1, -1) === command
+    context.report({
+      data: { command, suggestion },
+      messageId: 'unknownCommandWithSuggestion',
+      node,
+      suggest: canReplace
+        ? [
+            {
+              data: { suggestion },
+              fix: (fixer): Rule.Fix => fixer.replaceText(node, `${raw.slice(0, 1)}${suggestion}${raw.slice(-1)}`),
+              messageId: 'replaceCommand',
+            },
+          ]
+        : [],
+    })
+  }
+  // A command with a prefix is looked up as it is. Other packages own the commands of other prefixes.
+  const checkFullCommand = (node: StringLiteralNode, packageCommandMap: CommandMap): void => {
+    const split = splitCommand(node.value)
+    if (!split || !packageCommandMap.prefixes.has(normalizePrefix(split.prefix)) || packageCommandMap.commands.has(node.value)) {
+      return
+    }
+    report(node, packageCommandMap.commands)
+  }
+  const checkCommand = (node: StringLiteralNode, packageCommandMap: CommandMap): void => {
+    const command = node.value
+    // The renderer sends `Viewlet.executeViewletCommand(uid, ...params)` to the view that owns the element. Without
+    // a `renderEventListeners` command the package is not such a view: its elements are part of another view, for
+    // example an editor widget, and its listeners run commands of that view.
+    if (command === '' || command.startsWith(eventExpressionPrefix) || !packageCommandMap.methods.has(renderEventListenersMethod)) {
+      return
+    }
+    if (command.includes('.')) {
+      checkFullCommand(node, packageCommandMap)
+      return
+    }
+    // The command ids of a view are the keys of its command map without their prefix.
+    if (!hasMethod(packageCommandMap, command)) {
+      report(node, packageCommandMap.methods)
+    }
   }
   return {
     ObjectExpression(node: ESTree.ObjectExpression): void {
@@ -44,47 +108,19 @@ export const create = (context: Rule.RuleContext): Rule.RuleListener => {
       if (!isStringLiteral(commandNode)) {
         return
       }
-      const command = commandNode.value
-      if (command === '' || command.startsWith(eventExpressionPrefix)) {
-        return
-      }
       const packageCommandMap = getPackageCommandMap()
       if (!packageCommandMap) {
         return
       }
-      // The renderer sends `Viewlet.executeViewletCommand(uid, ...params)`, and the first parameter is looked up in
-      // the command ids of the view: the keys of the command map without their prefix. A parameter that has a prefix
-      // itself, such as `FindWidget.handleInput`, is looked up as it is.
-      const isFullCommand = command.includes('.')
-      if (isFullCommand ? packageCommandMap.commands.has(command) : hasMethod(packageCommandMap, command)) {
+      if (commandNode.value !== widgetCommand) {
+        checkCommand(commandNode, packageCommandMap)
         return
       }
-      const suggestion = getClosestMatch(command, isFullCommand ? packageCommandMap.commands : packageCommandMap.methods)
-      if (suggestion === undefined) {
-        context.report({
-          data: { command },
-          messageId: 'unknownCommand',
-          node: commandNode,
-        })
-        return
+      // The editor runs the third parameter in the worker of the widget.
+      const widgetCommandNode = params.elements[widgetCommandIndex]
+      if (isStringLiteral(widgetCommandNode)) {
+        checkFullCommand(widgetCommandNode, packageCommandMap)
       }
-      const raw = context.sourceCode.getText(commandNode)
-      // Only the text between the quotes is replaced, so the quotes stay as written.
-      const canReplace = raw.slice(1, -1) === command
-      context.report({
-        data: { command, suggestion },
-        messageId: 'unknownCommandWithSuggestion',
-        node: commandNode,
-        suggest: canReplace
-          ? [
-              {
-                data: { suggestion },
-                fix: (fixer): Rule.Fix => fixer.replaceText(commandNode, `${raw.slice(0, 1)}${suggestion}${raw.slice(-1)}`),
-                messageId: 'replaceCommand',
-              },
-            ]
-          : [],
-      })
     },
   }
 }
