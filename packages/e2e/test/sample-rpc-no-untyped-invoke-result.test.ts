@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('sample-rpc-no-untyped-invoke-result', async () => {
   const { expected, parsed } = await runFixture('sample-rpc-no-untyped-invoke-result')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })

@@ -393,6 +393,7 @@ The recommended e2e configuration also enables these rules for files under `e2e/
 
 | Rule                                        | Enforces                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `e2e/no-imports`                            | No imports in tests, which stay self-contained, except type imports from `@lvce-editor/test-with-playwright` and helper files next to the test whose name starts with an underscore, such as `./_shared.ts`. The test runner does not run files that start with an underscore as tests, so shared setup and assertions go there.                                                                                                                   |
 | `e2e/require-name-matches-filename`         | `export const name` equals the file name without its extension, so failures point at the right file and names stay unique. Auto-fixable.                                                                                                                                                                                                                                                                                                           |
 | `e2e/no-manual-retry`                       | No polling loops (loops that `await` and then `break`, or loop until `Date.now()` reaches a deadline) and no `expect(...)` inside a `try`/`catch` whose `catch` does not rethrow. `expect(...)` already retries on its own.                                                                                                                                                                                                                        |
 | `e2e/no-sleep-command`                      | No `Command.execute('Timeout.sleep', ...)`. Like `e2e/no-timeouts`, wait for an observable condition instead.                                                                                                                                                                                                                                                                                                                                      |
@@ -468,6 +469,13 @@ The default configuration enables:
   `@ts-nocheck`. Unlike `@ts-ignore`, TypeScript reports an `@ts-expect-error` that is no longer needed.
 - `@typescript-eslint/no-explicit-any`: use a precise type, a generic, or `unknown` instead of `any`.
 
+## Unused `eslint-disable` comments
+
+The default configuration reports an `eslint-disable`, `eslint-disable-line` or `eslint-disable-next-line` comment as an
+error when the rule it names no longer reports anything there (`linterOptions.reportUnusedDisableDirectives`). ESLint
+only warns about these by default, which does not fail `eslint .`, so comments stay behind after the code or the rule
+changed and then hide the next real problem on that line. `eslint --fix` removes them.
+
 ## Unit tests
 
 The default configuration enables `unit-test/no-real-timers` for `**/*.test.ts` (also available on its own as
@@ -492,6 +500,16 @@ afterEach(() => {
 
 Single-argument `X.set(value)` calls replace the whole state and are not reported. Registries created with
 `ViewletRegistry.create()` already have a `clear` method; re-export it from the registry module to use it in tests.
+
+The default configuration also enables two `eslint-plugin-jest` rules for `**/*.test.ts` that are not part of its
+recommended set:
+
+- `jest/prefer-strict-equal`: use `toStrictEqual` instead of `toEqual`. `toEqual` ignores properties that are
+  `undefined`, treats a sparse array like one with `undefined` entries and does not compare object types, so
+  `expect({ a: 1, b: undefined }).toEqual({ a: 1 })` passes. The rule offers a suggestion but no automatic fix, because
+  a test that only passed thanks to that leniency fails after the change and has to be looked at.
+- `jest/require-to-throw-message`: pass the expected message or error to `toThrow`. A bare `toThrow()` also passes
+  when the code throws for an unrelated reason.
 
 ## View state cleanup
 

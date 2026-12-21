@@ -3,5 +3,5 @@ import { runFixture } from './util.ts'
 
 test('sample-sonarjs-array-callback-without-return', async () => {
   const { expected, parsed } = await runFixture('sample-sonarjs-array-callback-without-return')
-  expect(parsed).toEqual(expected)
+  expect(parsed).toStrictEqual(expected)
 })
