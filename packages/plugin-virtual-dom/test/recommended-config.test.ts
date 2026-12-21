@@ -271,6 +271,9 @@ export const getCloseButtonDom = (label) => ({ childCount: 0, name: label, onCli
   const linter = new Linter({ cwd })
   for (const config of [recommended, strict]) {
     const messages = linter.verify(code, config, { filename })
-    equal(messages.filter((message: { readonly ruleId: string | null }) => message.ruleId === 'virtual-dom/require-registered-event-listener').length, 1)
+    equal(
+      messages.filter((message: { readonly ruleId: string | null }) => message.ruleId === 'virtual-dom/require-registered-event-listener').length,
+      1,
+    )
   }
 })

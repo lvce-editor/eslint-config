@@ -345,7 +345,7 @@ void test('picks up changed registrations and listener ids without restarting ES
   const getReports = (listener: string): readonly (string | undefined)[] => {
     const code = `${namespaceImport}\nexport const button = { childCount: 0, onClick: DomEventListenerFunctions.${listener}, type: VirtualDomElements.Button }\n`
     const messages = linter.verify(code, config, { filename: join(workspace, 'src', 'parts', 'GetDom', 'GetDom.ts') })
-    return messages.map((message: Linter.LintMessage) => message.messageId)
+    return messages.map((message: { readonly messageId?: string }) => message.messageId)
   }
   try {
     writeSourceFile('DomEventListenerFunctions', 'export const HandleClick = 1\nexport const HandleClose = 2\n')
