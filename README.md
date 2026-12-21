@@ -188,6 +188,7 @@ These rules are in the default config.
   `commands` are command ids passed to `RendererWorker.invoke`, `methods` are `RendererWorker` methods and `functions` are
   names of other functions that return render commands, such as a local wrapper. They are matched by name only, also as a
   method of any object, so only list names that are unambiguous in the project.
+
 - `rpc/no-top-level-await-in-entry` reports top-level `await` (also `for await` and `await using`) in entry files matching
   `**/*Main.{js,mjs,ts,mts}`, such as `extensionMain.ts` or `explorerWorkerMain.ts`. With top-level `await` the entry module
   does not finish evaluating until the awaited promise settles. Move the code into an async `main` function and call it:
