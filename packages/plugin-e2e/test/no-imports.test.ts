@@ -133,7 +133,7 @@ import { execa } from 'execa'
       code: `import type * as PlaywrightTypes from '@lvce-editor/test-with-playwright'`,
     },
     {
-      code: `import { setPrompt, useMockDataAndShowClaude } from './_claude.virtual-dom-view.shared.ts'`,
+      code: `import { setPrompt, useMockDataAndShowChat } from './_chat.virtual-dom-view.shared.ts'`,
     },
     {
       code: `import { waitForState } from './_waitForState.ts'`,
@@ -167,12 +167,12 @@ import { execa } from 'execa'
 import type { Test } from '@lvce-editor/test-with-playwright'
 import {
   setPrompt,
-  useMockDataAndShowClaude,
-} from './_claude.virtual-dom-view.shared.ts'
+  useMockDataAndShowChat,
+} from './_chat.virtual-dom-view.shared.ts'
 import { waitForState } from './_waitForState.ts'
 
 export const test: Test = async ({ Command }) => {
-  await useMockDataAndShowClaude(Command)
+  await useMockDataAndShowChat(Command)
   await setPrompt(Command, 'hello')
   await waitForState(Command)
 }
