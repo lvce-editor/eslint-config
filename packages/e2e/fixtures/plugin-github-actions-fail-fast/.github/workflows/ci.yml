@@ -2,3 +2,6 @@ jobs:
   pr:
     runs-on: ubuntu-24.04
     fail-fast: test
+
+permissions:
+  contents: read

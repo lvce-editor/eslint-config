@@ -10,3 +10,6 @@ jobs:
         with:
           path: '**/node_modules'
           key: ${{ runner.os }}-${{ runner.arch }}-cacheNodeModules-${{ hashFiles('package-lock.json') }}
+
+permissions:
+  contents: read
