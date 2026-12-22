@@ -94,40 +94,24 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
       - run: npm publish --access public
         working-directory: ./.tmp/plugin-eslint-config
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
       - run: npm publish --access public
         working-directory: ./.tmp/plugin-github-actions
       - run: npm publish --access public
         working-directory: ./.tmp/plugin-tsconfig
       - run: npm publish --access public
         working-directory: ./.tmp/plugin-nvmrc
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
       - run: npm publish --access public
         working-directory: ./.tmp/plugin-regex
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
       - run: npm publish --access public
         working-directory: ./.tmp/plugin-virtual-dom
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
       - run: npm publish --access public
         working-directory: ./.tmp/plugin-e2e
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
       - run: npm publish --access public
         working-directory: ./.tmp/plugin-devcontainer
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
       - run: npm publish --access public
         working-directory: ./.tmp/plugin-rpc
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
       - run: npm publish --access public
         working-directory: ./.tmp/plugin-extension-json
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
       - run: npm publish --access public
         working-directory: ./.tmp/dist
 
