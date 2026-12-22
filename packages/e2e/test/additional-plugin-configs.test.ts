@@ -224,7 +224,7 @@ const cases = [
           '.github/workflows/actions.lock locks actions/checkout@v6, which this workflow does not use. Run `gh actions-lock --no-narrow` to update it.',
       },
       {
-        filePath: '.github/workflows/ci.yml:5',
+        filePath: '.github/workflows/ci.yml:8',
         message: 'actions/checkout@v7 is not locked in .github/workflows/actions.lock. Run `gh actions-lock --no-narrow` to update it.',
       },
     ],
