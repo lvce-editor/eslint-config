@@ -13,6 +13,7 @@ import * as needs from './rules/needs.ts'
 import * as noDeprecatedActions from './rules/no-deprecated-actions.ts'
 import * as noE2eInRelease from './rules/no-e2e-in-release.ts'
 import * as noMeasureInRelease from './rules/no-measure-in-release.ts'
+import * as noNpmToken from './rules/no-npm-token.ts'
 import * as noWorkflowWritePermissions from './rules/no-workflow-write-permissions.ts'
 import * as nodeVersionFile from './rules/node-version-file.ts'
 import * as npmRegistry from './rules/npm-registry.ts'
@@ -47,6 +48,7 @@ const plugin = {
     'no-deprecated-actions': noDeprecatedActions,
     'no-e2e-in-release': noE2eInRelease,
     'no-measure-in-release': noMeasureInRelease,
+    'no-npm-token': noNpmToken,
     'no-workflow-write-permissions': noWorkflowWritePermissions,
     'node-version-file': nodeVersionFile,
     npm: npm,
