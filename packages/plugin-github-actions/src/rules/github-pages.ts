@@ -9,7 +9,7 @@ export const meta: Rule.RuleMetaData = {
 
   messages: {
     missingGithubPagesConcurrency: 'GitHub Pages deployment requires concurrency group pages with cancel-in-progress false',
-    missingGithubPagesPermissions: 'GitHub Pages deployment requires contents read, pages write, and id-token write permissions',
+    missingGithubPagesPermissions: 'GitHub Pages deployment job requires job-level permissions with contents read, pages write, and id-token write',
   },
 
   type: 'problem',
@@ -57,6 +57,21 @@ const hasGithubPagesPermissions = (mapping: AST.YAMLMapping | undefined): boolea
   )
 }
 
+const hasSteps = (mapping: AST.YAMLMapping): boolean => {
+  return mapping.pairs.some((pair) => pair.key?.type === 'YAMLScalar' && pair.key.value === 'steps')
+}
+
+// A step belongs to the nearest enclosing mapping that declares steps, which is its job.
+const findEnclosingJob = (node: AST.YAMLNode | null): AST.YAMLMapping | undefined => {
+  if (!node) {
+    return undefined
+  }
+  if (node.type === 'YAMLMapping' && hasSteps(node)) {
+    return node
+  }
+  return findEnclosingJob(node.parent)
+}
+
 const hasGithubPagesConcurrency = (mapping: AST.YAMLMapping | undefined): boolean => {
   if (!mapping) {
     return false
@@ -70,26 +85,26 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
     return {}
   }
 
-  let deployPagesNode: AST.YAMLPair | undefined
-  let permissions: AST.YAMLMapping | undefined
+  const deployPagesNodes: AST.YAMLPair[] = []
   let concurrency: AST.YAMLMapping | undefined
 
   return {
     'Program:exit'(): void {
-      if (!deployPagesNode) {
-        return
-      }
-      if (!hasGithubPagesPermissions(permissions)) {
-        context.report({
-          messageId: 'missingGithubPagesPermissions',
-          node: deployPagesNode,
-        })
-      }
-      if (!hasGithubPagesConcurrency(concurrency)) {
-        context.report({
-          messageId: 'missingGithubPagesConcurrency',
-          node: deployPagesNode,
-        })
+      for (const deployPagesNode of deployPagesNodes) {
+        const job = findEnclosingJob(deployPagesNode.parent)
+        const jobPermissions = job ? getMappingValue(job, 'permissions') : null
+        if (!hasGithubPagesPermissions(jobPermissions?.type === 'YAMLMapping' ? jobPermissions : undefined)) {
+          context.report({
+            messageId: 'missingGithubPagesPermissions',
+            node: deployPagesNode,
+          })
+        }
+        if (!hasGithubPagesConcurrency(concurrency)) {
+          context.report({
+            messageId: 'missingGithubPagesConcurrency',
+            node: deployPagesNode,
+          })
+        }
       }
     },
 
@@ -99,7 +114,7 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
       }
 
       if (node.key.value === 'uses' && isDeployPagesAction(node.value)) {
-        deployPagesNode = node
+        deployPagesNodes.push(node)
         return
       }
 
@@ -107,9 +122,7 @@ export const create = (context: Rule.RuleContext): Record<string, (node: AST.YAM
         return
       }
 
-      if (node.key.value === 'permissions') {
-        permissions = node.value
-      } else if (node.key.value === 'concurrency') {
+      if (node.key.value === 'concurrency') {
         concurrency = node.value
       }
     },
