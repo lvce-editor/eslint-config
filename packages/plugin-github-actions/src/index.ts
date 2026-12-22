@@ -13,6 +13,7 @@ import * as needs from './rules/needs.ts'
 import * as noDeprecatedActions from './rules/no-deprecated-actions.ts'
 import * as noE2eInRelease from './rules/no-e2e-in-release.ts'
 import * as noMeasureInRelease from './rules/no-measure-in-release.ts'
+import * as noWorkflowWritePermissions from './rules/no-workflow-write-permissions.ts'
 import * as nodeVersionFile from './rules/node-version-file.ts'
 import * as npmRegistry from './rules/npm-registry.ts'
 import * as npmTaskOrder from './rules/npm-task-order.ts'
@@ -21,6 +22,7 @@ import * as on from './rules/on.ts'
 import * as permissions from './rules/permissions.ts'
 import * as pythonVersion from './rules/python-version.ts'
 import * as releaseAction from './rules/release-action.ts'
+import * as requirePermissions from './rules/require-permissions.ts'
 import * as shell from './rules/shell.ts'
 import * as timeoutMinutes from './rules/timeout-minutes.ts'
 import * as uploadArtifactIfNoFilesFound from './rules/upload-artifact-if-no-files-found.ts'
@@ -45,6 +47,7 @@ const plugin = {
     'no-deprecated-actions': noDeprecatedActions,
     'no-e2e-in-release': noE2eInRelease,
     'no-measure-in-release': noMeasureInRelease,
+    'no-workflow-write-permissions': noWorkflowWritePermissions,
     'node-version-file': nodeVersionFile,
     npm: npm,
     'npm-registry': npmRegistry,
@@ -53,6 +56,7 @@ const plugin = {
     permissions,
     'python-version': pythonVersion,
     'release-action': releaseAction,
+    'require-permissions': requirePermissions,
     shell,
     'timeout-minutes': timeoutMinutes,
     'upload-artifact-if-no-files-found': uploadArtifactIfNoFilesFound,
@@ -83,6 +87,7 @@ const recommended: Linter.Config[] = [
       'github-actions/no-deprecated-actions': 'error',
       'github-actions/no-e2e-in-release': 'error',
       'github-actions/no-measure-in-release': 'error',
+      'github-actions/no-workflow-write-permissions': 'error',
       'github-actions/node-version-file': 'error',
       'github-actions/npm': 'error',
       'github-actions/npm-registry': 'error',
@@ -91,6 +96,7 @@ const recommended: Linter.Config[] = [
       'github-actions/permissions': 'off',
       'github-actions/python-version': 'error',
       'github-actions/release-action': 'error',
+      'github-actions/require-permissions': 'error',
       'github-actions/shell': 'error',
       'github-actions/timeout-minutes': 'error',
       'github-actions/upload-artifact-if-no-files-found': 'error',
