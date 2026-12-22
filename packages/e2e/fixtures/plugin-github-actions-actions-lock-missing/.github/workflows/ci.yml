@@ -1,0 +1,8 @@
+permissions:
+  contents: read
+
+jobs:
+  pr:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
