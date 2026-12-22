@@ -1,6 +1,7 @@
 import type { Linter } from 'eslint'
 import * as parserYAML from 'yaml-eslint-parser'
 import * as actionVersions from './rules/action-versions.ts'
+import * as actionsLock from './rules/actions-lock.ts'
 import * as cacheKeyIncludesArch from './rules/cache-key-includes-arch.ts'
 import * as ciVersions from './rules/ci-versions.ts'
 import * as failFast from './rules/fail-fast.ts'
@@ -32,6 +33,7 @@ const plugin = {
   },
   rules: {
     'action-versions': actionVersions,
+    'actions-lock': actionsLock,
     'cache-key-includes-arch': cacheKeyIncludesArch,
     'ci-versions': ciVersions,
     'fail-fast': failFast,
@@ -69,6 +71,7 @@ const recommended: Linter.Config[] = [
     },
     rules: {
       'github-actions/action-versions': 'error',
+      'github-actions/actions-lock': 'off',
       'github-actions/cache-key-includes-arch': 'error',
       'github-actions/ci-versions': 'error',
       'github-actions/fail-fast': 'error',
