@@ -11,3 +11,6 @@ jobs:
     needs: ['not-found']
     steps:
       - uses: actions/checkout@v7
+
+permissions:
+  contents: read

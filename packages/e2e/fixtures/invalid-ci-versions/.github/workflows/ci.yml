@@ -5,3 +5,6 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-24.04, macos-14, windows-2025]
+
+permissions:
+  contents: read

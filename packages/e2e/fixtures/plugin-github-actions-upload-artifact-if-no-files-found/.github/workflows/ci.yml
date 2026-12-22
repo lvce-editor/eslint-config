@@ -11,3 +11,6 @@ jobs:
           if-no-files-found: error
           name: test-results
           path: packages/e2e/test-results
+
+permissions:
+  contents: read
