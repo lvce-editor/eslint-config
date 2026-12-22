@@ -71,7 +71,7 @@ const recommended: Linter.Config[] = [
     },
     rules: {
       'github-actions/action-versions': 'error',
-      'github-actions/actions-lock': 'off',
+      'github-actions/actions-lock': 'error',
       'github-actions/cache-key-includes-arch': 'error',
       'github-actions/ci-versions': 'error',
       'github-actions/fail-fast': 'error',

@@ -210,6 +210,29 @@ const cases = [
   {
     expected: [
       {
+        filePath: '.github/workflows/ci.yml:1',
+        message: '.github/workflows/actions.lock is missing. Run `gh actions-lock --no-narrow` to create it.',
+      },
+    ],
+    name: 'plugin-github-actions-actions-lock-missing',
+  },
+  {
+    expected: [
+      {
+        filePath: '.github/workflows/ci.yml:1',
+        message:
+          '.github/workflows/actions.lock locks actions/checkout@v6, which this workflow does not use. Run `gh actions-lock --no-narrow` to update it.',
+      },
+      {
+        filePath: '.github/workflows/ci.yml:5',
+        message: 'actions/checkout@v7 is not locked in .github/workflows/actions.lock. Run `gh actions-lock --no-narrow` to update it.',
+      },
+    ],
+    name: 'plugin-github-actions-actions-lock-outdated',
+  },
+  {
+    expected: [
+      {
         filePath: '.github/workflows/ci.yml:8',
         message:
           'Include ${{ runner.arch }} in the node_modules cache key. runner.os is the same on x64 and arm runners, so native modules would be restored on the wrong architecture.',

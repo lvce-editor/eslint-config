@@ -15,4 +15,12 @@ export default defineConfig([
   ...nvmrcConfig,
   ...tsconfigConfig,
   ...virtualDomStrictConfig,
+  {
+    files: ['**/.github/workflows/*.yml'],
+    // Only the fixtures for this rule have a lockfile
+    ignores: ['plugin-github-actions-actions-lock-*/**'],
+    rules: {
+      'github-actions/actions-lock': 'off',
+    },
+  },
 ])
