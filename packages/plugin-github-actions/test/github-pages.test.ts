@@ -48,7 +48,36 @@ jobs:
         uses: actions/deploy-pages@v5`,
       errors: [
         {
+          messageId: 'missingGithubPagesPermissions',
+        },
+        {
           messageId: 'missingGithubPagesConcurrency',
+        },
+      ],
+      filename,
+    },
+    {
+      code: `
+name: CI
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5`,
+      errors: [
+        {
+          messageId: 'missingGithubPagesPermissions',
         },
       ],
       filename,
@@ -59,17 +88,19 @@ name: CI
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   cancel-in-progress: false
 
 jobs:
   deploy:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     steps:
       - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v3`,
+        uses: actions/deploy-pages@v5`,
       errors: [
         {
           messageId: 'missingGithubPagesConcurrency',
@@ -105,8 +136,6 @@ name: CI
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -114,6 +143,38 @@ concurrency:
 
 jobs:
   deploy:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5`,
+      filename,
+    },
+    {
+      code: `
+name: CI
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    permissions:
+      contents: read
+    steps:
+      - run: npm run build
+  deploy:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    needs: build
     steps:
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v5`,
