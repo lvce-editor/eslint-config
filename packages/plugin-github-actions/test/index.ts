@@ -1,3 +1,4 @@
+import './actions-lock.test.ts'
 import './action-versions.test.ts'
 import './cache-key-includes-arch.test.ts'
 import './ci-versions.test.ts'
