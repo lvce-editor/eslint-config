@@ -72,7 +72,7 @@ ruleTester.run('valid-version', rule, {
       ],
     },
     {
-      code: '26.14.1',
+      code: '26.15.2',
       errors: [
         {
           column: 1,
@@ -112,7 +112,7 @@ ruleTester.run('valid-version', rule, {
       code: '20.0.0',
     },
     {
-      code: '26.14.0',
+      code: '26.15.1',
     },
     {
       code: 'v24.15.0',
@@ -147,13 +147,24 @@ ruleTester.run('valid-version', rule, {
 
 ruleTester.run('insecure-version', insecureVersionRule, {
   invalid: [
-    { code: '22.23.3', errors: [{ messageId: 'insecureVersion' }] },
+    {
+      code: '22.23.3',
+      errors: [
+        { message: '.nvmrc version 22.23.3 is affected by CVE-2026-111497; use a fixed Node.js release (22.23.4, 24.22.1, or 26.12.1) or newer' },
+      ],
+    },
     { code: '24.22.0', errors: [{ messageId: 'insecureVersion' }] },
-    { code: '26.12.0', errors: [{ messageId: 'insecureVersion' }] },
-    { code: 'v26.12.0', errors: [{ messageId: 'insecureVersion' }] },
-    { code: ' 26.12.0 ', errors: [{ messageId: 'insecureVersion' }] },
+    { code: '26.0.0', errors: [{ message: '.nvmrc version 26.0.0 is affected by CVE-2026-143945; use a fixed Node.js release (26.15.1) or newer' }] },
+    {
+      code: '26.12.0',
+      errors: [{ message: '.nvmrc version 26.12.0 is affected by CVE-2026-143945; use a fixed Node.js release (26.15.1) or newer' }],
+    },
+    { code: 'v26.12.1', errors: [{ messageId: 'insecureVersion' }] },
+    { code: 'v26.13.0', errors: [{ messageId: 'insecureVersion' }] },
+    { code: ' 26.14.0 ', errors: [{ messageId: 'insecureVersion' }] },
+    { code: '26.15.0', errors: [{ messageId: 'insecureVersion' }] },
   ],
-  valid: ['22.23.4', '24.22.1', '26.12.1', '26.13.0'].map((code) => ({ code })),
+  valid: ['22.23.4', '24.22.1', '26.15.1', '26.16.0'].map((code) => ({ code })),
 })
 
 // The defaults of both rules must agree: the default maximum has to be a version that insecure-version accepts.

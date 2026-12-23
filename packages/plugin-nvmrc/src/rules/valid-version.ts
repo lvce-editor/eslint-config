@@ -5,9 +5,34 @@ import semver from 'semver'
 
 const defaultMinimumVersion = '20.0.0'
 // Keep this at a release that nvmrc/insecure-version accepts; test/valid-version.test.ts checks both rules against it.
-export const defaultMaximumVersion = '26.14.0'
+export const defaultMaximumVersion = '26.15.1'
 const defaultBadVersions = ['24.16.0']
-const insecureVersionRanges = ['<22.23.4', '>=23 <24', '>=24 <24.22.1', '>=25 <26', '>=26 <26.12.1']
+
+interface InsecureVersionAdvisory {
+  readonly cve: string
+  readonly fixedVersions: string
+  readonly ranges: readonly string[]
+}
+
+// Checked in order: the first advisory whose range matches is reported. Node 26 below 26.15.1 is listed first because
+// 26.15.1 fixes both advisories, so it is the release to recommend there.
+const insecureVersionAdvisories: readonly InsecureVersionAdvisory[] = [
+  {
+    cve: 'CVE-2026-143945',
+    fixedVersions: '26.15.1',
+    ranges: ['>=26 <26.15.1'],
+  },
+  {
+    cve: 'CVE-2026-111497',
+    fixedVersions: '22.23.4, 24.22.1, or 26.12.1',
+    ranges: ['<22.23.4', '>=23 <24', '>=24 <24.22.1', '>=25 <26'],
+  },
+]
+
+const findInsecureVersionAdvisory = (version: SemVer): InsecureVersionAdvisory | undefined => {
+  return insecureVersionAdvisories.find((advisory) => advisory.ranges.some((range) => semver.satisfies(version, range)))
+}
+
 const versionPattern = String.raw`^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$`
 
 interface RuleOptions {
@@ -151,11 +176,14 @@ export const insecureVersionRule: Rule.RuleModule = {
       Program(node: ESTree.Program): void {
         const value = context.sourceCode.text.trim()
         const version = parseVersion(value)
-        if (!version || insecureVersionRanges.every((range) => !semver.satisfies(version, range))) {
+        const advisory = version && findInsecureVersionAdvisory(version)
+        if (!version || !advisory) {
           return
         }
         context.report({
           data: {
+            cve: advisory.cve,
+            fixedVersions: advisory.fixedVersions,
             value: version.version,
           },
           messageId: 'insecureVersion',
@@ -166,10 +194,10 @@ export const insecureVersionRule: Rule.RuleModule = {
   },
   meta: {
     docs: {
-      description: 'Disallow Node.js versions vulnerable to the Brotli decoder security issue',
+      description: 'Disallow Node.js versions affected by known security vulnerabilities',
     },
     messages: {
-      insecureVersion: '.nvmrc version {{value}} is affected by CVE-2026-111497; use a fixed Node.js release (22.23.4, 24.22.1, or 26.12.1) or newer',
+      insecureVersion: '.nvmrc version {{value}} is affected by {{cve}}; use a fixed Node.js release ({{fixedVersions}}) or newer',
     },
     schema: [],
     type: 'problem',
