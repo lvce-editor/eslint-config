@@ -886,8 +886,9 @@ Write `rowIndex === 0`. There is no autofix, because `!index` can stand for `ind
 
 ## .nvmrc version defaults
 
-`nvmrc/valid-version` accepts `20.0.0` up to `26.14.0` by default, and `nvmrc/insecure-version` rejects releases affected by
-CVE-2026-111497. The default maximum is a release that both rules accept, so `recommendedNvmrc` works without options.
+`nvmrc/valid-version` accepts `20.0.0` up to `26.15.1` by default, and `nvmrc/insecure-version` rejects releases affected by
+CVE-2026-143945 (Node.js 26 below 26.15.1, fixed in 26.15.1) or CVE-2026-111497 (Node.js 22 below 22.23.4, 24 below 24.22.1,
+and 26 below 26.12.1). The default maximum is a release that both rules accept, so `recommendedNvmrc` works without options.
 
 ## Deferred view callbacks
 
@@ -937,7 +938,7 @@ not reported, and neither are handles passed to an imported module, which may cl
 | `tsconfig/lib-replacement`                         | `recommendedTsconfig`         | `libReplacement: false`, so TypeScript doesn't look up `@typescript/lib-*` packages.                                                                                                                                |
 | `tsconfig/consistent-option-casing`                | `recommendedTsconfig`         | Lowercase values for `target`, `module`, `moduleResolution`, `lib` and similar options, as `tsc --init` writes them. Auto-fix.                                                                                      |
 | `tsconfig/no-unchecked-indexed-access`             | off, opt in                   | `noUncheckedIndexedAccess: true`. Off by default because adopting it usually needs many code changes.                                                                                                               |
-| `nvmrc/format`                                     | `recommendedNvmrc`            | `.nvmrc` contains only the version, such as `26.12.1`, without a `v` prefix. Auto-fix.                                                                                                                              |
+| `nvmrc/format`                                     | `recommendedNvmrc`            | `.nvmrc` contains only the version, such as `26.15.1`, without a `v` prefix. Auto-fix.                                                                                                                              |
 | `nvmrc/engines-match-nvmrc`                        | `recommendedNvmrc`            | The nearest `.nvmrc` version satisfies `package.json` `engines.node`, and the range doesn't allow Node.js older than `minimumVersion` (default `20.0.0`).                                                           |
 | `virtual-dom/no-element-helper` (extended)         | `recommendedVirtualDom`       | No tree helpers that take a `VirtualDomElements.*` type: `element(...)`, and local `node(...)` / `Dom.node(...)` helpers. Build flat node arrays instead.                                                           |
 | `virtual-dom/no-hardcoded-ui-strings`              | `recommendedVirtualDom`       | No string literals in `ariaLabel`, `title`, `placeholder`, `alt`, `text` and similar properties, or in `text(...)`. Use a strings module. Off in test files.                                                        |

@@ -294,7 +294,7 @@ const cases = [
     expected: [
       {
         filePath: '.nvmrc:1',
-        message: '.nvmrc should contain only "26.12.1", without a v prefix or extra whitespace',
+        message: '.nvmrc should contain only "26.15.1", without a v prefix or extra whitespace',
       },
     ],
     name: 'plugin-nvmrc-format',
@@ -303,7 +303,7 @@ const cases = [
     expected: [
       {
         filePath: 'package.json:6',
-        message: '.nvmrc version 26.12.1 does not satisfy engines.node "^24.0.0"',
+        message: '.nvmrc version 26.15.1 does not satisfy engines.node "^24.0.0"',
       },
     ],
     name: 'plugin-nvmrc-engines-match-nvmrc',
