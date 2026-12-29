@@ -89,6 +89,7 @@ const recommended: Linter.Config[] = [
       'github-actions/no-deprecated-actions': 'error',
       'github-actions/no-e2e-in-release': 'error',
       'github-actions/no-measure-in-release': 'error',
+      'github-actions/no-npm-token': 'error',
       'github-actions/no-workflow-write-permissions': 'error',
       'github-actions/node-version-file': 'error',
       'github-actions/npm': 'error',
