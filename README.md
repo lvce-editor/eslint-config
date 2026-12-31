@@ -46,6 +46,12 @@ rules: {
 }
 ```
 
+The recommended e2e configuration enables `e2e/require-await-using-extension`.
+Declare each extension added by a test with `await using`, for example
+`await using _extension = await Extension.addWebExtension(uri)`, so it is removed
+when the test ends and does not affect later tests. Bare, `const` or `let`
+declarations are reported. The autofix adds the binding in the test body only.
+
 The recommended e2e configuration enables `e2e/require-awaited-opfs-cleanup`.
 Create OPFS entries inside `try` and await matching `removeEntry` calls in `finally`;
 use `{ recursive: true }` for directories. Nested entries may share their parent
@@ -445,6 +451,7 @@ The recommended e2e configuration also enables these rules for files under `e2e/
 | `e2e/no-sleep-command`                      | No `Command.execute('Timeout.sleep', ...)`. Like `e2e/no-timeouts`, wait for an observable condition instead.                                                                                                                                                                                                                                                                                                                                      |
 | `e2e/require-assertion`                     | Each exported `test` function calls `expect(...)`, a `should*` API such as `ClipBoard.shouldHaveText(...)`, an `assert*`/`verify*`/`waitFor*` helper, a helper that receives `expect`, or `throw`s on failure. Empty placeholder tests are reported.                                                                                                                                                                                               |
 | `e2e/require-await`                         | Calls to the test API, such as `Editor.openCompletion()` or `expect(locator).toBeVisible()`, are awaited. Unlike `@typescript-eslint/no-floating-promises`, this works without type information, so calls on API objects that were not destructured or on misspelled methods are reported too. Use `void` to intentionally not await.                                                                                                              |
+| `e2e/require-await-using-extension`         | Extensions added with `Extension.addWebExtension` or `Extension.addNodeExtension` are declared with `await using`, so they are removed when the test ends. Bare awaits, `const`, `let`, un-awaited calls and nested calls are reported. A bare `await` statement or a `const` directly in the test body is auto-fixable.                                                                                                                           |
 | `e2e/require-setup-before-open`             | Fixture files are written before `Workspace.setUri`/`setPath`, extensions are added before the workspace or a file is opened, and settings are updated before `Main.openUri`, so setup does not race with the initial load. Setup followed by an assertion or a refresh, or after another action, is allowed.                                                                                                                                      |
 | `e2e/require-skip-reason`                   | An enabled `export const skip` has a comment directly above it or at the end of its line saying why.                                                                                                                                                                                                                                                                                                                                               |
 | `e2e/prefer-settings-update`                | `Settings.update(settings)` instead of `Command.execute('Preferences.update', settings)`. Auto-fixable when `Settings` is in scope.                                                                                                                                                                                                                                                                                                                |

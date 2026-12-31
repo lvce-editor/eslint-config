@@ -48,6 +48,16 @@ const cases = [
   {
     expected: [
       {
+        filePath: 'e2e/main.ts:2',
+        message:
+          'Declare the result of `addWebExtension` with `await using`, so the extension is removed when the test ends, for example `await using _extension = await Extension.addWebExtension(...)`.',
+      },
+    ],
+    name: 'plugin-e2e-require-await-using-extension',
+  },
+  {
+    expected: [
+      {
         filePath: 'tsconfig.json:3',
         message: 'assumeChangesOnlyAffectDirectDependencies rule should be enabled',
       },
