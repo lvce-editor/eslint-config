@@ -7,6 +7,7 @@ import * as noLazyRpcTryCatch from './rules/no-lazy-rpc-try-catch.ts'
 import * as noLowLevelRpcPackages from './rules/no-low-level-rpc-packages.ts'
 import * as noManualJsonRpcMessages from './rules/no-manual-json-rpc-messages.ts'
 import * as noNonCloneableArgument from './rules/no-non-cloneable-argument.ts'
+import * as noRepeatedPreferenceReads from './rules/no-repeated-preference-reads.ts'
 import * as noRpcRegistryDestructuring from './rules/no-rpc-registry-destructuring.ts'
 import * as noTopLevelAwaitInEntry from './rules/no-top-level-await-in-entry.ts'
 import * as noUnawaitedPromiseBinding from './rules/no-unawaited-promise-binding.ts'
@@ -29,6 +30,7 @@ const plugin = {
     'no-manual-json-rpc-messages': noManualJsonRpcMessages,
     'no-non-cloneable-argument': noNonCloneableArgument,
     'no-renderer-worker-destructuring': noRpcRegistryDestructuring,
+    'no-repeated-preference-reads': noRepeatedPreferenceReads,
     'no-rpc-registry-destructuring': noRpcRegistryDestructuring,
     'no-top-level-await-in-entry': noTopLevelAwaitInEntry,
     'no-unawaited-promise-binding': noUnawaitedPromiseBinding,
