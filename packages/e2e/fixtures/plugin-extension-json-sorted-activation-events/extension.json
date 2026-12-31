@@ -1,0 +1,3 @@
+{
+  "activation": ["onView:sample", "onCommand:sample.run"]
+}

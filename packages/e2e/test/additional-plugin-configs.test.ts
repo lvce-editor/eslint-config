@@ -130,6 +130,15 @@ const cases = [
   {
     expected: [
       {
+        filePath: 'extension.json:2',
+        message: 'extension activation events must be sorted',
+      },
+    ],
+    name: 'plugin-extension-json-sorted-activation-events',
+  },
+  {
+    expected: [
+      {
         filePath: '.devcontainer/devcontainer.json:2',
         message: 'Unsupported devcontainer image: node:24',
       },
