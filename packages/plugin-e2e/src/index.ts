@@ -29,6 +29,7 @@ import * as preferTypedApi from './rules/prefer-typed-api.ts'
 import * as preferWorkspaceSetUri from './rules/prefer-workspace-set-uri.ts'
 import * as requireAssertionAfterLastAction from './rules/require-assertion-after-last-action.ts'
 import * as requireAssertion from './rules/require-assertion.ts'
+import * as requireAwaitUsingExtension from './rules/require-await-using-extension.ts'
 import * as requireAwait from './rules/require-await.ts'
 import * as requireAwaitedOpfsCleanup from './rules/require-awaited-opfs-cleanup.ts'
 import * as requireCountBeforeNthInteraction from './rules/require-count-before-nth-interaction.ts'
@@ -74,6 +75,7 @@ const plugin = {
     'require-assertion': requireAssertion,
     'require-assertion-after-last-action': requireAssertionAfterLastAction,
     'require-await': requireAwait,
+    'require-await-using-extension': requireAwaitUsingExtension,
     'require-awaited-opfs-cleanup': requireAwaitedOpfsCleanup,
     'require-count-before-nth-interaction': requireCountBeforeNthInteraction,
     'require-name-matches-filename': requireNameMatchesFilename,
@@ -119,6 +121,7 @@ const recommended: Linter.Config[] = [
       'e2e/require-assertion': 'error',
       'e2e/require-assertion-after-last-action': 'error',
       'e2e/require-await': 'error',
+      'e2e/require-await-using-extension': 'error',
       'e2e/require-awaited-opfs-cleanup': 'error',
       'e2e/require-count-before-nth-interaction': 'error',
       'e2e/require-name-matches-filename': 'error',
